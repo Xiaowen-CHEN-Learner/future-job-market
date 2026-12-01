@@ -474,6 +474,11 @@
     sp.appendChild(sb); $("spTable").appendChild(sp);
     D.alsoWatch.forEach(o => $("alsoWatch").appendChild(h("li", null, [o.t, " ", chips(o.s)])));
 
+    D.actions.groups.forEach(g => $("actGroups").appendChild(h("section", { class: "acts__group" }, [
+      h("h3", { class: "h3", text: g.who }),
+      h("ol", { class: "acts__list" }, g.items.map(it => h("li", null, [h("b", { text: it.t }), h("p", null, [it.why, " ", chips(it.s, it.view)])])))
+    ])));
+
     D.track.forEach(t => $("track").appendChild(h("div", { class: "track__item" }, [
       h("div", null, [h("span", { class: "track__when", text: t.when }), h("span", { class: "track__who", text: t.who })]),
       h("div", { class: "track__col" }, [h("b", { text: "What was said" }), t.said]),
@@ -505,7 +510,14 @@
       else { el.removeAttribute("tabindex"); el.removeAttribute("role"); el.removeAttribute("aria-label"); }
     });
   }
-  function render() { renderHero(); renderGlance(); renderOutlook(); renderPeople(); renderJobs(); renderReasoning(); markScrollables(); }
+  function renderAction() {
+    const ul = $("actScen"); clear(ul);
+    SC.forEach(s => ul.appendChild(h("li", { class: s.id === state.scen ? "is-on" : null }, [
+      h("button", { type: "button", class: "actscen__btn", "aria-pressed": s.id === state.scen ? "true" : "false", on: { click: () => setState({ scen: s.id }, { announce: true }) } }, [h("i", { class: "key__line", style: "color:var(--sc-" + s.id + ")" }), s.name]),
+      h("p", null, [D.actions.byScenario[s.id], " ", chips([], true)])
+    ])));
+  }
+  function render() { renderHero(); renderGlance(); renderOutlook(); renderPeople(); renderJobs(); renderReasoning(); renderAction(); markScrollables(); }
 
   // first paint: draw the route with its one orchestrated entrance
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;

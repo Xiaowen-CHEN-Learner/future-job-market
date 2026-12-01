@@ -18,6 +18,7 @@ Pick a year and a scenario at the top of the page and every section follows.
 | Jobs | Sixteen families of work rated from "much less" to "much more" employment than in 2026, across the six years |
 | Reasoning | The five steps the outlook is built on, and two simple models you can change yourself |
 | Evidence | What forecasters disagree about, which early signs would tell the scenarios apart, and how earlier predictions about work turned out |
+| What to do | What follows for people who work or study, employers and policy makers, and what depends on the scenario |
 | Sources | Every source cited on the page, with links, and the method notes |
 
 Enter a birth year to see how old you would be at each stop.

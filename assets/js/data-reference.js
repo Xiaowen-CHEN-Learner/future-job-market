@@ -264,6 +264,38 @@ FJM.track = [
   { when: "2022–2026", who: "The first four years of generative AI", said: `Predictions ran from no measurable effect on jobs to unemployment of 10–20% within five years.`, happened: `The overall mix of US occupations barely moved, yet young workers in the most exposed jobs fell 19% behind their peers.`, lesson: `A new technology shows up first in who is not hired, long before it shows up in who is fired.`, s: ["yale", "canaries", "amodei"] }
 ];
 
+/* ------------------------------------------------------------- what to do
+ * Actions that follow from the outlook. Each one names the finding it rests on.
+ * The first three lists hold in every scenario; byScenario says what differs.
+ */
+FJM.actions = {
+  groups: [
+    { who: "If you work or study", items: [
+      { t: "Learn to direct and check AI inside your own field", why: `About 39% of employed Americans used generative AI at work in a given week of 2026, yet it assisted only 6% of hours. The advantage is in that gap: knowing a field well enough to set the task and to tell when the answer is wrong.`, s: ["stl", "wef"], view: true },
+      { t: "Get real responsibility early", why: `The squeeze is on entry-level work: employment of 22-to-25-year-olds in the most exposed occupations is 19% behind their peers, while experienced workers show no such gap. Experience and judgment are what is protected, so choose first jobs, apprenticeships and projects for what they let you own.`, s: ["canaries", "bgi"], view: true },
+      { t: "Lean towards work that needs hands, presence or a name on the decision", why: `Ageing fixes the demand: health care and social assistance supply 37% of new US jobs to 2035, and the world is short of health workers. Robots reach this work a decade or more after software reaches office work.`, s: ["bls", "who"], view: true },
+      { t: "Plan for several occupations and a longer working life", why: `About 60% of US jobs in 2018 were in kinds of work that did not exist in 1940, and pension ages are rising. Treat learning as something done every few years, not once, and keep the costs of changing direction low.`, s: ["autor", "oecd-pen"], view: true }
+    ] },
+    { who: "If you employ people", items: [
+      { t: "Redesign the work, not just the toolkit", why: `American factories took thirty years to gain from electricity because the gain came from rebuilding the factory, not from swapping the motor. The same lag separates firms that use AI from firms reorganised around it.`, s: ["farm", "census"], view: true },
+      { t: "Keep hiring and training juniors", why: `Cutting entry-level roles saves money now and removes the people who would be your experienced staff in the 2040s, when the working-age population of ageing countries is smaller than today.`, s: ["bgi", "un"], view: true },
+      { t: "In ageing countries, plan for too few workers", why: `The OECD's working-age population is projected to be 8% smaller by 2060. Automation there fills a gap before it displaces anyone; retention, older workers and migration matter as much as technology.`, s: ["oecd-emp"], view: true },
+      { t: "Keep a named person answerable for what machines decide", why: `Trust, law and liability are why the automation curves on this site level off below 100%. Firms that can show who is accountable will be allowed to automate more.`, s: [], view: true }
+    ] },
+    { who: "If you make policy", items: [
+      { t: "Rebuild the ladder into work", why: `If routine junior tasks go first, apprenticeships, paid traineeships and work-based study have to replace them as the way people gain experience.`, s: ["bgi"], view: true },
+      { t: "Settle how the gains are shared before the crossover, not after", why: `Economists surveyed in 2025–26 expect labour's share of US income to fall from about 54% in 2030 to 50% in 2050, and the richest tenth's share of wealth to rise to 75%, even without rapid AI. Tax, ownership and working-time rules are easier to change before incomes diverge.`, s: ["fri"], view: true },
+      { t: "Adapt pensions, health and care to an older population", why: `The world goes from 16 to about 35 people over 65 for every 100 of working age by 2076. This is the most certain number on the site.`, s: ["un", "oecd-pen"] },
+      { t: "Create jobs where the workers will be", why: `1.2 billion young people reach working age in emerging economies between 2025 and 2035, against about 420 million jobs on current trends, and by the 2070s more than a third of the world's working-age people live in Africa.`, s: ["wb", "un"] }
+    ] }
+  ],
+  byScenario: {
+    gradual: `Ordinary career planning mostly holds. The larger risks are demographic: too few workers and carers in ageing countries, too few jobs in young ones. Do not wait for AI to solve either.`,
+    steady: `Expect one major change of occupation in mid-career and a decade of reorganisation in the 2030s. Skills go out of date faster than degrees are earned, so the capacity to retrain matters more than the first qualification.`,
+    rapid: `Wages become a less reliable source of income within twenty years. What then matters most is decided by institutions, early: income support, access to ownership of automated capital, and who is accountable for machines.`
+  }
+};
+
 /* -------------------------------------------------------------- region notes */
 FJM.regionNotes = {
   WLD: `The world's working-age population keeps growing until about 2070, but all of the net growth is in Africa. Outside Africa it peaks in the late 2030s and is about 430 million smaller in 2076 than today.`,
