@@ -515,18 +515,25 @@
 
   // the compact strip appears once the main controls have scrolled out of view
   // (a scroll check, not an IntersectionObserver: jumps via anchor links skip the observer)
-  (function strip() {
+  const syncStrip = (function strip() {
     const sw = $("scenSwitch"), el = $("strip"); let ticking = false;
-    const sync = () => { ticking = false; el.hidden = sw.getBoundingClientRect().bottom > 40; };
+    const sync = () => { ticking = false; const r = sw.getBoundingClientRect(); el.hidden = r.width === 0 || r.bottom > 40; };
     window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
     sync();
+    return sync;
   })();
 
-  // redraw width-dependent pieces when the layout width changes
-  let lastW = window.innerWidth, timer = null;
-  window.addEventListener("resize", () => {
-    if (window.innerWidth === lastW) return;
-    lastW = window.innerWidth; clearTimeout(timer);
-    timer = setTimeout(() => { route.build(false); render(); }, 120);
-  });
+  // Redraw the width-dependent pieces whenever the route's own width changes. Watching the
+  // element, not just the window, also covers a page that was laid out while it was hidden
+  // (zero width) and is shown later without any window resize.
+  const canvas = $("routeCanvas");
+  let lastW = Math.round(canvas.clientWidth), timer = null;
+  function relayout() {
+    const w = Math.round(canvas.clientWidth);
+    if (w === 0 || w === lastW) return;
+    lastW = w; clearTimeout(timer);
+    timer = setTimeout(() => { $("route").classList.remove("is-drawing"); route.build(false); render(); syncStrip(); }, 120);
+  }
+  if (window.ResizeObserver) new ResizeObserver(relayout).observe(canvas);
+  window.addEventListener("resize", relayout);
 })();

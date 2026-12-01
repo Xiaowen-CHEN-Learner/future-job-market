@@ -243,7 +243,8 @@
     function build(animate) {
       clear(canvas); paths = {}; stops = []; ends = {};
       const W = Math.max(300, Math.round(canvas.clientWidth));
-      const compact = W < 640;
+      // the same breakpoint as the stylesheet, which hides the scenario names at the line ends
+      const compact = W < 640 || !!(window.matchMedia && window.matchMedia("(max-width: 46rem)").matches);
       const padL = compact ? 26 : 40, padR = compact ? 24 : 112;
       const o0 = compact ? 6 : 9, step = compact ? 8.5 : 15, sw = compact ? 4.5 : 6.5;
       const topH = compact ? 34 : 44, botH = compact ? 40 : 50, capPad = compact ? 8 : 10;
