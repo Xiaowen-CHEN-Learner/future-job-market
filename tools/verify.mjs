@@ -18,8 +18,12 @@ const at = (id, k, y) => E[id][k][Y.indexOf(y)];
 const work = (id, y) => at(id, "work", y);
 const chg = (id, y) => work(id, y) / work(id, 2026) - 1;
 const diff = (id, y) => (work(id, y) - work(id, 2026)) / 1e6;
-const dep = (id, y) => (100 * at(id, "old", y)) / work(id, y);
 const total = (id, y) => at(id, "old", y) + work(id, y) + at(id, "young", y);
+// as in assets/js/app.js: the world's 65+ count is the UN headline total minus the two
+// younger bands, so it includes people aged 100 and over; other places use the 65-99 band
+const olds = (id, y) => (id === "WLD" && D.worldTotals[y] ? D.worldTotals[y] - work(id, y) - at(id, "young", y) : at(id, "old", y));
+const dep = (id, y) => (100 * olds(id, y)) / work(id, y);
+const oldShare = y => (100 * olds("WLD", y)) / D.worldTotals[y];
 const restOfWorld = y => (work("WLD", y) - work("AFR", y) - (work("WLD", 2026) - work("AFR", 2026))) / 1e6;
 const peak = id => Y[E[id].work.indexOf(Math.max(...E[id].work))];
 
@@ -60,7 +64,7 @@ check("world working-age population, change since 2026 (millions)", diff("WLD", 
 check("Africa (millions)", diff("AFR", 2031), 128, 1);
 check("China (millions)", diff("CHN", 2031), -24, 1);
 check("Europe (millions)", diff("EUR", 2031), -10, 1);
-check("share of world population aged 65+ (%)", (100 * at("WLD", "old", 2031)) / total("WLD", 2031), 12.0, 0.2);
+check("share of world population aged 65+ (%)", oldShare(2031), 12.0, 0.2);
 console.log("\n-- 2036");
 check("China (millions)", diff("CHN", 2036), -75, 1);
 check("Japan (%)", 100 * chg("JPN", 2036), -9, 0.6);
@@ -92,6 +96,7 @@ check("South Korea (%)", 100 * chg("KOR", 2066), -52, 0.6);
 check("Africa's share (%)", (100 * work("AFR", 2066)) / work("WLD", 2066), 31.5, 0.1);
 check("Nigeria + Pakistan + Ethiopia + DR Congo (millions)", (work("NGA", 2066) + work("PAK", 2066) + work("ETH", 2066) + work("COD", 2066)) / 1e6, 950, 5);
 check("world: people 65+ per 100 of working age", dep("WLD", 2066), 31, 0.5);
+check("world: people aged 65+ (billions)", olds("WLD", 2066) / 1e9, 1.96, 0.01);
 check("world working-age population (billions)", work("WLD", 2066) / 1e9, 6.3, 0.05);
 console.log("\n-- 2076");
 check("world outside Africa (millions)", restOfWorld(2076), -430, 5);
@@ -102,10 +107,11 @@ truthy("China has fewer than half as many working-age people as India", work("CH
 truthy("South Korea has more people over 65 than of working age", at("KOR", "old", 2076) > work("KOR", 2076));
 truthy("Nigeria and Pakistan each exceed 300 million", work("NGA", 2076) > 3e8 && work("PAK", 2076) > 3e8);
 check("United States (millions)", work("USA", 2076) / 1e6, 235, 1);
-check("world: people 65+ per 100 of working age", dep("WLD", 2076), 35, 0.6);
+check("world: people 65+ per 100 of working age", dep("WLD", 2076), 35, 0.5);
 check("world today: people 65+ per 100 of working age", dep("WLD", 2026), 16, 0.3);
 check("China: people 65+ per 100 of working age", dep("CHN", 2076), 85, 0.6);
-check("share of world population aged 65+ (%)", (100 * at("WLD", "old", 2076)) / total("WLD", 2076), 21, 0.2);
+check("share of world population aged 65+ (%)", oldShare(2076), 21, 0.2);
+for (const [y, want] of [[2031, 18], [2036, 21], [2046, 24], [2056, 29], [2066, 31], [2076, 35]]) check(`summary table: 65+ per 100 of working age, ${y}`, Math.round(dep("WLD", y)), want, 0);
 check("world working-age population peaks", peak("WLD"), 2071, 0);
 console.log("\n-- region notes");
 check("Europe 2076 (%)", 100 * chg("EUR", 2076), -24, 0.6);
