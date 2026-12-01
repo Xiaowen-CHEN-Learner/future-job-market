@@ -1,0 +1,329 @@
+/*
+ * Reference content: job families, the reasoning, forecaster table, signposts,
+ * past forecasts, regional notes, method notes and the source list.
+ */
+window.FJM = window.FJM || {};
+
+/* ----------------------------------------------------------------- job families
+ * r[scenario] = outlook at 2031, 2036, 2046, 2056, 2066, 2076, relative to
+ * employment in 2026:  2 much more · 1 more · 0 about the same · -1 less · -2 much less.
+ * These ratings are judgments, not data. The reasoning is in `why` and `arc`.
+ */
+FJM.families = [
+  {
+    id: "health", name: "Health care (clinical)",
+    r: { gradual: [1, 1, 2, 2, 2, 2], steady: [1, 1, 2, 2, 2, 1], rapid: [1, 1, 1, 1, 0, 0] },
+    why: `Demand is set by ageing, which is locked in: people over 65 go from 880 million today to nearly 2.2 billion in 2076. Supply is already short. AI extends what each clinician can do, but regulation, liability and patients' preference for a person slow substitution.`,
+    arc: [
+      `The fastest-growing work in every forecast. Nurse practitioners +41% in the US by 2035; health care and social assistance supply 37% of all new US jobs; the WHO expects a shortfall of 11.1 million health workers in 2030.`,
+      `Diagnosis, records and monitoring are largely automated; clinicians spend their time on decisions, procedures and people. Employment is well above today's.`,
+      `AI and robotic care are routine, yet a large human workforce remains because the number of very old people is at its historical maximum.`
+    ],
+    s: ["un", "bls", "who"]
+  },
+  {
+    id: "care", name: "Care, social work and childcare",
+    r: { gradual: [1, 1, 2, 2, 2, 2], steady: [1, 1, 2, 2, 2, 2], rapid: [1, 1, 2, 2, 1, 1] },
+    why: `Physical, emotional and unpredictable work in people's homes: the hardest kind to automate, and the skills McKinsey finds least affected. Demand rises with every additional person over 80. The limit is not technology but who pays, because productivity gains are small.`,
+    arc: [
+      `Strong growth. US health-care support jobs +13.3% by 2035, the fastest of any occupational group; services for elderly and disabled people add 625,000 jobs, the most of any detailed industry.`,
+      `Robots lift, fetch and monitor; people provide the relationship. Many countries fund care as public employment.`,
+      `One of the largest occupations in ageing societies under every scenario.`
+    ],
+    s: ["bls", "mck25", "un"]
+  },
+  {
+    id: "energy", name: "Energy, grids and climate adaptation",
+    r: { gradual: [1, 1, 2, 2, 1, 1], steady: [1, 2, 2, 1, 0, 0], rapid: [1, 2, 1, 0, 0, -1] },
+    why: `A construction project measured in decades: rebuilding energy systems, meeting AI's electricity demand, and adapting to a climate heading for about 2.8°C of warming on current policies. Most of the work is physical and local.`,
+    arc: [
+      `Energy employment grew 2.2% in 2024 against 1.3% for the whole economy. Utilities are the fastest-growing US sector to 2035 (+9.8%); solar installers +36.5%, wind technicians +29.5%.`,
+      `Peak build-out. Adaptation work (water, cooling, coastal defence, resilient farming) grows as warming continues.`,
+      `Once built, clean energy needs fewer operators than fossil fuels did. Adaptation and maintenance remain.`
+    ],
+    s: ["iea", "bls", "unep"]
+  },
+  {
+    id: "trades", name: "Skilled trades and construction",
+    r: { gradual: [1, 1, 2, 1, 1, 0], steady: [1, 1, 1, 0, -1, -1], rapid: [1, 1, 0, -1, -2, -2] },
+    why: `Unstructured physical work in a different place every day is where robots are weakest, and the list of things to build is long: grids, housing, data centres, retrofits, flood defences. Meanwhile the existing workforce is retiring.`,
+    arc: [
+      `Shortage. More than half of energy employers surveyed report critical hiring bottlenecks, concentrated in electricians, pipefitters and line workers; construction workers are among the roles the WEF expects to add most jobs.`,
+      `General-purpose robots reach building sites during the 2040s in the base case. Trades become crafts that supervise robots, with fewer people per project.`,
+      `New building is mostly automated. Human work persists in repair, heritage and bespoke craft.`
+    ],
+    s: ["iea", "wef", "ms"]
+  },
+  {
+    id: "science", name: "Science, engineering and R&D",
+    r: { gradual: [1, 1, 2, 2, 2, 2], steady: [1, 1, 1, 1, 0, 0], rapid: [1, 1, 0, -1, -1, -1] },
+    why: `AI is a complement here before it is a substitute: it multiplies the experiments, designs and hypotheses a team can pursue, and the appetite for discovery has no obvious ceiling. The bottleneck moves to the physical world: laboratories, trials, plants.`,
+    arc: [
+      `Growth. US life, physical and social science jobs +7.5% by 2035, driven partly by AI-enabled research.`,
+      `Autonomous laboratories and AI researchers do much of the routine science. People choose problems, validate results physically and turn them into products.`,
+      `Depends on the AI path more than any other family: in a rapid world machines do most research; in a gradual one this is among the largest professions.`
+    ],
+    s: ["bls", "fri"]
+  },
+  {
+    id: "management", name: "Management and entrepreneurship",
+    r: { gradual: [1, 1, 1, 0, 0, 0], steady: [1, 1, 0, 0, -1, -1], rapid: [1, 0, -1, -1, -1, -1] },
+    why: `Someone still has to set goals, allocate resources and be accountable. AI widens what one manager or founder can run, which first raises demand for people who can lead AI-enabled teams and later removes layers.`,
+    arc: [
+      `Growth. US management jobs +6.2% by 2035; general and operations managers are among the roles adding most jobs. Starting a company gets cheaper.`,
+      `Flatter organisations: fewer middle layers, more very small firms run by a few people and many agents.`,
+      `Leadership is mostly about people, purpose and legitimacy, with fewer positions than today.`
+    ],
+    s: ["bls", "wef"]
+  },
+  {
+    id: "education", name: "Education and training",
+    r: { gradual: [1, 1, 1, 0, 0, 0], steady: [1, 1, 0, 0, 0, 0], rapid: [0, 0, -1, -1, -1, -1] },
+    why: `Two forces pull apart. AI tutors personalise teaching, and fewer children are born in most countries. But adults need retraining several times, Africa's school-age population keeps growing, and schools do more than instruct: they care for, socialise and certify.`,
+    arc: [
+      `Growth. University and secondary teachers are among the roles the WEF expects to add most jobs by 2030, and demand for adult reskilling rises as 39% of skills change.`,
+      `Teachers become mentors and coaches. Total numbers hold, shifting from children in ageing countries towards adult learners and towards Africa.`,
+      `Stable: a profession valued for being human, smaller where there are few children.`
+    ],
+    s: ["wef", "un"]
+  },
+  {
+    id: "hospitality", name: "Hospitality, retail and personal services",
+    r: { gradual: [0, 0, 0, 0, 1, 1], steady: [0, 0, 0, 1, 1, 1], rapid: [0, -1, -1, 0, 0, 1] },
+    why: `Two different halves. Checkout, stock and fast-food tasks automate readily. But as people get richer and older they spend more on experiences and personal attention, and part of the value is that a person provides it.`,
+    arc: [
+      `Flat overall. Cashiers decline while food service and personal services grow; US retail trade −0.2% by 2035.`,
+      `Routine service is self-service. Human service is a deliberate choice by the customer and is priced accordingly.`,
+      `One of the main places people work: hospitality, wellness, events, sport, guided travel.`
+    ],
+    s: ["bls", "wef"]
+  },
+  {
+    id: "law", name: "Law, compliance and public administration",
+    r: { gradual: [0, 0, 0, 0, -1, -1], steady: [0, 0, -1, -1, -1, -1], rapid: [0, -1, -2, -2, -2, -2] },
+    why: `Drafting, research and review are highly automatable, but courts, licences and governments move slowly, and each new technology creates rules to write and enforce. Institutions protect these jobs for longer than the tasks alone would suggest.`,
+    arc: [
+      `Paralegal and administrative roles shrink while compliance, privacy and AI-governance work grows. Public-sector employment is steady.`,
+      `Routine legal work is a product, not a service. Lawyers and officials concentrate on advocacy, discretion and accountability; governments finally automate their back offices.`,
+      `Fewer people with more authority each: judges, regulators, elected officials and their counsel.`
+    ],
+    s: ["fri", "wef"]
+  },
+  {
+    id: "software", name: "Software, data and AI",
+    r: { gradual: [1, 1, 1, 0, -1, -1], steady: [1, 0, -1, -1, -2, -2], rapid: [0, -1, -2, -2, -2, -2] },
+    why: `The most exposed large profession: code is text, tasks are well specified and results can be tested. Against that, demand for software is elastic (when it gets cheaper the world wants far more of it), and building, securing and supervising AI systems is itself software work.`,
+    arc: [
+      `Official projections still show growth (US computer and mathematical jobs +7.3% by 2035, data scientists +34.6%), but employment of developers in their early twenties has already fallen sharply. Fewer juniors, more output per senior.`,
+      `Writing code is automated. What is left is deciding what to build, system architecture, security and assurance. Headcount falls below today's while the amount of software explodes.`,
+      `A small profession of system owners and auditors, closer to today's actuaries than today's developers.`
+    ],
+    s: ["bls", "canaries"]
+  },
+  {
+    id: "finance", name: "Finance, accounting and insurance",
+    r: { gradual: [0, 1, 0, -1, -1, -2], steady: [0, -1, -1, -2, -2, -2], rapid: [-1, -2, -2, -2, -2, -2] },
+    why: `Work made of information, rules and numbers, which is what AI handles best. What protects jobs is regulation and liability (someone has to sign the accounts and answer to the regulator), advice built on trust, and the judgment involved in allocating capital under uncertainty.`,
+    arc: [
+      `Bookkeeping, claims handling, reconciliation and first-draft analysis are automated first; accountants and auditors are on the WEF's list of fastest-declining roles. US business and financial jobs overall still grow 5.5% to 2035, tilted towards advisory and risk work.`,
+      `Most analysis, reporting and transaction processing runs without people. Human roles cluster where there is a client relationship, a signature or a negotiation.`,
+      `A much smaller, senior profession: fiduciaries, risk owners, dealmakers and regulators supervising automated finance.`
+    ],
+    s: ["wef", "bls"]
+  },
+  {
+    id: "creative", name: "Creative work, media and design",
+    r: { gradual: [0, -1, -1, -1, -1, 0], steady: [-1, -1, -1, -1, 0, 0], rapid: [-1, -2, -2, -1, -1, 0] },
+    why: `Generative AI produces competent text, images, music and video at almost no cost, which collapses the price of routine commercial content. What keeps its value is authorship people care about, live performance, and taste: choosing more than making.`,
+    arc: [
+      `Under pressure. The US Bureau of Labor Statistics expects generative AI to limit demand for some arts, design and media jobs; graphic designers sit just outside the WEF's ten fastest-declining roles.`,
+      `Small teams with AI produce what studios once did: far more content, fewer salaried creative jobs.`,
+      `With more leisure and income, demand for human-made and live culture recovers part of the ground.`
+    ],
+    s: ["bls", "wef"]
+  },
+  {
+    id: "agriculture", name: "Agriculture and food production",
+    r: { gradual: [1, 1, 0, -1, -1, -2], steady: [1, 0, -1, -1, -2, -2], rapid: [1, 0, -1, -2, -2, -2] },
+    why: `The oldest pattern in economic development: as countries get richer, farm work shrinks, from 41% of the US workforce in 1900 to 2% in 2000. Farming still employs most workers in the poorest countries, which are exactly where the workforce is growing fastest.`,
+    arc: [
+      `The largest absolute gain in the WEF's survey: about 35 million more farm jobs by 2030.`,
+      `Mechanisation and precision farming spread through Africa and South Asia; farm employment falls even as output rises. Heat cuts the hours that can be worked outdoors.`,
+      `A small, capital-intensive sector almost everywhere.`
+    ],
+    s: ["wef", "farm", "ilo-heat"]
+  },
+  {
+    id: "transport", name: "Transport and logistics",
+    r: { gradual: [1, 1, 0, -1, -2, -2], steady: [1, 0, -1, -2, -2, -2], rapid: [0, -1, -2, -2, -2, -2] },
+    why: `Driving and warehouse handling are large occupations made of a narrow range of tasks, and the technology now works commercially. The timing depends on regulation, insurance and how fast vehicle fleets turn over.`,
+    arc: [
+      `Still growing with online shopping: delivery drivers are among the roles the WEF expects to add most jobs, and US transport and warehousing grows 3.1% by 2035, even as driverless taxis scale up.`,
+      `Long-haul trucking, taxis and warehouse picking are mostly driverless and robotic in rich countries and China.`,
+      `Human driving is a hobby or a premium service.`
+    ],
+    s: ["wef", "bls", "waymo"]
+  },
+  {
+    id: "manufacturing", name: "Manufacturing and production",
+    r: { gradual: [0, 0, -1, -1, -2, -2], steady: [0, -1, -1, -2, -2, -2], rapid: [-1, -1, -2, -2, -2, -2] },
+    why: `Factories are structured environments built for automation: 5 million industrial robots are already at work and installations grew 11% in 2025. Output rises while employment per unit of output keeps falling, as it has for decades.`,
+    arc: [
+      `Flat to falling. US production jobs −0.4% by 2035; bringing factories home adds plants but few jobs.`,
+      `Production with almost no people on the floor is normal. China's shrinking workforce speeds automation there; poorer countries find the factory-export route to development narrower.`,
+      `A small technical workforce maintaining automated plants.`
+    ],
+    s: ["ifr", "bls"]
+  },
+  {
+    id: "clerical", name: "Office support, customer service and routine sales",
+    r: { gradual: [-1, -1, -2, -2, -2, -2], steady: [-1, -2, -2, -2, -2, -2], rapid: [-2, -2, -2, -2, -2, -2] },
+    why: `Routine handling of information is the clearest case for automation. This is the one family where official statistics, employer surveys and recent employment data already all point down.`,
+    arc: [
+      `US office and administrative support is projected to lose 752,000 jobs by 2035, the largest decline of any group. Cashiers, ticket clerks and administrative assistants lead the WEF's list of declining roles. In the US, jobs where AI can do much of the work shrank by 820,000 between 2023 and 2025.`,
+      `The category has mostly dissolved into software. What remains is handling exceptions, and the human contact some customers pay extra for.`,
+      `A niche.`
+    ],
+    s: ["bls", "wef", "bgi"]
+  }
+];
+
+FJM.ratingLabels = { "2": "Much more work than today", "1": "More", "0": "About the same", "-1": "Less", "-2": "Much less work than today" };
+FJM.ratingShort = { "2": "Much more", "1": "More", "0": "Same", "-1": "Less", "-2": "Much less" };
+
+/* ------------------------------------------------------------- the reasoning */
+FJM.logic = [
+  {
+    title: "Start with the people",
+    body: `Everyone who will be of working age in 2041 has already been born. The size and age of the workforce is the one input that can be read off instead of guessed: to 2036 it is certain apart from migration, and even in 2076 everyone over fifty is alive today.`,
+    s: ["un"]
+  },
+  {
+    title: "Add what has momentum",
+    body: `Technology spreads on a lag: it took American factories thirty years, from 1900 to 1930, to go from 10% to 80% electric power. Today about 39% of US workers use generative AI in a given week, but it touches only 6% of hours worked. Ageing raises demand for health and care; energy systems are being rebuilt; the climate keeps warming. The direction of each is clear and the speed is not, which is why this site has three scenarios instead of one forecast.`,
+    s: ["farm", "stl", "iea", "unep"]
+  },
+  {
+    title: "Count tasks, not jobs",
+    body: `A job is a bundle of tasks, and machines take tasks. The IMF finds about 40% of jobs worldwide exposed to AI, and 60% in rich countries, where it expects roughly half of the exposed jobs to gain from it. The ILO puts one worker in four in an occupation with some exposure, but only 3.3% in the highest category. McKinsey estimates that today's technology could in theory automate 57% of US work hours, and is explicit that this is potential, not a forecast.`,
+    s: ["imf", "ilo-ai", "mck25"]
+  },
+  {
+    title: "Let the economy answer back",
+    body: `Four things happen when tasks get cheaper. People buy more of what became cheap. They spend the savings elsewhere, increasingly on health, care and experiences. New kinds of work appear: about 60% of US jobs in 2018 were in types of work that did not exist in 1940. And in ageing countries the supply of workers shrinks anyway. So far these forces have always outrun automation. The rapid scenario exists because this time the machines may learn the new tasks too.`,
+    s: ["autor", "un"]
+  },
+  {
+    title: "Leave the last step open",
+    body: `Technology sets what is possible. Institutions decide who benefits: working hours, pension ages, education, tax, ownership, migration. Those are choices, so they cannot be forecast, only laid out. That is why the far horizons are given as a range and why confidence falls with distance.`,
+    s: ["fri", "oecd-pen"]
+  }
+];
+
+/* share of each horizon's working-age (15-64) birth cohorts that are already born in 2026 */
+FJM.cohortsBorn = { 2031: 100, 2036: 100, 2046: 90, 2056: 70, 2066: 50, 2076: 30 };
+
+/* ---------------------------------------------- what surveyed forecasters expect
+ * Karger, Kuusela et al. (2026): median forecasts of 69 economists for the United States.
+ * "central" = unconditional forecast; "rapid" = conditional on rapid AI progress by 2030.
+ */
+FJM.forecasters = {
+  note: `Median forecasts of 69 economists surveyed between October 2025 and February 2026, for the United States. "Central" is their unconditional forecast. "If AI is rapid" is conditional on AI surpassing people at most cognitive and physical tasks by 2030.`,
+  rows: [
+    { measure: "Adults in the labour force", latest: "62.6% (Jan 2025)", y2030: ["61.0%", "59.3%"], y2050: ["58.3%", "55.0%"] },
+    { measure: "Unemployment rate", latest: "", y2030: ["5.0%", "6.0%"], y2050: ["5.0%", "6.0%"] },
+    { measure: "Labour's share of income", latest: "", y2030: ["54.3%", "52.0%"], y2050: ["50.0%", "45.0%"] },
+    { measure: "GDP growth, five-year average", latest: "", y2030: ["2.5%", "3.3%"], y2050: ["2.5%", "3.5%"] },
+    { measure: "Wealth held by the richest 10%", latest: "71.2% (2023)", y2030: ["73.2%", "75.0%"], y2050: ["75.0%", "80.0%"] }
+  ],
+  s: ["fri"]
+};
+
+/* ------------------------------------------------------------------ signposts */
+FJM.signposts = [
+  { name: "Young workers in AI-exposed jobs", now: `Employment of 22-to-25-year-olds in the most exposed occupations is 19% below that of their less-exposed peers (mid-2026).`, slow: `The gap stops widening and stays confined to the under-25s.`, fast: `The same gap opens for workers in their thirties.`, s: ["canaries", "adp"] },
+  { name: "How deeply AI is used at work", now: `Generative AI assists 6.3% of US work hours (Q2 2026). 18% of firms use AI in a business function.`, slow: `Still under 15% of hours in 2031.`, fast: `Above 30% of hours by 2031.`, s: ["stl", "census"] },
+  { name: "How long a task AI can finish alone", now: `About 27 hours of expert work at a 50% success rate on METR's newest test set, doubling every 3.6 months; weaker on open-ended tasks.`, slow: `The doubling slows and reliability on messy tasks stays poor.`, fast: `Month-long projects are completed reliably before 2029.`, s: ["metr"] },
+  { name: "Robots outside the factory", now: `603,000 industrial robots installed in 2025. Bank forecasts for 2035: 13 million humanoids in use, or 6.5 million shipped a year.`, slow: `Humanoid shipments still in the tens of thousands in 2031.`, fast: `More than a million humanoids shipped a year before 2032.`, s: ["ifr", "ms", "gsrobot"] },
+  { name: "Driverless transport", now: `500,000 paid driverless taxi rides a week in the largest US fleet (March 2026), ten times the level of two years earlier.`, slow: `Confined to a few dozen cities in 2031.`, fast: `Driverless freight on most major routes by 2031.`, s: ["waymo"] },
+  { name: "The economy-wide footprint", now: `No clear AI-related shift in the mix of US occupations as of autumn 2026.`, slow: `Still none by 2030.`, fast: `The occupational mix shifts several times faster than in earlier technology waves.`, s: ["yale"] },
+  { name: "Participation in the labour force", now: `62.6% of US adults (January 2025). Economists expect 61.0% in 2030.`, slow: `At or above 61% in 2030.`, fast: `Below 59.5% in 2030, with unemployment above 6%.`, s: ["fri"] }
+];
+
+FJM.alsoWatch = [
+  { t: `Jobs for the young South. 1.2 billion people reach working age in emerging economies between 2025 and 2035, against about 420 million jobs on current trends. Nearly nine in ten workers in sub-Saharan Africa are informally employed.`, s: ["wb", "ilo-trends"] },
+  { t: `How ageing countries respond. More than half of OECD countries are already raising pension ages; the average rises from 64.7 to 66.4 for men starting work now. Migration policy decides the rest.`, s: ["oecd-pen"] }
+];
+
+/* ----------------------------------------------------------- past forecasts */
+FJM.track = [
+  { when: "1930", who: "John Maynard Keynes", said: `Within a hundred years living standards would be four to eight times higher, and a fifteen-hour week would be enough.`, happened: `Right about incomes, wrong about hours. The average worker in rich countries still works the equivalent of 25 to 35 hours a week, every week of the year.`, lesson: `People took most of the gain as consumption. Hours do fall, but slowly: by about half in 150 years.`, s: ["keynes", "hours"] },
+  { when: "2013", who: "Frey and Osborne", said: `About 47% of US employment was at high risk of computerisation, perhaps within a decade or two.`, happened: `US employment grew 10.9% between 2015 and 2025. The authors later stressed that 47% measured what was technically automatable, not what would happen.`, lesson: `Exposure is not displacement. Count what is adopted, not what is possible.`, s: ["frey", "bls"] },
+  { when: "1900–2000", who: "US farming", said: `No forecast, just history: farm work fell from 41% of the US workforce to 2%.`, happened: `Total employment rose throughout, in work that mostly did not exist in 1900.`, lesson: `A sector can almost vanish as an employer while employment grows. It took three generations and was not painless for the people and places involved.`, s: ["farm", "autor"] },
+  { when: "2023", who: "McKinsey", said: `After generative AI arrived, it moved the date by which half of work activities could be automated about a decade earlier, to 2045 (range 2030–2060).`, happened: `Too early to score.`, lesson: `Timelines can jump with one invention. Hold a range, not a date.`, s: ["mck23"] },
+  { when: "2022–2026", who: "The first four years of generative AI", said: `Predictions ran from no measurable effect on jobs to unemployment of 10–20% within five years.`, happened: `The overall mix of US occupations barely moved, yet young workers in the most exposed jobs fell 19% behind their peers.`, lesson: `A new technology shows up first in who is not hired, long before it shows up in who is fired.`, s: ["yale", "canaries", "amodei"] }
+];
+
+/* -------------------------------------------------------------- region notes */
+FJM.regionNotes = {
+  WLD: `The world's working-age population keeps growing until about 2070, but all of the net growth is in Africa. Outside Africa it peaks in the late 2030s and is about 430 million smaller in 2076 than today.`,
+  AFR: `The only region whose workforce grows in every decade: from 916 million to 2.18 billion. By 2076 more than one in three of the world's working-age people is African. The constraint is jobs, not workers.`,
+  ASI: `Peaks around 2036–2041 at 3.4 billion, then declines. The total hides a split: China loses more than half its working-age population by 2076, India grows until the late 2040s, and Pakistan doubles.`,
+  EUR: `Already shrinking: 24% fewer working-age people by 2076, and 53 people over 65 for every 100 of working age, up from 33. A shortage of workers, not of jobs, is the default condition.`,
+  LAC: `Grows slowly until about 2040, then falls to 11% below today's level by 2076 while the over-65 population nearly triples.`,
+  NAM: `The exception among rich regions: immigration keeps the working-age population roughly stable, up about 5% by 2076. The over-65 population still grows by two-thirds.`,
+  OCE: `Small and growing: 35% more working-age people by 2076.`
+};
+
+/* --------------------------------------------------------------- method notes */
+FJM.method = [
+  `Base year is 2026; the six horizons are 2031, 2036, 2046, 2056, 2066 and 2076.`,
+  `Population figures are the UN's World Population Prospects 2024, medium variant, taken from Our World in Data in five-year steps. The three age bands omit people aged 100 and over, so regional and country totals shown here are up to 0.1% below the UN's headline totals. World totals use the UN headline figures.`,
+  `"Tasks done by machines" is a stylised curve, not a forecast. It is a logistic curve that starts at 6% in 2026 (about the share of US work hours already assisted by generative AI), passes 50% in the scenario's anchor year (2035, 2045 or 2060, spanning McKinsey's published range of 2030–2060 with a midpoint of 2045) and levels off at 85%. The 85% ceiling is an assumption: some work stays human by preference or by law.`,
+  `"Jobs in new kinds of work" extends one measured fact: about 60% of US employment in 2018 was in job titles that did not exist in 1940, a renewal rate of about 1.2% a year. Gradual uses that rate, Steady 1.5 times it, Rapid 2.5 times it. The multipliers are assumptions.`,
+  `Job-family outlooks are judgments on a five-point scale relative to employment in 2026 ("much more" and "much less" mean roughly a quarter or more). They lean towards advanced and upper-middle-income economies; in poorer countries the same shifts arrive later.`,
+  `Scenario odds are the average probabilities economists gave in 2025–26 to slow, moderate and rapid AI progress by 2030. They are used here as a rough guide to the three scenarios, which are defined by adoption, not capability alone.`,
+  `Not covered: wars, pandemics, financial crises and other shocks, which can dominate any five-year period. This is an outlook to think with, not advice on any personal, financial or career decision.`
+];
+
+/* -------------------------------------------------------------------- sources */
+FJM.sources = {
+  "un": { label: "UN 2024", title: "World Population Prospects 2024, medium variant (data via Our World in Data)", org: "United Nations, DESA Population Division", url: "https://ourworldindata.org/grapher/dependency-age-groups-to-2100" },
+  "unkm": { label: "UN key messages", title: "World Population Prospects 2024: Summary of Results, ten key messages", org: "United Nations, DESA", url: "https://population.un.org/WPP/Publications/Files/WPP2024_Key-Messages.pdf" },
+  "bls": { label: "BLS 2026", title: "Employment Projections: 2025–2035 (released 27 August 2026)", org: "US Bureau of Labor Statistics", url: "https://www.bls.gov/news.release/ecopro.nr0.htm" },
+  "wef": { label: "WEF 2025", title: "The Future of Jobs Report 2025", org: "World Economic Forum", url: "https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/2-jobs-outlook/" },
+  "imf": { label: "IMF 2024", title: "AI will transform the global economy. Let's make sure it benefits humanity", org: "International Monetary Fund", url: "https://www.imf.org/en/blogs/articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity" },
+  "ilo-ai": { label: "ILO 2025", title: "Generative AI and jobs: a 2025 update", org: "International Labour Organization", url: "https://www.ilo.org/publications/generative-ai-and-jobs-2025-update" },
+  "ilo-trends": { label: "ILO 2026", title: "Employment and Social Trends 2026", org: "International Labour Organization", url: "https://www.ilo.org/resource/news/global-job-quality-stagnates-despite-resilient-growth" },
+  "ilo-heat": { label: "ILO 2019", title: "Working on a warmer planet: the impact of heat stress on labour productivity and decent work", org: "International Labour Organization", url: "https://www.ilo.org/resource/news/increase-heat-stress-predicted-bring-productivity-loss-equivalent-80" },
+  "mck23": { label: "McKinsey 2023", title: "The economic potential of generative AI: the next productivity frontier", org: "McKinsey & Company", url: "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-economic-potential-of-generative-ai-the-next-productivity-frontier" },
+  "mck25": { label: "McKinsey 2025", title: "Agents, robots, and us: skill partnerships in the age of AI", org: "McKinsey Global Institute", url: "https://www.mckinsey.com/mgi/our-research/agents-robots-and-us-skill-partnerships-in-the-age-of-ai" },
+  "pwbm": { label: "Penn Wharton 2025", title: "The projected impact of generative AI on future productivity growth", org: "Penn Wharton Budget Model", url: "https://budgetmodel.wharton.upenn.edu/issues/2025/9/8/projected-impact-of-generative-ai-on-future-productivity-growth" },
+  "fri": { label: "Chicago Fed 2026", title: "Forecasting the economic effects of AI (Working Paper 2026-07)", org: "Karger, Kuusela and co-authors; Federal Reserve Bank of Chicago", url: "https://www.chicagofed.org/-/media/publications/working-papers/2026/wp2026-07.pdf" },
+  "autor": { label: "Autor et al. 2024", title: "New frontiers: the origins and content of new work, 1940–2018", org: "Autor, Chin, Salomons and Seegmiller; Quarterly Journal of Economics", url: "https://news.mit.edu/2024/does-technology-help-or-hurt-employment-0401" },
+  "aiimpacts": { label: "AI researcher survey", title: "Thousands of AI authors on the future of AI", org: "Grace and co-authors, AI Impacts", url: "https://arxiv.org/abs/2401.02843" },
+  "oecd-emp": { label: "OECD 2025", title: "OECD Employment Outlook 2025", org: "OECD", url: "https://www.oecd.org/en/about/news/press-releases/2025/07/oecd-job-markets-remain-resilient-but-population-ageing-will-cause-significant-labour-shortages-and-fiscal-pressures.html" },
+  "oecd-pen": { label: "OECD pensions 2025", title: "Pensions at a Glance 2025", org: "OECD", url: "https://www.oecd.org/en/about/news/press-releases/2025/11/rapidly-ageing-populations-will-continue-to-put-pressure-on-pension-systems.html" },
+  "wb": { label: "World Bank", title: "The Global Jobs Challenge", org: "World Bank", url: "https://www.worldbank.org/en/research/publication/global-jobs-challenge" },
+  "who": { label: "WHO", title: "Health workforce", org: "World Health Organization", url: "https://www.who.int/health-topics/health-workforce" },
+  "iea": { label: "IEA 2025", title: "World Energy Employment 2025", org: "International Energy Agency", url: "https://www.iea.org/reports/world-energy-employment-2025/executive-summary" },
+  "ifr": { label: "IFR 2026", title: "World Robotics 2026: five million robots now operate in factories globally", org: "International Federation of Robotics", url: "https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally" },
+  "ms": { label: "Morgan Stanley 2025", title: "Humanoids: a $5 trillion market", org: "Morgan Stanley Research", url: "https://www.morganstanley.com/insights/articles/humanoid-robot-market-5-trillion-by-2050" },
+  "gsrobot": { label: "Goldman Sachs 2026", title: "Goldman Sachs raises its humanoid robot forecast to 6.5 million by 2035 (news report on its Physical AI study)", org: "24/7 Wall St.", url: "https://247wallst.com/investing/2026/09/14/goldman-sachs-just-supercharged-its-humanoid-robot-prediction-5x-to-6-5-million-by-2035/" },
+  "gs75": { label: "Goldman Sachs 2022", title: "The global economy in 2075: growth slows as Asia rises", org: "Goldman Sachs Research", url: "https://www.goldmansachs.com/insights/articles/the-global-economy-in-2075-growth-slows-as-asia-rises" },
+  "unep": { label: "UNEP 2026", title: "Emissions Gap Report 2026: The Point of Return", org: "UN Environment Programme", url: "https://www.unep.org/en/news-and-stories/press-release/new-unep-report-lays-out-emission-cuts-needed-return-15degc" },
+  "metr": { label: "METR 2026", title: "Q4 2026 capability update", org: "METR", url: "https://metr.substack.com/p/2026-11-20-q4-2026-capability-update" },
+  "stl": { label: "St. Louis Fed 2026", title: "Does generative AI save time at work? (Generative AI Adoption Tracker)", org: "Federal Reserve Bank of St. Louis", url: "https://fred.stlouisfed.org/blog/2026/08/does-generative-ai-save-time-at-work/" },
+  "census": { label: "US Census 2026", title: "The microstructure of AI diffusion: evidence from firms, business functions, and worker tasks", org: "US Census Bureau, Center for Economic Studies", url: "https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html" },
+  "canaries": { label: "Stanford 2026", title: "Canaries in the coal mine? Six facts about the recent employment effects of AI (August 2026 revision)", org: "Stanford Digital Economy Lab", url: "https://digitaleconomy.stanford.edu/news/canariesaug26/" },
+  "adp": { label: "ADP 2026", title: "Canaries Dashboard: employment in AI-exposed occupations shrank (18 November 2026)", org: "ADP Research and Stanford Digital Economy Lab", url: "https://www.adpresearch.com/research/canaries-dashboard-employment-in-ai-exposed-occupations-shrank" },
+  "bgi": { label: "Burning Glass 2026", title: "Fewer Rungs, New Bridges", org: "Burning Glass Institute and RAISE US", url: "https://www.burningglassinstitute.org/research/fewer-rungs-new-bridges" },
+  "yale": { label: "Yale Budget Lab", title: "Tracking the impact of AI on the labor market", org: "The Budget Lab at Yale", url: "https://budgetlab.yale.edu/research/tracking-impact-ai-labor-market" },
+  "waymo": { label: "Waymo data", title: "Waymo's skyrocketing ridership in one chart", org: "TechCrunch", url: "https://techcrunch.com/2026/03/27/waymo-skyrocketing-ridership-in-one-chart/" },
+  "acemoglu": { label: "Acemoglu 2024", title: "The simple macroeconomics of AI", org: "Daron Acemoglu, NBER Working Paper 32487", url: "https://www.nber.org/papers/w32487" },
+  "amodei": { label: "Axios 2025", title: "Behind the Curtain: a white-collar bloodbath (interview with Dario Amodei)", org: "Axios", url: "https://www.axios.com/2025/05/28/ai-jobs-white-collar-unemployment-anthropic" },
+  "hours": { label: "Our World in Data", title: "Are we working more than ever?", org: "Our World in Data", url: "https://ourworldindata.org/working-more-than-ever" },
+  "keynes": { label: "Keynes 1930", title: "Economic possibilities for our grandchildren", org: "John Maynard Keynes", url: "https://www.marxists.org/reference/subject/economics/keynes/1930/our-grandchildren.htm" },
+  "frey": { label: "Frey & Osborne 2013", title: "The future of employment: how susceptible are jobs to computerisation?", org: "Oxford Martin School", url: "https://www.oxfordmartin.ox.ac.uk/publications/the-future-of-employment" },
+  "farm": { label: "US farm history", title: "Automation, history and jobs (farm employment and electrification figures from the US Council of Economic Advisers)", org: "Quartz", url: "https://qz.com/automation-history-jobs-ai-042026" }
+};

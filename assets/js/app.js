@@ -1,0 +1,532 @@
+/*
+ * App: state, rendering and events. Everything on the page is a function of
+ * { year, scen, born, group, place, family, sort, half, churn }.
+ */
+(function () {
+  "use strict";
+  const D = window.FJM, C = window.FJMCharts;
+  const BASE = D.meta.baseYear;
+  const HORIZONS = D.horizons.map(h => h.year);
+  const P = D.population, E = P.entities, PY = P.years;
+  const SC = D.scenarios;
+  const scen = id => SC.find(s => s.id === id);
+  const $ = id => document.getElementById(id);
+
+  /* typographic quotes for all content strings (the data files use plain ones) */
+  (function smarten(o, key) {
+    if (typeof o === "string") return key === "url" || key === "id" ? o : o.replace(/(^|[\s(\[\u2014])"/g, "$1\u201c").replace(/"/g, "\u201d").replace(/'/g, "\u2019");
+    if (Array.isArray(o)) { o.forEach((v, i) => { o[i] = smarten(v, key); }); return o; }
+    if (o && typeof o === "object") { for (const k in o) if (k !== "population") o[k] = smarten(o[k], k); return o; }
+    return o;
+  })(D);
+
+  /* ---------------------------------------------------------------- state */
+  const state = { year: 2031, scen: "steady", born: D.meta.defaultBirthYear, group: "regions", place: "WLD", family: "health", sort: "group", half: null, churn: null };
+  (function readUrl() {
+    const q = new URLSearchParams(location.search);
+    const y = +q.get("year"); if (HORIZONS.includes(y)) state.year = y;
+    const s = q.get("scenario"); if (scen(s)) state.scen = s;
+    const b = +q.get("born"); if (b >= 1940 && b <= 2026) state.born = b;
+    const p = q.get("place"); if (p && E[p]) { state.place = p; const g = P.groups.find(g => g.ids.includes(p)); if (g) state.group = g.id; }
+    const f = q.get("family"); if (D.families.some(x => x.id === f)) state.family = f;
+  })();
+  function writeUrl() {
+    const q = new URLSearchParams();
+    q.set("year", state.year); q.set("scenario", state.scen);
+    if (state.born !== D.meta.defaultBirthYear) q.set("born", state.born);
+    if (state.place !== "WLD") q.set("place", state.place);
+    if (state.family !== "health") q.set("family", state.family);
+    try { history.replaceState(null, "", "?" + q.toString() + location.hash); } catch (e) { /* file:// or sandboxed frame */ }
+  }
+
+  /* -------------------------------------------------------------- helpers */
+  function h(tag, attrs, kids) {
+    const el = document.createElement(tag);
+    if (attrs) for (const k in attrs) {
+      const v = attrs[k];
+      if (v === null || v === undefined || v === false) continue;
+      if (k === "class") el.className = v; else if (k === "text") el.textContent = v; else if (k === "on") for (const ev in v) el.addEventListener(ev, v[ev]);
+      else if (k === "data") for (const dk in v) el.dataset[dk] = v[dk]; else el.setAttribute(k, v === true ? "" : v);
+    }
+    (Array.isArray(kids) ? kids : kids === undefined || kids === null ? [] : [kids]).forEach(c => { if (c !== null && c !== undefined && c !== false) el.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return el;
+  }
+  const clear = C.clear;
+  const MINUS = "−";
+  const sign = v => (v > 0 ? "+" : v < 0 ? MINUS : "");
+  const fmtInt = n => Math.round(n).toLocaleString("en-US");
+  const trim = (n, d) => String(+n.toFixed(d));
+  function words(n) { // people, in words
+    const a = Math.abs(n);
+    if (a >= 1e9) return { v: (a / 1e9).toFixed(2), u: "billion" };
+    if (a >= 1e7) return { v: (a / 1e6).toFixed(0), u: "million" };
+    return { v: (a / 1e6).toFixed(1), u: "million" };
+  }
+  const inWords = n => { const w = words(n); return w.v + " " + w.u; };
+  function short(n) { const a = Math.abs(n); if (a >= 1e9) return (a / 1e9).toFixed(2) + "B"; if (a >= 1e7) return (a / 1e6).toFixed(0) + "M"; return (a / 1e6).toFixed(1) + "M"; }
+  function axisFmt(v) { if (v === 0) return "0"; if (v >= 1e9) return trim(v / 1e9, 2) + "B"; if (v >= 1e6) return trim(v / 1e6, 1) + "M"; return fmtInt(v); }
+  // soft hyphens for the two words too long for the job-table column on the smallest phones
+  const shy = s => !(window.matchMedia && matchMedia("(max-width: 24rem)").matches) ? s : s.replace("entrepreneurship", "entre\u00ADpre\u00ADneur\u00ADship").replace("administration", "adminis\u00ADtration");
+  const pct = (v, d) => (v * 100).toFixed(d === undefined ? 0 : d) + "%";
+  const spct = (v, d) => sign(v) + Math.abs(v * 100).toFixed(d === undefined ? 0 : d) + "%";
+
+  /* population accessors */
+  const pi = y => PY.indexOf(y);
+  const at = (id, k, y) => E[id][k][pi(y)];
+  const sum3 = (id, y) => at(id, "old", y) + at(id, "work", y) + at(id, "young", y);
+  const total = (id, y) => (id === "WLD" && D.worldTotals[y]) ? D.worldTotals[y] : sum3(id, y);
+  const olds = (id, y) => (id === "WLD" && D.worldTotals[y]) ? D.worldTotals[y] - at(id, "work", y) - at(id, "young", y) : at(id, "old", y);
+  const dep = (id, y) => (100 * olds(id, y)) / at(id, "work", y);
+  const nameOf = id => E[id].name, shortOf = id => E[id].short || E[id].name;
+
+  /* the two stylised models (see Method) */
+  const CAP = 0.85, F0 = 0.06, RENEW = -Math.log(0.4) / 78;
+  function tasks(year, half) {
+    const k = Math.log((CAP / F0 - 1) / (CAP / 0.5 - 1)) / (half - BASE);
+    const t0 = half + Math.log(CAP / 0.5 - 1) / k;
+    return CAP / (1 + Math.exp(-k * (year - t0)));
+  }
+  const newWork = (year, mult) => 1 - Math.exp(-RENEW * mult * (year - BASE));
+  D.model = { tasks, newWork, CAP, F0, RENEW };
+
+  /* source chips */
+  function chips(ids, view) {
+    const wrap = h("span", { class: "chips" });
+    (ids || []).forEach(id => {
+      const s = D.sources[id]; if (!s) return;
+      wrap.appendChild(h("a", { class: "chip", href: s.url, target: "_blank", rel: "noopener", title: s.org + ": " + s.title, text: s.label }));
+    });
+    if (view) wrap.appendChild(h("span", { class: "chip chip--view", title: "This passage goes beyond the sources: it is this site's interpretation.", text: "interpretation" }));
+    return wrap;
+  }
+  const para = (o, cls) => h("p", { class: cls || null }, [o.t, " ", chips(o.s, o.view)]);
+
+  /* accessible radio groups with roving tabindex and arrow keys */
+  function radios(container, items, onChange) {
+    clear(container);
+    const btns = items.map(it => {
+      const b = h("button", { type: "button", role: "radio", class: it.cls || null, "aria-checked": "false", tabindex: "-1", data: { value: it.value }, on: { click: () => onChange(it.value) } }, it.kids || it.label);
+      if (it.aria) b.setAttribute("aria-label", it.aria);
+      container.appendChild(b); return b;
+    });
+    container.addEventListener("keydown", e => {
+      const i = btns.indexOf(document.activeElement); if (i < 0) return;
+      let j = i;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") j = (i + 1) % btns.length;
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") j = (i - 1 + btns.length) % btns.length;
+      else return;
+      e.preventDefault(); onChange(items[j].value); btns[j].focus();
+    });
+    return { set(v) { btns.forEach(b => { const on = String(b.dataset.value) === String(v); b.setAttribute("aria-checked", on ? "true" : "false"); b.tabIndex = on ? 0 : -1; }); } };
+  }
+
+  function setState(patch, opts) {
+    Object.assign(state, patch);
+    render();
+    writeUrl();
+    if (opts && opts.announce) $("live").textContent = "Showing " + state.year + ", " + scen(state.scen).name + " scenario.";
+  }
+
+  /* ------------------------------------------------------- hero: route map */
+  const route = C.routeMap($("routeCanvas"), {
+    stations: [{ year: BASE, plus: 0 }].concat(D.horizons.map(x => ({ year: x.year, plus: x.plus }))),
+    scenarios: SC,
+    onYear: y => setState({ year: y }, { announce: true }),
+    onScen: s => setState({ scen: s }, { announce: true })
+  });
+  $("routeCanvas").addEventListener("keydown", e => {
+    if (!e.target.classList || !e.target.classList.contains("rstop")) return;
+    const i = HORIZONS.indexOf(state.year); let j = i;
+    if (e.key === "ArrowRight") j = Math.min(HORIZONS.length - 1, i + 1); else if (e.key === "ArrowLeft") j = Math.max(0, i - 1); else return;
+    e.preventDefault(); setState({ year: HORIZONS[j] }, { announce: true });
+    const b = $("routeCanvas").querySelector('.rstop[aria-checked="true"]'); if (b) b.focus();
+  });
+
+  const scOptItems = SC.map(s => ({
+    value: s.id, cls: "scopt",
+    kids: [
+      h("span", { class: "scopt__top" }, [h("i", { class: "scopt__key scopt__key--" + s.id }), s.name, s.base ? h("span", { class: "scopt__base", text: "Base case" }) : null]),
+      h("span", { class: "scopt__line", text: s.line }),
+      h("span", { class: "scopt__odds", text: "Economists’ odds of AI progress at this pace by 2030: " + Math.round(s.odds) + "%" })
+    ]
+  }));
+  const scOpts = radios($("scenOpts"), scOptItems, v => setState({ scen: v }, { announce: true }));
+  const scDetail = h("p", { class: "scen__detail" }); $("scenSwitch").appendChild(scDetail);
+
+  const stripYears = radios($("stripYears"), D.horizons.map(x => ({ value: x.year, cls: "sbtn", label: String(x.year), aria: x.year + ", " + x.plus + " years from now" })), v => setState({ year: +v }, { announce: true }));
+  const stripScen = radios($("stripScen"), SC.map(s => ({ value: s.id, cls: "sbtn", kids: [h("i", { class: "scopt__key scopt__key--" + s.id }), s.name], aria: s.name + " scenario" })), v => setState({ scen: v }, { announce: true }));
+
+  $("bornInput").addEventListener("change", e => {
+    let v = Math.round(+e.target.value); if (!isFinite(v)) v = D.meta.defaultBirthYear;
+    v = Math.min(2026, Math.max(1940, v)); e.target.value = v; setState({ born: v });
+  });
+
+  function stage(age) {
+    if (age < 0) return "not born yet";
+    if (age < 15) return age + ", still at school";
+    if (age < 22) return age + ", about to start work";
+    if (age < 35) return age + ", early in a working life";
+    if (age < 50) return age + ", in mid-career";
+    if (age < 65) return age + ", in the later part of a career";
+    if (age < 75) return age + ", around pension age";
+    return age + ", retired on today’s patterns";
+  }
+
+  function renderHero() {
+    route.update(state);
+    scOpts.set(state.scen); stripYears.set(state.year); stripScen.set(state.scen);
+    const s = scen(state.scen);
+    clear(scDetail);
+    scDetail.appendChild(document.createTextNode(s.summary));
+    scDetail.appendChild(h("small", null, [s.anchor + " ", chips(["mck23", "autor", "fri"])]));
+    const a26 = BASE - state.born;
+    $("bornNote").textContent = (a26 >= 0 ? "They are " + a26 + " today" : "They are born in " + state.born) + ". Ages on the line and in the text follow this person.";
+  }
+
+  /* --------------------------------------------------------------- summary */
+  function renderGlance() {
+    const sc = scen(state.scen), box = $("glanceTable"); clear(box);
+    const cols = ["Year", "The world", "The job market, " + sc.name + " scenario", "Tasks from 2026 done by machines", "Jobs in new kinds of work", "People of working age", "Aged 65+ per 100 of working age"];
+    const t = h("table", { class: "glance__table" });
+    t.appendChild(h("thead", null, h("tr", null, cols.map((c, i) => h("th", { scope: "col", class: i > 2 ? "num" : null, text: c })))));
+    const tb = h("tbody");
+    D.horizons.forEach(hz => {
+      const y = hz.year, go = () => { setState({ year: y }, { announce: true }); $("outlook").scrollIntoView(); };
+      tb.appendChild(h("tr", { class: y === state.year ? "is-on" : null }, [
+        h("th", { scope: "row" }, h("button", { type: "button", class: "glance__year", "aria-label": y + ", " + hz.plus + " years from now. Show the detail.", on: { click: go } }, [String(y), h("small", { text: "+" + hz.plus + " years" })])),
+        h("td", { "data-label": cols[1], text: hz.title }),
+        h("td", { "data-label": cols[2], class: "glance__head", text: hz.scen[state.scen].headline }),
+        h("td", { "data-label": cols[3], class: "num", text: pct(tasks(y, sc.half)) }),
+        h("td", { "data-label": cols[4], class: "num", text: pct(newWork(y, sc.churn)) }),
+        h("td", { "data-label": cols[5], class: "num", text: inWords(at("WLD", "work", y)) }),
+        h("td", { "data-label": cols[6], class: "num", text: String(Math.round(dep("WLD", y))) })
+      ]));
+    });
+    t.appendChild(tb); box.appendChild(t);
+  }
+
+  /* --------------------------------------------------------------- outlook */
+  function tile(label, value, unit, delta, sparkVals, sparkIdx) {
+    const t = h("div", { class: "tile" }, [
+      h("div", { class: "tile__label", text: label }),
+      h("div", { class: "tile__value" }, [value, unit ? h("small", { text: unit }) : null]),
+      delta ? h("div", { class: "tile__delta" }, delta) : null
+    ]);
+    if (sparkVals) { const sp = h("div", { class: "tile__spark" }); t.appendChild(sp); C.spark(sp, sparkVals, sparkIdx); }
+    return t;
+  }
+  const CONF_WORD = { 5: "Very high", 4: "High", 3: "Medium", 2: "Low", 1: "Very low" };
+  const CONF_NAME = { people: "Who is of working age", tech: "What machines can do, and how widely they are used", rules: "Rules and institutions: who gets the gains" };
+  const SYMBOL = { "2": "++", "1": "+", "0": "=", "-1": MINUS, "-2": MINUS + MINUS };
+  const cellClass = r => "cell cell--" + (r < 0 ? "m" + -r : r);
+  const swClass = r => "sw sw--" + (r > 0 ? "p" + r : r < 0 ? "n" + -r : "0");
+
+  function renderOutlook() {
+    const hz = D.horizons.find(x => x.year === state.year), sc = scen(state.scen), sv = hz.scen[state.scen];
+    const y = state.year, yi = pi(y), hi = HORIZONS.indexOf(y);
+    $("plateYear").textContent = y;
+    $("platePlus").textContent = hz.plus + " years from now";
+    $("plateTitle").textContent = hz.title;
+    $("plateAge").textContent = "Someone born in " + state.born + " is " + stage(y - state.born) + ".";
+
+    $("worldH").textContent = "The world in " + y;
+    const tiles = $("worldTiles"); clear(tiles);
+    const tw = words(total("WLD", y)), dTot = total("WLD", y) - total("WLD", BASE);
+    tiles.appendChild(tile("People in the world", tw.v, tw.u, sign(dTot) + inWords(dTot) + " since 2026", PY.map(yy => sum3("WLD", yy)), yi));
+    const shareOld = y2 => olds("WLD", y2) / total("WLD", y2);
+    tiles.appendChild(tile("Aged 65 and over", pct(shareOld(y), 1), null, inWords(olds("WLD", y)) + " people; " + pct(shareOld(BASE), 1) + " in 2026", PY.map(yy => at("WLD", "old", yy) / sum3("WLD", yy)), yi));
+    const ww = words(at("WLD", "work", y)), dW = at("WLD", "work", y) - at("WLD", "work", BASE);
+    tiles.appendChild(tile("Of working age, 15 to 64", ww.v, ww.u, sign(dW) + inWords(dW) + " since 2026", E.WLD.work, yi));
+    const afr = y2 => at("AFR", "work", y2) / at("WLD", "work", y2);
+    tiles.appendChild(tile("Share of working-age people who live in Africa", pct(afr(y), 1), null, pct(afr(BASE), 1) + " in 2026", PY.map(afr), yi));
+    const wp = $("worldProse"); clear(wp); hz.world.forEach(o => wp.appendChild(para(o)));
+
+    $("marketH").textContent = "The job market in " + y;
+    const ms = $("marketScen"); clear(ms);
+    ms.appendChild(h("i", { class: "scopt__key scopt__key--" + sc.id }));
+    ms.appendChild(document.createTextNode(sc.name + " scenario" + (sc.base ? ", the base case." : ".") + " Change it above to see how the picture shifts."));
+    $("marketHeadline").textContent = sv.headline;
+    const mp = $("marketProse"); clear(mp);
+    sv.market.forEach(o => mp.appendChild(para(o)));
+    const wl = h("p", { class: "worklife" }, [h("b", { text: "What working life is like" }), sv.worklife.t, " ", chips(sv.worklife.s, false)]);
+    mp.appendChild(wl);
+
+    const mt = $("modelTiles"); clear(mt);
+    const how = () => h("a", { href: "#models", text: "How this is calculated" });
+    mt.appendChild(tile("Tasks people were paid for in 2026 that machines now do", "about " + pct(tasks(y, sc.half)), null, ["Stylised path: half by " + sc.half + ". ", how()]));
+    mt.appendChild(tile("Jobs in kinds of work that did not exist in 2026", "about " + pct(newWork(y, sc.churn)), null, [(sc.churn === 1 ? "At" : "At " + sc.churn + " times") + " the 1940–2018 pace of renewal. ", how()]));
+
+    const lists = $("marketLists"); clear(lists);
+    const rated = D.families.map((f, i) => ({ f, r: f.r[state.scen][hi], i }));
+    const more = rated.filter(x => x.r > 0).sort((a, b) => b.r - a.r || a.i - b.i).slice(0, 5);
+    const less = rated.filter(x => x.r < 0).sort((a, b) => a.r - b.r || b.i - a.i).slice(0, 5);
+    const famItem = x => h("li", null, h("button", { type: "button", title: D.ratingLabels[x.r] + ". Select to see why.", on: { click: () => { setState({ family: x.f.id }); $("jobs").scrollIntoView(); } } }, x.f.name));
+    const listBlock = (title, sw, items, empty) => h("div", null, [h("h4", null, [sw ? h("i", { class: sw }) : null, title]), h("ul", null, items.length ? items : [h("li", { text: empty })])]);
+    lists.appendChild(listBlock("More work than in 2026", "sw sw--p2", more.map(famItem), "None in this scenario."));
+    lists.appendChild(listBlock("Less work than in 2026", "sw sw--n2", less.map(famItem), "None yet."));
+    lists.appendChild(listBlock("New kinds of work", null, sv.emerging.map(t => h("li", { text: t })), ""));
+
+    const sure = $("sureList"); clear(sure); hz.sure.forEach(o => sure.appendChild(h("li", null, [o.t, " ", chips(o.s)])));
+    const open = $("openList"); clear(open); hz.open.forEach(t => open.appendChild(h("li", { text: t })));
+    const cb = $("confBox"); clear(cb);
+    ["people", "tech", "rules"].forEach(k => {
+      const c = hz.confidence[k];
+      const dots = h("span", { class: "dots", role: "img", "aria-label": CONF_WORD[c.level] + " confidence, " + c.level + " out of 5" }, [1, 2, 3, 4, 5].map(n => h("i", { class: n <= c.level ? "on" : null })));
+      cb.appendChild(h("div", { class: "conf__row" }, [
+        h("div", { class: "conf__top" }, [h("span", { text: CONF_NAME[k] }), h("span", null, [h("span", { class: "conf__word", text: CONF_WORD[c.level] }), dots])]),
+        h("div", { class: "conf__note", text: c.note })
+      ]));
+    });
+
+    const st = $("stepper"); clear(st);
+    if (hi > 0) st.appendChild(h("button", { type: "button", class: "stepbtn", on: { click: () => { setState({ year: HORIZONS[hi - 1] }, { announce: true }); $("outlook").scrollIntoView(); } } }, "Back to " + HORIZONS[hi - 1]));
+    if (hi < HORIZONS.length - 1) st.appendChild(h("button", { type: "button", class: "stepbtn stepbtn--next", on: { click: () => { setState({ year: HORIZONS[hi + 1] }, { announce: true }); $("outlook").scrollIntoView(); } } }, "Go on to " + HORIZONS[hi + 1]));
+  }
+
+  /* ---------------------------------------------------------------- people */
+  const groupSeg = radios($("groupSeg"), P.groups.map(g => ({ value: g.id, label: g.label })), v => {
+    const g = P.groups.find(x => x.id === v);
+    setState({ group: v, place: g.ids.includes(state.place) ? state.place : g.ids[0] });
+  });
+  $("popTableBtn").addEventListener("click", () => toggleTable("popTableBtn", "popTable"));
+  $("tasksTableBtn").addEventListener("click", () => toggleTable("tasksTableBtn", "tasksTable"));
+  function toggleTable(btnId, boxId) {
+    const b = $(btnId), box = $(boxId), open = box.hidden;
+    box.hidden = !open; b.setAttribute("aria-expanded", open ? "true" : "false"); b.textContent = open ? "Hide table" : "Show as table";
+    markScrollables();
+  }
+  function table(head, rows, onIndex) {
+    const t = h("table");
+    t.appendChild(h("thead", null, h("tr", null, head.map(c => h("th", { scope: "col", class: c.num ? "num" : null }, c.sub ? [c.label, h("span", { class: "sub", text: c.sub })] : c.label)))));
+    const tb = h("tbody");
+    rows.forEach((r, i) => tb.appendChild(h("tr", { class: i === onIndex ? "is-on" : null }, r.map((c, j) => j === 0 ? h("th", { scope: "row" }, c) : h("td", { class: head[j].num ? "num" : null }, c)))));
+    t.appendChild(tb); return t;
+  }
+
+  function renderPeople() {
+    const y = state.year, g = P.groups.find(x => x.id === state.group);
+    groupSeg.set(state.group);
+    $("barsTitle").textContent = "Change in working-age population, 2026 to " + y;
+    const rows = g.ids.map(id => ({ id, v: at(id, "work", y) / at(id, "work", BASE) - 1 })).sort((a, b) => b.v - a.v);
+    const lo = Math.min(0, Math.min.apply(null, rows.map(r => r.v))), hi = Math.max(0, Math.max.apply(null, rows.map(r => r.v)));
+    const span = hi - lo || 1, X = v => ((v - lo) / span) * 100;
+    const bars = $("barsChart"); clear(bars);
+    bars.style.setProperty("--pl", lo < 0 ? "3.1rem" : "0.2rem"); bars.style.setProperty("--pr", hi > 0 ? "3.3rem" : "0.2rem");
+    rows.forEach(r => {
+      const neg = r.v < 0, w = Math.abs(X(r.v) - X(0));
+      const plot = h("span", { class: "brow__plot" }, [
+        h("span", { class: "brow__zero", style: "left:" + X(0) + "%" }),
+        h("span", { class: "brow__bar" + (neg ? " brow__bar--neg" : ""), style: "left:" + (neg ? X(r.v) : X(0)) + "%;width:" + w + "%" }),
+        h("span", { class: "brow__val", style: neg ? "right:calc(" + (100 - X(r.v)) + "% + 6px)" : "left:calc(" + X(r.v) + "% + 6px)", text: spct(r.v) })
+      ]);
+      const info = () => ({ title: nameOf(r.id), rows: [
+        { value: spct(r.v, 1), label: "change, 2026 to " + y },
+        { value: sign(at(r.id, "work", y) - at(r.id, "work", BASE)) + short(at(r.id, "work", y) - at(r.id, "work", BASE)), label: "people aged 15 to 64" }
+      ], foot: short(at(r.id, "work", BASE)) + " in 2026, " + short(at(r.id, "work", y)) + " in " + y });
+      const b = h("button", { type: "button", class: "brow", "aria-pressed": r.id === state.place ? "true" : "false", on: {
+        click: () => setState({ place: r.id }),
+        pointermove: e => C.tip.show(e.clientX, e.clientY, info()),
+        pointerleave: () => C.tip.hide(),
+        focus: e => { const bb = e.currentTarget.getBoundingClientRect(); C.tip.show(bb.right - 40, bb.top, info()); },
+        blur: () => C.tip.hide()
+      } }, [h("span", { class: "brow__name", text: shortOf(r.id) }), " ", plot, h("span", { class: "vh", text: " by " + y + ". Show its path." })]);
+      bars.appendChild(b);
+    });
+
+    const id = state.place, e = E[id];
+    $("lineTitle").textContent = "Working-age population, " + nameOf(id);
+    C.lineChart($("lineChart"), {
+      years: PY, values: e.work, markYear: y, xTicks: [2026, 2036, 2046, 2056, 2066, 2076],
+      label: "Line chart of the population aged 15 to 64 in " + nameOf(id) + ", 2026 to 2076. Use the arrow keys to read values, or open the table below.",
+      yFormat: axisFmt, valueFormat: short,
+      tooltip: i => ({ title: nameOf(id) + ", " + PY[i], rows: [
+        { value: short(e.work[i]), label: "aged 15 to 64" },
+        { value: short(e.old[i]), label: "aged 65 and over" },
+        { value: short(e.young[i]), label: "under 15" }
+      ], foot: Math.round((100 * e.old[i]) / e.work[i]) + " people aged 65+ per 100 of working age" })
+    });
+    const pt = $("placeTiles"); clear(pt);
+    const w = words(at(id, "work", y)), ch = at(id, "work", y) / at(id, "work", BASE) - 1;
+    pt.appendChild(tile("Aged 15 to 64 in " + y, w.v, w.u, spct(ch, 1) + " since 2026"));
+    pt.appendChild(tile("Aged 65+ per 100 of working age", String(Math.round(dep(id, y))), null, Math.round(dep(id, BASE)) + " in 2026"));
+    const pk = e.work.indexOf(Math.max.apply(null, e.work));
+    pt.appendChild(tile("Working-age population peaks", pk === 0 ? "by 2026" : pk === PY.length - 1 ? "after 2076" : "about " + PY[pk], null, pk === 0 ? "Already falling" : "at " + inWords(e.work[pk])));
+    const note = $("placeNote");
+    note.textContent = D.regionNotes[id] || (nameOf(id) + "’s working-age population goes from " + inWords(e.work[0]) + " in 2026 to " + inWords(e.work[PY.length - 1]) + " in 2076, a change of " + spct(e.work[PY.length - 1] / e.work[0] - 1) + ". For every 100 people of working age there are " + Math.round(dep(id, BASE)) + " aged 65 or over today and " + Math.round(dep(id, 2076)) + " in 2076.");
+    const pb = $("popTable"); clear(pb);
+    pb.appendChild(table(
+      [{ label: "Year" }, { label: "Aged 15 to 64", num: true }, { label: "Aged 65+", num: true }, { label: "Under 15", num: true }, { label: "65+ per 100 of working age", num: true }],
+      PY.map((yy, i) => [String(yy), fmtInt(e.work[i]), fmtInt(e.old[i]), fmtInt(e.young[i]), String(Math.round((100 * e.old[i]) / e.work[i]))]), pi(y)));
+    const src = $("peopleSrc"); clear(src);
+    src.appendChild(document.createTextNode("Source: United Nations, World Population Prospects 2024, medium variant, via Our World in Data. "));
+    src.appendChild(chips(["un"]));
+  }
+
+  /* ------------------------------------------------------------------ jobs */
+  const sortSeg = radios($("sortSeg"), [{ value: "group", label: "Default order" }, { value: "year", label: "Sort by selected year" }], v => setState({ sort: v }));
+  (function scaleLegend() {
+    const box = $("scaleLegend");
+    [2, 1, 0, -1, -2].forEach(r => box.appendChild(h("span", { class: "cellkey" }, [h("span", { class: cellClass(r) + " cell--key", "aria-hidden": "true", text: SYMBOL[r] }), D.ratingShort[r]])));
+    box.appendChild(h("span", { text: "work than in 2026" }));
+  })();
+
+  function renderJobs() {
+    const y = state.year, hi = HORIZONS.indexOf(y), sc = scen(state.scen);
+    sortSeg.set(state.sort);
+    $("matrixCap").textContent = "Outlook for sixteen families of work at six dates, " + sc.name + " scenario, relative to 2026.";
+    const head = $("matrixHead"); clear(head);
+    const tr = h("tr", null, [h("th", { scope: "col", text: sc.name + " scenario" })]);
+    D.horizons.forEach(x => tr.appendChild(h("th", { scope: "col" }, h("button", { type: "button", class: "mhead", "aria-pressed": x.year === y ? "true" : "false", "aria-label": x.year + ", " + x.plus + " years from now", on: { click: () => setState({ year: x.year }, { announce: true }) } }, [h("span", { class: "y4", text: String(x.year) }), h("span", { class: "y2", text: "’" + String(x.year).slice(2) }), h("small", { text: "+" + x.plus })]))));
+    head.appendChild(tr);
+    const body = $("matrixBody"); clear(body);
+    let fams = D.families.map((f, i) => ({ f, i }));
+    if (state.sort === "year") fams.sort((a, b) => b.f.r[state.scen][hi] - a.f.r[state.scen][hi] || a.i - b.i);
+    fams.forEach(({ f }) => {
+      const row = h("tr", { class: f.id === state.family ? "is-on" : null });
+      row.appendChild(h("th", { scope: "row" }, h("button", { type: "button", class: "mrow", "aria-pressed": f.id === state.family ? "true" : "false", on: { click: () => setState({ family: f.id }) } }, shy(f.name))));
+      f.r[state.scen].forEach((r, k) => {
+        const yr = HORIZONS[k];
+        const info = () => ({ title: f.name, rows: [{ value: D.ratingLabels[r], label: "" }], foot: yr + ", " + sc.name + " scenario" });
+        row.appendChild(h("td", { class: yr === y ? "is-col" : null }, h("button", { type: "button", class: cellClass(r), "aria-label": f.name + ", " + yr + ": " + D.ratingLabels[r], on: {
+          click: () => setState({ family: f.id, year: yr }, { announce: true }),
+          pointermove: e => C.tip.show(e.clientX, e.clientY, info()), pointerleave: () => C.tip.hide(),
+          focus: e => { const bb = e.currentTarget.getBoundingClientRect(); C.tip.show(bb.right, bb.top, info()); }, blur: () => C.tip.hide()
+        } }, SYMBOL[r])));
+      });
+      body.appendChild(row);
+    });
+
+    const f = D.families.find(x => x.id === state.family), panel = $("familyPanel"); clear(panel);
+    const r = f.r[state.scen][hi];
+    panel.appendChild(h("h3", { class: "family__name", text: f.name }));
+    panel.appendChild(h("p", { class: "family__now" }, [h("span", { class: cellClass(r) + " cell--key", "aria-hidden": "true", text: SYMBOL[r] }), D.ratingLabels[r] + " in " + y + " (" + sc.name + ")."]));
+    panel.appendChild(h("p", { class: "family__why", text: f.why }));
+    const mini = h("table", { class: "mini" });
+    mini.appendChild(h("caption", { class: "vh", text: f.name + ": outlook under each scenario" }));
+    mini.appendChild(h("thead", null, h("tr", null, [h("th", { scope: "col" }, h("span", { class: "vh", text: "Scenario" }))].concat(HORIZONS.map(yy => h("th", { scope: "col", text: "’" + String(yy).slice(2) }))))));
+    const mb = h("tbody");
+    SC.forEach(s => mb.appendChild(h("tr", { class: s.id === state.scen ? "is-on" : null }, [h("th", { scope: "row", text: s.name })].concat(f.r[s.id].map((rr, k) => h("td", null, h("span", { class: cellClass(rr), title: HORIZONS[k] + ", " + s.name + ": " + D.ratingLabels[rr] }, [h("span", { "aria-hidden": "true", text: SYMBOL[rr] }), h("span", { class: "vh", text: D.ratingLabels[rr] })])))))));
+    mini.appendChild(mb); panel.appendChild(mini);
+    const bands = [{ label: "To 2036", on: y <= 2036 }, { label: "2046 to 2056", on: y === 2046 || y === 2056 }, { label: "2066 to 2076", on: y >= 2066 }];
+    const arc = h("div", { class: "arc" });
+    bands.forEach((b, k) => arc.appendChild(h("div", { class: "arc__item" + (b.on ? " is-on" : "") }, [h("div", { class: "arc__when", text: b.label }), h("div", { text: f.arc[k] })])));
+    panel.appendChild(arc);
+    panel.appendChild(h("p", { class: "family__src" }, [chips(f.s, true)]));
+  }
+
+  /* ------------------------------------------------------------- reasoning */
+  (function steps() {
+    const ol = $("steps");
+    D.logic.forEach((s, i) => {
+      const li = h("li", { class: "step" }, [h("h3", { class: "step__title", text: s.title }), h("p", { class: "step__body" }, [s.body, " ", chips(s.s)])]);
+      if (i === 0) li.appendChild(h("div", { class: "step__extra", id: "cohorts" }));
+      ol.appendChild(li);
+    });
+  })();
+  const ALLYEARS = []; for (let yy = BASE; yy <= 2076; yy++) ALLYEARS.push(yy);
+  const halfRange = $("halfRange"), churnRange = $("churnRange");
+  halfRange.addEventListener("input", () => setState({ half: +halfRange.value }));
+  churnRange.addEventListener("input", () => setState({ churn: +churnRange.value }));
+  $("tryReset").addEventListener("click", () => setState({ half: null, churn: null }));
+
+  function renderReasoning() {
+    const y = state.year, sc = scen(state.scen);
+    const co = $("cohorts"); clear(co);
+    const box = h("div", { class: "cohorts" }, [h("div", { class: "cohorts__cap", text: "Share of each year’s working-age birth cohorts already born in 2026" })]);
+    HORIZONS.forEach(yy => { const v = D.cohortsBorn[yy]; box.appendChild(h("div", { class: "cohort" + (yy === y ? " is-on" : "") }, [h("span", { text: String(yy) }), h("span", { class: "cohort__track" }, h("span", { class: "cohort__fill", style: "width:" + v + "%" })), h("span", { class: "cohort__v", text: v + "%" })])); });
+    co.appendChild(box);
+
+    const half = state.half === null ? sc.half : state.half, churn = state.churn === null ? sc.churn : state.churn;
+    const custom = state.half !== null && state.half !== sc.half;
+    halfRange.value = half; churnRange.value = churn;
+    $("halfOut").textContent = String(half);
+    $("churnOut").textContent = trim(churn, 1) + "×";
+    const series = SC.map(s => ({ id: s.id, name: s.name, half: s.half, on: s.id === state.scen && !custom, values: ALLYEARS.map(yy => tasks(yy, s.half)) }));
+    if (custom) series.push({ id: "custom", name: "Your setting", half, on: true, values: ALLYEARS.map(yy => tasks(yy, half)) });
+    const lg = $("tasksLegend"); clear(lg);
+    series.forEach(s => lg.appendChild(h("span", { class: "key" }, [h("i", { class: "key__line", style: "color:" + (s.id === "custom" ? "var(--ink)" : "var(--sc-" + s.id + ")") }), s.name + ": half by " + s.half])));
+    C.curveChart($("tasksChart"), {
+      years: ALLYEARS, series, markYear: y, cap: CAP, xTicks: [2026, 2036, 2046, 2056, 2066, 2076],
+      label: "Line chart: share of 2026’s paid tasks done by machines, 2026 to 2076, for three scenarios. Use the arrow keys to read values, or open the table below.",
+      tooltip: i => ({ title: String(ALLYEARS[i]), rows: series.map(s => ({ key: s.id === "custom" ? "none" : s.id, value: pct(s.values[i]), label: s.name })), foot: "of the tasks people were paid for in 2026" })
+    });
+    const tt = $("tasksTable"); clear(tt);
+    tt.appendChild(table(
+      [{ label: "Year" }].concat(SC.map(s => ({ label: s.name, sub: "tasks done by machines", num: true }))).concat(SC.map(s => ({ label: s.name, sub: "jobs in new kinds of work", num: true }))),
+      HORIZONS.map(yy => [String(yy)].concat(SC.map(s => pct(tasks(yy, s.half)))).concat(SC.map(s => pct(newWork(yy, s.churn))))), HORIZONS.indexOf(y)));
+    const tr = $("tryTable"); clear(tr);
+    tr.appendChild(table([{ label: "Year" }, { label: "Tasks done by machines", num: true }, { label: "Jobs in new kinds of work", num: true }],
+      HORIZONS.map(yy => [String(yy), pct(tasks(yy, half)), pct(newWork(yy, churn))]), HORIZONS.indexOf(y)));
+  }
+
+  /* ---------------------------------------------- static blocks (render once) */
+  (function evidence() {
+    const fc = D.forecasters;
+    $("fcTable").appendChild(table(
+      [{ label: "United States" }, { label: "Latest", num: true }, { label: "2030", sub: "central", num: true }, { label: "2030", sub: "if AI is rapid", num: true }, { label: "2050", sub: "central", num: true }, { label: "2050", sub: "if AI is rapid", num: true }],
+      fc.rows.map(r => [r.measure, r.latest || "", r.y2030[0], r.y2030[1], r.y2050[0], r.y2050[1]])));
+    const fn = $("fcNote"); fn.appendChild(document.createTextNode(fc.note + " GDP growth is the average for 2025–29 and for 2045–49. Even in the rapid case, the authors note, economists expect large shifts but “not the transformative acceleration some have predicted”. ")); fn.appendChild(chips(fc.s));
+
+    const sp = h("table");
+    sp.appendChild(h("thead", null, h("tr", null, ["Signpost", "Latest reading", "Points to a gradual path if", "Points to a rapid path if"].map(t => h("th", { scope: "col", text: t })))));
+    const sb = h("tbody");
+    D.signposts.forEach(s => sb.appendChild(h("tr", null, [h("th", { scope: "row", text: s.name }), h("td", { "data-label": "Latest reading" }, [s.now + " ", chips(s.s)]), h("td", { "data-label": "Points to a gradual path if", text: s.slow }), h("td", { "data-label": "Points to a rapid path if", text: s.fast })])));
+    sp.appendChild(sb); $("spTable").appendChild(sp);
+    D.alsoWatch.forEach(o => $("alsoWatch").appendChild(h("li", null, [o.t, " ", chips(o.s)])));
+
+    D.track.forEach(t => $("track").appendChild(h("div", { class: "track__item" }, [
+      h("div", null, [h("span", { class: "track__when", text: t.when }), h("span", { class: "track__who", text: t.who })]),
+      h("div", { class: "track__col" }, [h("b", { text: "What was said" }), t.said]),
+      h("div", { class: "track__col" }, [h("b", { text: "What happened" }), t.happened, " ", chips(t.s)]),
+      h("div", { class: "track__col track__col--lesson" }, [h("b", { text: "What it teaches" }), t.lesson])
+    ])));
+
+    D.method.forEach(t => $("methodList").appendChild(h("li", { text: t })));
+    Object.keys(D.sources).forEach(id => { const s = D.sources[id]; $("srcList").appendChild(h("li", { id: "src-" + id }, h("div", null, [h("a", { href: s.url, target: "_blank", rel: "noopener", text: s.title }), h("span", { text: s.org })]))); });
+    $("compiled").textContent = D.meta.compiled;
+  })();
+
+  /* ----------------------------------------------------------------- theme */
+  (function theme() {
+    const btn = $("themeBtn"), root = document.documentElement;
+    const isDark = () => root.getAttribute("data-theme") === "dark" || (!root.getAttribute("data-theme") && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+    const sync = () => { const d = isDark(); btn.textContent = d ? "Light mode" : "Dark mode"; btn.setAttribute("aria-pressed", d ? "true" : "false"); };
+    btn.addEventListener("click", () => { const next = isDark() ? "light" : "dark"; root.setAttribute("data-theme", next); try { localStorage.setItem("fjm-theme", next); } catch (e) { /* storage unavailable */ } sync(); });
+    sync();
+  })();
+
+  /* ---------------------------------------------------------------- render */
+  // a table that scrolls sideways has to be reachable from the keyboard
+  const SCROLL_NAMES = { glanceTable: "All six years at a glance", popTable: "Population table", tasksTable: "Model values table", tryTable: "Your settings table", fcTable: "Economists’ forecasts table", spTable: "Signposts table" };
+  function markScrollables() {
+    document.querySelectorAll(".tablewrap").forEach(el => {
+      const scrolls = !el.hidden && el.scrollWidth > el.clientWidth + 1;
+      if (scrolls) { el.setAttribute("tabindex", "0"); el.setAttribute("role", "region"); el.setAttribute("aria-label", (SCROLL_NAMES[el.id] || "Table") + ", scrolls sideways"); }
+      else { el.removeAttribute("tabindex"); el.removeAttribute("role"); el.removeAttribute("aria-label"); }
+    });
+  }
+  function render() { renderHero(); renderGlance(); renderOutlook(); renderPeople(); renderJobs(); renderReasoning(); markScrollables(); }
+
+  // first paint: draw the route with its one orchestrated entrance
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  route.build(!reduce);
+  if (!reduce) { $("route").classList.add("is-drawing"); setTimeout(() => $("route").classList.remove("is-drawing"), 2400); }
+  render();
+
+  // the compact strip appears once the main controls have scrolled out of view
+  // (a scroll check, not an IntersectionObserver: jumps via anchor links skip the observer)
+  (function strip() {
+    const sw = $("scenSwitch"), el = $("strip"); let ticking = false;
+    const sync = () => { ticking = false; el.hidden = sw.getBoundingClientRect().bottom > 40; };
+    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
+    sync();
+  })();
+
+  // redraw width-dependent pieces when the layout width changes
+  let lastW = window.innerWidth, timer = null;
+  window.addEventListener("resize", () => {
+    if (window.innerWidth === lastW) return;
+    lastW = window.innerWidth; clearTimeout(timer);
+    timer = setTimeout(() => { route.build(false); render(); }, 120);
+  });
+})();

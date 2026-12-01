@@ -1,0 +1,135 @@
+#!/usr/bin/env node
+/*
+ * Checks the numbers quoted in the site's text against the data and the two
+ * stylised models. Run from the repository root:  node tools/verify.mjs
+ * Exits with a non-zero status if any check fails.
+ */
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+const require = createRequire(import.meta.url);
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+globalThis.window = globalThis;
+for (const f of ["data-population.js", "data-content.js", "data-reference.js"]) require(path.join(root, "assets/js", f));
+const D = globalThis.FJM, P = D.population, E = P.entities, Y = P.years;
+
+const at = (id, k, y) => E[id][k][Y.indexOf(y)];
+const work = (id, y) => at(id, "work", y);
+const chg = (id, y) => work(id, y) / work(id, 2026) - 1;
+const diff = (id, y) => (work(id, y) - work(id, 2026)) / 1e6;
+const dep = (id, y) => (100 * at(id, "old", y)) / work(id, y);
+const total = (id, y) => at(id, "old", y) + work(id, y) + at(id, "young", y);
+const restOfWorld = y => (work("WLD", y) - work("AFR", y) - (work("WLD", 2026) - work("AFR", 2026))) / 1e6;
+const peak = id => Y[E[id].work.indexOf(Math.max(...E[id].work))];
+
+// the two models, exactly as in assets/js/app.js
+const BASE = 2026, CAP = 0.85, F0 = 0.06, RENEW = -Math.log(0.4) / 78;
+function tasks(year, half) {
+  const k = Math.log((CAP / F0 - 1) / (CAP / 0.5 - 1)) / (half - BASE);
+  const t0 = half + Math.log(CAP / 0.5 - 1) / k;
+  return CAP / (1 + Math.exp(-k * (year - t0)));
+}
+const newWork = (year, mult) => 1 - Math.exp(-RENEW * mult * (year - BASE));
+const HOURS = Math.log(0.5) / 147; // hours halved between 1870 and 2017
+
+let failed = 0, n = 0;
+function check(label, got, want, tol) {
+  n++;
+  const ok = Math.abs(got - want) <= tol;
+  if (!ok) failed++;
+  console.log((ok ? "ok   " : "FAIL ") + label.padEnd(74) + String(+got.toFixed(3)).padStart(10) + "  (text says " + want + ")");
+}
+function truthy(label, cond) { n++; if (!cond) failed++; console.log((cond ? "ok   " : "FAIL ") + label); }
+
+console.log("-- data integrity");
+let worstGap = 0;
+for (const k of ["old", "work", "young"]) Y.forEach((y, i) => {
+  const s = ["AFR", "ASI", "EUR", "LAC", "NAM", "OCE"].reduce((a, r) => a + E[r][k][i], 0);
+  worstGap = Math.max(worstGap, Math.abs(s - E.WLD[k][i]));
+});
+truthy(`six regions sum to the world total in every year and age band (largest gap: ${worstGap} people)`, worstGap <= 100);
+truthy("every place has eleven values in each age band", Object.values(E).every(e => ["old", "work", "young"].every(k => Array.isArray(e[k]) && e[k].length === Y.length && e[k].every(v => Number.isFinite(v) && v > 0))));
+truthy("every job family has six ratings between -2 and 2 for each scenario", D.families.every(f => D.scenarios.every(s => Array.isArray(f.r[s.id]) && f.r[s.id].length === D.horizons.length && f.r[s.id].every(v => Number.isInteger(v) && v >= -2 && v <= 2))));
+truthy("scenario odds sum to 100%", Math.abs(D.scenarios.reduce((a, s) => a + s.odds, 0) - 100) < 0.11);
+for (const y of Object.keys(D.worldTotals)) check("UN world total " + y + " within 0.1% of the three age bands", D.worldTotals[y] / total("WLD", +y) - 1, 0, 0.001);
+truthy("every cited source id exists", (() => { const used = new Set(); const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === "object") { if (Array.isArray(o.s)) o.s.forEach(x => used.add(x)); Object.values(o).forEach(walk); } }; [D.horizons, D.families, D.logic, D.signposts, D.alsoWatch, D.track, D.forecasters].forEach(walk); return [...used].every(x => D.sources[x]); })());
+
+console.log("\n-- 2031");
+check("world working-age population, change since 2026 (millions)", diff("WLD", 2031), 226, 1);
+check("Africa (millions)", diff("AFR", 2031), 128, 1);
+check("China (millions)", diff("CHN", 2031), -24, 1);
+check("Europe (millions)", diff("EUR", 2031), -10, 1);
+check("share of world population aged 65+ (%)", (100 * at("WLD", "old", 2031)) / total("WLD", 2031), 12.0, 0.2);
+console.log("\n-- 2036");
+check("China (millions)", diff("CHN", 2036), -75, 1);
+check("Japan (%)", 100 * chg("JPN", 2036), -9, 0.6);
+check("South Korea (%)", 100 * chg("KOR", 2036), -13, 0.6);
+check("Europe (%)", 100 * chg("EUR", 2036), -5, 0.6);
+check("Africa (millions)", diff("AFR", 2036), 260, 1);
+check("India (millions)", diff("IND", 2036), 85, 1);
+check("Asia's working-age population peaks (five-year data)", peak("ASI"), 2036, 5);
+console.log("\n-- 2046");
+check("China (millions)", diff("CHN", 2046), -195, 1);
+check("China (%)", 100 * chg("CHN", 2046), -20, 0.6);
+check("Japan (%)", 100 * chg("JPN", 2046), -22, 0.6);
+check("South Korea (%)", 100 * chg("KOR", 2046), -28, 0.6);
+check("Europe (%)", 100 * chg("EUR", 2046), -12, 0.6);
+check("India's working-age population peaks", peak("IND"), 2046, 5);
+check("India's peak (billions)", Math.max(...E.IND.work) / 1e9, 1.13, 0.01);
+check("Africa (%)", 100 * chg("AFR", 2046), 58, 0.6);
+check("Africa's share of the world's working-age people (%)", (100 * work("AFR", 2046)) / work("WLD", 2046), 23.9, 0.1);
+console.log("\n-- 2056");
+check("world outside Africa (millions)", restOfWorld(2056), -55, 1);
+check("Africa (millions)", diff("AFR", 2056), 804, 1);
+check("China (%)", 100 * chg("CHN", 2056), -34, 0.6);
+check("South Korea (%)", 100 * chg("KOR", 2056), -40, 0.6);
+check("Japan (%)", 100 * chg("JPN", 2056), -28, 0.6);
+truthy("Nigeria and Pakistan each have more working-age people than the US", work("NGA", 2056) > work("USA", 2056) && work("PAK", 2056) > work("USA", 2056));
+console.log("\n-- 2066");
+check("China (%)", 100 * chg("CHN", 2066), -43, 0.6);
+check("South Korea (%)", 100 * chg("KOR", 2066), -52, 0.6);
+check("Africa's share (%)", (100 * work("AFR", 2066)) / work("WLD", 2066), 31.5, 0.1);
+check("Nigeria + Pakistan + Ethiopia + DR Congo (millions)", (work("NGA", 2066) + work("PAK", 2066) + work("ETH", 2066) + work("COD", 2066)) / 1e6, 950, 5);
+check("world: people 65+ per 100 of working age", dep("WLD", 2066), 31, 0.5);
+check("world working-age population (billions)", work("WLD", 2066) / 1e9, 6.3, 0.05);
+console.log("\n-- 2076");
+check("world outside Africa (millions)", restOfWorld(2076), -430, 5);
+check("Africa (billions)", diff("AFR", 2076) / 1e3, 1.26, 0.01);
+check("Africa's share (%)", (100 * work("AFR", 2076)) / work("WLD", 2076), 35, 0.2);
+check("China (%)", 100 * chg("CHN", 2076), -54, 0.6);
+truthy("China has fewer than half as many working-age people as India", work("CHN", 2076) < 0.5 * work("IND", 2076));
+truthy("South Korea has more people over 65 than of working age", at("KOR", "old", 2076) > work("KOR", 2076));
+truthy("Nigeria and Pakistan each exceed 300 million", work("NGA", 2076) > 3e8 && work("PAK", 2076) > 3e8);
+check("United States (millions)", work("USA", 2076) / 1e6, 235, 1);
+check("world: people 65+ per 100 of working age", dep("WLD", 2076), 35, 0.6);
+check("world today: people 65+ per 100 of working age", dep("WLD", 2026), 16, 0.3);
+check("China: people 65+ per 100 of working age", dep("CHN", 2076), 85, 0.6);
+check("share of world population aged 65+ (%)", (100 * at("WLD", "old", 2076)) / total("WLD", 2076), 21, 0.2);
+check("world working-age population peaks", peak("WLD"), 2071, 0);
+console.log("\n-- region notes");
+check("Europe 2076 (%)", 100 * chg("EUR", 2076), -24, 0.6);
+check("Europe 65+ per 100, 2026", dep("EUR", 2026), 33, 0.6);
+check("Europe 65+ per 100, 2076", dep("EUR", 2076), 53, 0.6);
+check("Latin America 2076 (%)", 100 * chg("LAC", 2076), -11, 0.6);
+check("Latin America: over-65s, multiple of 2026", at("LAC", "old", 2076) / at("LAC", "old", 2026), 2.74, 0.05);
+check("Northern America 2076 (%)", 100 * chg("NAM", 2076), 5, 0.6);
+check("Northern America: over-65s (%)", 100 * (at("NAM", "old", 2076) / at("NAM", "old", 2026) - 1), 65, 1);
+check("Oceania 2076 (%)", 100 * chg("OCE", 2076), 35, 0.6);
+check("Pakistan 2076 (%)", 100 * chg("PAK", 2076), 99, 1);
+
+console.log("\n-- stylised models");
+const S = Object.fromEntries(D.scenarios.map(s => [s.id, s]));
+for (const [id, y, want] of [["steady", 2036, 22], ["steady", 2046, 53], ["steady", 2056, 75], ["steady", 2066, 83], ["gradual", 2036, 13], ["gradual", 2046, 25], ["gradual", 2056, 43], ["gradual", 2066, 60], ["gradual", 2076, 72], ["rapid", 2036, 56], ["rapid", 2046, 83]])
+  check(`tasks done by machines, ${id}, ${y} (%)`, 100 * tasks(y, S[id].half), want, 1);
+for (const s of D.scenarios) { check(`curve starts at 6% in 2026 (${s.id})`, 100 * tasks(2026, s.half), 6, 0.01); check(`curve passes 50% in ${s.half} (${s.id})`, 100 * tasks(s.half, s.half), 50, 0.01); }
+for (const [id, y, want] of [["gradual", 2046, 21], ["gradual", 2056, 30], ["gradual", 2066, 37.5], ["gradual", 2076, 44], ["steady", 2046, 30], ["steady", 2056, 41], ["steady", 2066, 50.6], ["steady", 2076, 58.6]])
+  check(`jobs in new kinds of work, ${id}, ${y} (%)`, 100 * newWork(y, S[id].churn), want, 0.7);
+check("renewal rate implied by 60% new work over 1940-2018 (% a year)", 100 * RENEW, 1.2, 0.03);
+check("working year after 30 more years of the 150-year trend (% change)", 100 * (Math.exp(HOURS * 30) - 1), -13, 0.5);
+check("working year after 50 more years (% change)", 100 * (Math.exp(HOURS * 50) - 1), -21, 0.5);
+check("income multiple after 50 years at 1.5% a year", Math.pow(1.015, 50), 2.1, 0.02);
+check("job growth 2025-35 as a share of 2015-25 growth", 3.5 / 10.9, 0.33, 0.02);
+
+console.log(`\n${n} checks, ${failed} failed`);
+process.exit(failed ? 1 : 0);
