@@ -18,8 +18,8 @@ Pick a year and a scenario at the top of the page and every section follows.
 | Jobs | Sixteen families of work rated from "much less" to "much more" employment than in 2026, across the six years |
 | Reasoning | The five steps the outlook is built on, and two simple models you can change yourself |
 | Evidence | What forecasters disagree about, which early signs would tell the scenarios apart, and how earlier predictions about work turned out |
-| What to do | What follows for people who work or study, employers and policy makers, and what depends on the scenario |
-| Sources | Every source cited on the page, with links, and the method notes |
+| Solution: what to do | What follows for people who work or study, teachers and schools, employers and policy makers, and what depends on the scenario |
+| Sources | Every source cited on the page, with links, the method notes, and the posts on X that inform the Solution section |
 
 Enter a birth year to see how old you would be at each stop.
 
@@ -81,11 +81,16 @@ assets/js/charts.js           the route map and the charts (hand-written SVG)
 assets/js/app.js              state, the two models, and rendering
 assets/fonts/                 Overpass and Source Serif 4, with their licences
 tools/verify.mjs              number checks
+reference/                    notes on the posts and talks the Solution section draws on, by topic
 ```
 
 To change the content, edit the two `data-*.js` content files. Each statement lists the ids of its sources in an `s` array, and the ids are defined at the bottom of `data-reference.js`.
 
 The link above is served by GitHub Pages from the `main` branch, root folder (repository Settings, then Pages). The empty `.nojekyll` file tells Pages to serve the files as they are.
+
+## The reference folder
+
+[`reference/`](reference/) holds notes on posts and talks collected for the site, filed by topic: work and careers, working with AI, where AI is heading, and change to education. These are second-hand accounts, so each note says who posted it, which talk it reports, what could be checked against another source, and where the site uses it. They inform the Solution section only; no number on the site rests on them. To add one, add a note to the topic file, then an entry with `kind: "post"` to the sources in `data-reference.js`.
 
 ## Sources and credits
 

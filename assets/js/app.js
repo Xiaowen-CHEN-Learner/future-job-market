@@ -94,7 +94,7 @@
     const wrap = h("span", { class: "chips" });
     (ids || []).forEach(id => {
       const s = D.sources[id]; if (!s) return;
-      wrap.appendChild(h("a", { class: "chip", href: s.url, target: "_blank", rel: "noopener", title: s.org + ": " + s.title, text: s.label }));
+      wrap.appendChild(h("a", { class: s.kind === "post" ? "chip chip--post" : "chip", href: s.url, target: "_blank", rel: "noopener", title: s.org + ": " + s.title, text: s.label }));
     });
     if (view) wrap.appendChild(h("span", { class: "chip chip--view", title: "This passage goes beyond the sources: it is this site's interpretation.", text: "interpretation" }));
     return wrap;
@@ -487,7 +487,16 @@
     ])));
 
     D.method.forEach(t => $("methodList").appendChild(h("li", { text: t })));
-    Object.keys(D.sources).forEach(id => { const s = D.sources[id]; $("srcList").appendChild(h("li", { id: "src-" + id }, h("div", null, [h("a", { href: s.url, target: "_blank", rel: "noopener", text: s.title }), h("span", { text: s.org })]))); });
+    Object.keys(D.sources).filter(id => D.sources[id].kind !== "post").forEach(id => { const s = D.sources[id]; $("srcList").appendChild(h("li", { id: "src-" + id }, h("div", null, [h("a", { href: s.url, target: "_blank", rel: "noopener", text: s.title }), h("span", { text: s.org })]))); });
+    D.postTopics.forEach(tp => $("postGroups").appendChild(h("section", { class: "posts__group" }, [
+      h("h4", { class: "h4", text: tp.name }),
+      h("ul", { class: "posts__list" }, Object.keys(D.sources).filter(id => D.sources[id].kind === "post" && D.sources[id].topic === tp.id).map(id => { const s = D.sources[id]; return h("li", { id: "src-" + id }, [
+        h("a", { href: s.url, target: "_blank", rel: "noopener", text: s.title }),
+        h("span", { text: "Post on X by " + s.org }),
+        h("p", null, [s.note].concat(s.also ? [" Checked against: ", h("a", { href: s.also.url, target: "_blank", rel: "noopener", text: s.also.text }), "."] : []))
+      ]); }))
+    ])));
+    $("refFolder").href = D.referenceFolder;
     $("compiled").textContent = D.meta.compiled;
   })();
 

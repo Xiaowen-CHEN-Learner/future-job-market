@@ -266,21 +266,30 @@ FJM.track = [
 
 /* ------------------------------------------------------------- what to do
  * Actions that follow from the outlook. Each one names the finding it rests on.
- * The first three lists hold in every scenario; byScenario says what differs.
+ * The four lists hold in every scenario; byScenario says what differs.
+ * Source ids starting "x-" are posts on X (see FJM.postTopics below): commentary, not data.
  */
 FJM.actions = {
   groups: [
     { who: "If you work or study", items: [
-      { t: "Learn to direct and check AI inside your own field", why: `About 39% of employed Americans used generative AI at work in a given week of 2026, yet it assisted only 6% of hours. The advantage is in that gap: knowing a field well enough to set the task and to tell when the answer is wrong.`, s: ["stl", "wef"], view: true },
+      { t: "Learn to direct and check AI inside your own field", why: `About 39% of employed Americans used generative AI at work in a given week of 2026, yet it assisted only 6% of hours. The advantage is in that gap: knowing a field well enough to set the task and to tell when the answer is wrong.`, s: ["stl", "wef", "x-amodei"], view: true },
       { t: "Get real responsibility early", why: `The squeeze is on entry-level work: employment of 22-to-25-year-olds in the most exposed occupations is 19% behind their peers, while experienced workers show no such gap. Experience and judgment are what is protected, so choose first jobs, apprenticeships and projects for what they let you own.`, s: ["canaries", "bgi"], view: true },
       { t: "Lean towards work that needs hands, presence or a name on the decision", why: `Ageing fixes the demand: health care and social assistance supply 37% of new US jobs to 2035, and the world is short of health workers. Robots reach this work a decade or more after software reaches office work.`, s: ["bls", "who"], view: true },
-      { t: "Plan for several occupations and a longer working life", why: `About 60% of US jobs in 2018 were in kinds of work that did not exist in 1940, and pension ages are rising. Treat learning as something done every few years, not once, and keep the costs of changing direction low.`, s: ["autor", "oecd-pen"], view: true }
+      { t: "Plan for several occupations and a longer working life", why: `About 60% of US jobs in 2018 were in kinds of work that did not exist in 1940, and pension ages are rising. Treat learning as something done every few years, not once, and keep the costs of changing direction low.`, s: ["autor", "oecd-pen"], view: true },
+      { t: "Build the working method, not just the prompt", why: `Accounts of how Andrej Karpathy works with AI agents make one point twice over: results depend less on which model is used, or on clever prompts, than on what surrounds it. That means clean context, tools, a loop in which the work is checked, and limits on what the agent may do. It is a skill that can be practised now, and the courses for it are free.`, s: ["x-karpathy-harness", "x-karpathy-work", "x-amodei"], view: true },
+      { t: "Bring proof of what you can do, and knowledge a model lacks", why: `A former Citadel managing director expects the routine research work of a stock analyst to be automated within three years, and fewer hedge-fund jobs by 2028. His advice to students is to arrive with a set of tests showing what their AI work gets right, not a demonstration, and to build expertise that can be handed to a model. This is one practitioner's forecast, not a measurement.`, s: ["x-watson"], view: true }
+    ] },
+    { who: "If you teach or run a school", items: [
+      { t: "Move explanation and drill out of class time", why: `Demis Hassabis, who leads Google DeepMind, argues for turning the classroom round: rote learning done at home, at each pupil's own pace, with an AI tutor, and core lectures given once by the best teachers instead of being prepared separately in every school.`, s: ["x-hassabis"] },
+      { t: "Use class time for what a tutor cannot give", why: `He names what should fill the freed hours: people skills, projects, entrepreneurship, creativity and judgment. These match the work this site expects to last longest, the kind that needs presence, trust or a name on the decision.`, s: ["x-hassabis"], view: true },
+      { t: "Assess judgment and finished work, not recall", why: `When a correct answer costs almost nothing, an exam that rewards recall stops telling students apart. What employers still pay for is experience and judgment: experienced workers show no gap in the occupations where the youngest have fallen 19% behind.`, s: ["canaries"], view: true },
+      { t: "Teach every student to direct AI and to check it", why: `About 39% of employed Americans use generative AI at work in a given week, but for only 6% of hours. Using it well is the scarce skill, and it can be taught. Asked what a school-leaver should do, the head of Anthropic is reported to have answered: learn to use AI.`, s: ["stl", "x-amodei"], view: true }
     ] },
     { who: "If you employ people", items: [
       { t: "Redesign the work, not just the toolkit", why: `American factories took thirty years to gain from electricity because the gain came from rebuilding the factory, not from swapping the motor. The same lag separates firms that use AI from firms reorganised around it.`, s: ["farm", "census"], view: true },
       { t: "Keep hiring and training juniors", why: `Cutting entry-level roles saves money now and removes the people who would be your experienced staff in the 2040s, when the working-age population of ageing countries is smaller than today.`, s: ["bgi", "un"], view: true },
       { t: "In ageing countries, plan for too few workers", why: `The OECD's working-age population is projected to be 8% smaller by 2060. Automation there fills a gap before it displaces anyone; retention, older workers and migration matter as much as technology.`, s: ["oecd-emp"], view: true },
-      { t: "Keep a named person answerable for what machines decide", why: `Trust, law and liability are why the automation curves on this site level off below 100%. Firms that can show who is accountable will be allowed to automate more.`, s: [], view: true }
+      { t: "Keep a named person answerable for what machines decide", why: `Trust, law and liability are why the automation curves on this site level off below 100%. Firms that can show who is accountable will be allowed to automate more. Geoffrey Hinton's warning, that a system able to plan far ahead has a reason to avoid being switched off, is the far end of the same concern.`, s: ["x-hinton"], view: true }
     ] },
     { who: "If you make policy", items: [
       { t: "Rebuild the ladder into work", why: `If routine junior tasks go first, apprenticeships, paid traineeships and work-based study have to replace them as the way people gain experience.`, s: ["bgi"], view: true },
@@ -315,6 +324,7 @@ FJM.method = [
   `"Jobs in new kinds of work" extends one measured fact: about 60% of US employment in 2018 was in job titles that did not exist in 1940, a renewal rate of about 1.2% a year. Gradual uses that rate, Steady 1.5 times it, Rapid 2.5 times it. The multipliers are assumptions.`,
   `Job-family outlooks are judgments on a five-point scale relative to employment in 2026 ("much more" and "much less" mean roughly a quarter or more). They lean towards advanced and upper-middle-income economies; in poorer countries the same shifts arrive later.`,
   `Scenario odds are the average probabilities economists gave in 2025–26 to slow, moderate and rapid AI progress by 2030. They are used here as a rough guide to the three scenarios, which are defined by adoption, not capability alone.`,
+  `Posts on X are listed separately from the sources. They are second-hand summaries of talks and interviews, used only under "Solution: what to do" and marked "via X". No number on this site rests on them.`,
   `Not covered: wars, pandemics, financial crises and other shocks, which can dominate any five-year period. This is an outlook to think with, not advice on any personal, financial or career decision.`
 ];
 
@@ -357,5 +367,23 @@ FJM.sources = {
   "hours": { label: "Our World in Data", title: "Are we working more than ever?", org: "Our World in Data", url: "https://ourworldindata.org/working-more-than-ever" },
   "keynes": { label: "Keynes 1930", title: "Economic possibilities for our grandchildren", org: "John Maynard Keynes", url: "https://www.marxists.org/reference/subject/economics/keynes/1930/our-grandchildren.htm" },
   "frey": { label: "Frey & Osborne 2013", title: "The future of employment: how susceptible are jobs to computerisation?", org: "Oxford Martin School", url: "https://www.oxfordmartin.ox.ac.uk/publications/the-future-of-employment" },
-  "farm": { label: "US farm history", title: "Automation, history and jobs (farm employment and electrification figures from the US Council of Economic Advisers)", org: "Quartz", url: "https://qz.com/automation-history-jobs-ai-042026" }
+  "farm": { label: "US farm history", title: "Automation, history and jobs (farm employment and electrification figures from the US Council of Economic Advisers)", org: "Quartz", url: "https://qz.com/automation-history-jobs-ai-042026" },
+
+  /* Posts on X. kind "post" keeps them out of the numbered source list; they are shown
+   * under their topic instead. Notes on each are in the repository's reference/ folder. */
+  "x-watson": { kind: "post", topic: "work", label: "Watson, via X", title: "Michael Watson, former Citadel managing director, on AI and the long-short equity analyst", org: "Ethan Kho (@ethanrkho), 26 November 2026. In English.", url: "https://x.com/ethanrkho/status/2125991677164707985", note: `The interviewer's own summary of his conversation. Forecasts are the guest's opinion.` },
+  "x-amodei": { kind: "post", topic: "work", label: "Amodei, via X", title: "Dario Amodei on what a school-leaver should do, with a list of free AI courses", org: "@CoderDaMing, 21 November 2026. In Chinese.", url: "https://x.com/CoderDaMing/status/2124310952380407991", note: `The clip was not traced; the remarks match what he has said on the record. The 5% and 95% figures are the poster's own.`, also: { text: "Axios interview, 2025", url: "https://www.axios.com/2025/05/28/ai-jobs-white-collar-unemployment-anthropic" } },
+  "x-karpathy-harness": { kind: "post", topic: "practice", label: "Karpathy on harnesses, via X", title: "Andrej Karpathy on why agents fail: model, harness, loops", org: "Royce Chen (@rchen1386), 22 November 2026. In Chinese.", url: "https://x.com/rchen1386/status/2124465845284008268", note: `The five-minute clip and the words quoted from it were not traced to an original.` },
+  "x-karpathy-work": { kind: "post", topic: "practice", label: "Karpathy at work, via X", title: "Andrej Karpathy's working method: base model, clean context, tools", org: "@LanzhiAI, 21 November 2026. In Chinese.", url: "https://x.com/LanzhiAI/status/2124064775235580275", note: `Describes a 67-minute screen recording reposted from another account. The original was not traced.` },
+  "x-hinton": { kind: "post", topic: "ai", label: "Hinton, via X", title: "Geoffrey Hinton's Royal Institution lecture on digital and biological intelligence", org: "Hux (@huxlab), 21 November 2026. In Chinese.", url: "https://x.com/huxlab/status/2124320798152560708", note: `The lecture was given on 30 May 2025; the post does not date it. Its four points match published summaries.`, also: { text: "Lecture listing", url: "https://www.ianvisits.co.uk/calendar/discourse-digital-intelligence-vs-biological-intelligence-419270/" } },
+  "x-hassabis": { kind: "post", topic: "education", label: "Hassabis, via X", title: "Demis Hassabis on inverting the classroom", org: "Jay (@pu3he), 8 November 2026. In Chinese.", url: "https://x.com/pu3he/status/2119404517636890773", note: `His remarks are confirmed by a news report that quotes him. The harsher language about schools is the poster's.`, also: { text: "OfficeChai report", url: "https://officechai.com/ai/schools-should-eventually-be-about-projects-creativity-personalized-ai-will-take-care-of-rote-learning-demis-hassabis/" } }
 };
+
+/* topics for the posts, in display order */
+FJM.postTopics = [
+  { id: "work", name: "Work and careers" },
+  { id: "practice", name: "Working with AI" },
+  { id: "ai", name: "Where AI is heading" },
+  { id: "education", name: "Change to education" }
+];
+FJM.referenceFolder = "https://github.com/Xiaowen-CHEN-Learner/future-job-market/tree/main/reference";
