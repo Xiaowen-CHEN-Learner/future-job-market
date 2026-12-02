@@ -10,7 +10,9 @@
 
 **Checked.** The post is the interviewer's own summary, so it is a first-hand account of what was said. The forecasts are one practitioner's opinion about one industry; nothing measures them yet.
 
-**Used on the site.** Solution: what to do, "If you work or study", action 6 (bring proof of what you can do, and knowledge a model lacks).
+**Also in the post.** If pod returns flatten while managers' pay still passes gains through and the firm nets the losses, many funds may close. Multi-manager funds keep research in central books as well as in pods. Proprietary trading firms are better aligned to adopt AI than some multi-managers held back by their technology incentives. Senior analysts are leaving so as not to fall behind. Crowding and short-term momentum add an AI factor risk when large companies move like small ones.
+
+**Used on the site.** Solution: what to do, "If you work or study", action 6 (bring proof of what you can do, and knowledge a model lacks); Jobs, "A closer look: finance and investment", the points under "What one practitioner expects".
 
 ## Dario Amodei on what a school-leaver should do
 
@@ -36,9 +38,14 @@ The site's finance block (Jobs section, "A closer look: finance and investment")
 
 These are opinions from one podcast's guests, chosen because they disagree with each other. The site sets them beside the official projection and marks its own conclusions as interpretation.
 
-## Second post by Ethan Kho (not yet read)
+## Michael Watson on how portfolio managers will work with AI
 
 - **Post:** <https://x.com/ethanrkho/status/2128171418450108909>
-- **Posted by:** Ethan Kho (@ethanrkho), about 2 December 2026
+- **Posted by:** Ethan Kho (@ethanrkho), 2 December 2026, in English
+- **Reports on:** a clip of about two and a half minutes from the same interview with Michael Watson. It quotes the 26 November post above.
 
-**Status.** X does not allow this post to be read automatically, and its text was not supplied. Nothing on the site rests on it. Add what it says here once the text is available.
+**What it says.** Watson expects that by 2028 the AI does the work and the portfolio manager supplies the reasoning. The manager no longer just decides to buy a stock; they state the reasons, and the system questions the decision before it is made. He expects every manager to have put all they know about their stocks and their working methods into these systems by the end of 2028.
+
+**Checked.** First-hand: the interviewer's own clip of the guest's words. The timing is one practitioner's forecast.
+
+**Used on the site.** Jobs, "A closer look: finance and investment": the third point under "What one practitioner expects", and the fourth point of the site's reading (the senior job is redefined).

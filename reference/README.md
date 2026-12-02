@@ -6,17 +6,17 @@ Most of these are posts on X that summarise interviews and lectures. They are se
 
 | Topic | Post | Reports on | Posted | Checked? | Used on the site |
 | --- | --- | --- | --- | --- | --- |
-| [Work and careers](work-and-careers.md) | [Ethan Kho (@ethanrkho)](https://x.com/ethanrkho/status/2125991677164707985) | Interview with Michael Watson, former Citadel managing director | 26 Nov 2026 | First-hand: the interviewer's own post | If you work or study, 6 |
+| [Work and careers](work-and-careers.md) | [Ethan Kho (@ethanrkho)](https://x.com/ethanrkho/status/2125991677164707985) | Interview with Michael Watson, former Citadel managing director | 26 Nov 2026 | First-hand: the interviewer's own post | If you work or study, 6; Jobs: a closer look at finance and investment |
 | [Work and careers](work-and-careers.md) | [@CoderDaMing](https://x.com/CoderDaMing/status/2124310952380407991) | Dario Amodei on what a school-leaver should do; list of free courses | 21 Nov 2026 | Clip not traced; consistent with his statements on record | If you work or study, 1 and 5; If you teach, 4 |
 | [Work and careers](work-and-careers.md) | Odds on Open episodes with Michael Watson, Brett Caughran and Alix Pasquet; BLS finance projections | Jobs in finance and investment | Jan to Nov 2026 | Read from published descriptions and summaries, not recordings; BLS is first-hand | Jobs: a closer look at finance and investment |
-| [Work and careers](work-and-careers.md) | [Ethan Kho (@ethanrkho)](https://x.com/ethanrkho/status/2128171418450108909) | Not known | About 2 Dec 2026 | Not read: X blocks automatic reading | Not used |
+| [Work and careers](work-and-careers.md) | [Ethan Kho (@ethanrkho)](https://x.com/ethanrkho/status/2128171418450108909) | Clip from the same Michael Watson interview: how portfolio managers will work with AI by 2028 | 2 Dec 2026 | First-hand: the interviewer's own clip | Jobs: a closer look at finance and investment |
 | [Working with AI](working-with-ai.md) | [Royce Chen (@rchen1386)](https://x.com/rchen1386/status/2124465845284008268) | Andrej Karpathy on model, harness and loops | 22 Nov 2026 | Not traced to an original | If you work or study, 5 |
 | [Working with AI](working-with-ai.md) | [@LanzhiAI](https://x.com/LanzhiAI/status/2124064775235580275) | Andrej Karpathy's working method, from a screen recording | 21 Nov 2026 | Not traced to an original | If you work or study, 5 |
 | [Where AI is heading](ai-capability.md) | [Hux (@huxlab)](https://x.com/huxlab/status/2124320798152560708) | Geoffrey Hinton's Royal Institution lecture | 21 Nov 2026 | Lecture confirmed (30 May 2025); main points match | If you employ people, 4 |
 | [Where AI is heading](ai-capability.md) | Bernstein research note (no public link) | Its own argument that superintelligence could arrive within five years | 27 Nov 2026 | First-hand document, read in full | Checks on the view: the case for a faster path |
 | [Change to education](education.md) | [Jay (@pu3he)](https://x.com/pu3he/status/2119404517636890773) | Demis Hassabis on inverting the classroom | 8 Nov 2026 | Confirmed by a news report quoting him | If you teach or run a school, 1 and 2 |
 
-Posting times are as shown on X on 30 November 2026. Links are given without tracking parameters.
+Posting times are as shown on X on 30 November and 2 December 2026. Links are given without tracking parameters.
 
 ## Adding a reference
 
