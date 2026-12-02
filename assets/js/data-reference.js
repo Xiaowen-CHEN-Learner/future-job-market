@@ -305,6 +305,30 @@ FJM.actions = {
   }
 };
 
+/* ---------------------------------------- a closer look: finance and investment */
+FJM.finance = {
+  official: {
+    rows: [["Financial analysts", "+7%"], ["Accountants and auditors", "+5%"], ["All occupations", "+3.5%"], ["Personal financial advisors", "+1%"], ["Credit analysts", "−4%"], ["Tellers", "−13%"]],
+    note: `The official projection has research and accounting jobs growing faster than the average, advice flat, and credit checking and branch work shrinking.`,
+    s: ["bls-fin", "bls"]
+  },
+  practitioner: [
+    { t: `A former head of equities engineering at Citadel, Michael Watson, expects the routine half of stock research to be automated within three years: starting coverage of a company, preparing for earnings, comparing valuations and tracking what the market expects.`, s: ["ooo-watson", "x-watson"] },
+    { t: `He describes the replacement as one long-running AI agent per stock, with other agents monitoring between earnings and feeding position sizes and risk. What the portfolio manager still controls is the context those agents are given.`, s: ["ooo-watson"] },
+    { t: `For jobs, his interview raises smaller hedge-fund headcounts by 2028, an uncertain future for junior analysts, growth at family offices, and senior analysts moving from picking assets to creating them.`, s: ["ooo-watson", "x-watson"] }
+  ],
+  other: [
+    { t: `Brett Caughran, a former portfolio manager at Citadel and D. E. Shaw, calls AI a power tool that speeds up reaching the consensus view of a company. Relying on its output alone loses, he says, because the edge is in knowing the two or three variables that decide an investment. He thinks it is a good time to start as a junior analyst.`, s: ["ooo-caughran"] },
+    { t: `Alix Pasquet, a hedge-fund manager, keeps AI tools away from his analysts. His argument is that the tools make the analyst faster in ways that make the fund worse, and that young investors are losing the slow, manual training earlier generations had.`, s: ["ooo-pasquet"] }
+  ],
+  reading: [
+    `The work splits into three layers, automated in this order. Process: gathering, modelling, monitoring, reconciling, reporting. Judgment: deciding which few facts matter and acting when the evidence is incomplete. Accountability and trust: signing accounts, owning risk, answering to a regulator, advising a client, raising capital.`,
+    `The official numbers and the practitioners are not really in conflict. Projections extend past trends and count job titles; practitioners describe tasks inside those titles. An analyst job can survive on paper while most of what a first-year analyst used to do is gone.`,
+    `The exposed position is the first rung. Junior roles are where process work is concentrated, and they are also how judgment has been learned. Firms that automate them need another way to train people, and newcomers need evidence of judgment earlier than before.`,
+    `Fewer people per dollar managed is the likely direction in every scenario. What differs is speed: by the mid-2030s in the Steady case, within five years in the Rapid one. This is why the job table rates finance, accounting and insurance as less work from 2036.`
+  ]
+};
+
 /* -------------------------------------------------- the case for a faster path
  * A short account, in this site's words, of one investment bank's argument.
  */
@@ -385,6 +409,10 @@ FJM.sources = {
   "keynes": { label: "Keynes 1930", title: "Economic possibilities for our grandchildren", org: "John Maynard Keynes", url: "https://www.marxists.org/reference/subject/economics/keynes/1930/our-grandchildren.htm" },
   "frey": { label: "Frey & Osborne 2013", title: "The future of employment: how susceptible are jobs to computerisation?", org: "Oxford Martin School", url: "https://www.oxfordmartin.ox.ac.uk/publications/the-future-of-employment" },
   "bernstein": { label: "Bernstein 2026", title: "Weekend Tech Byte: Why advanced super intelligence could happen within 5 years, and what it might mean for humanity", org: "Bernstein (Société Générale Group), research note for clients, 27 November 2026; not publicly available", url: "" },
+  "bls-fin": { label: "BLS occupations 2026", title: "Occupational Outlook Handbook and occupational projections, 2025–35: financial analysts, personal financial advisors, accountants and auditors, credit analysts, tellers", org: "US Bureau of Labor Statistics", url: "https://www.bls.gov/ooh/business-and-financial/financial-analysts.htm" },
+  "ooo-watson": { label: "Watson interview 2026", title: "Ex-Citadel MD: Equity Long-Short Is Dead in 3 Years (episode description)", org: "Odds on Open, hosted by Ethan Kho, November 2026", url: "https://podcasts.apple.com/us/podcast/odds-on-open/id1802640849" },
+  "ooo-caughran": { label: "Caughran interview 2026", title: "Now Is the Best Time to Become a Junior Analyst (episode summary)", org: "Odds on Open, hosted by Ethan Kho, 9 April 2026", url: "https://podwise.ai/episodes/7728196" },
+  "ooo-pasquet": { label: "Pasquet interview 2026", title: "“AI Makes Analysts Lazy”: Alix Pasquet on the importance of analog training", org: "Odds on Open, hosted by Ethan Kho, 29 January 2026", url: "https://ethankho.substack.com/p/ai-makes-analysts-lazy-hedge-fund-543" },
   "farm": { label: "US farm history", title: "Automation, history and jobs (farm employment and electrification figures from the US Council of Economic Advisers)", org: "Quartz", url: "https://qz.com/automation-history-jobs-ai-042026" },
 
   /* Posts on X. kind "post" keeps them out of the numbered source list; they are shown

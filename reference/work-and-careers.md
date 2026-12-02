@@ -23,3 +23,22 @@
 **Checked.** The clip itself was not traced. The remarks match what Amodei has said on the record: his warning about entry-level white-collar work ([Axios, May 2025](https://www.axios.com/2025/05/28/ai-jobs-white-collar-unemployment-anthropic), already a source on the site) and his 2026 interviews naming education in the use of AI as one response. The post's claim that 95% will compete with AI and 5% will direct it is the poster's own, with no source. Ten of the 24 links in the list are tracked referral links to paid-platform courses; they are not repeated here.
 
 **Used on the site.** Solution: what to do, "If you work or study", actions 1 and 5; "If you teach or run a school", action 4.
+
+
+## Finance and investment: the material behind "A closer look"
+
+The site's finance block (Jobs section, "A closer look: finance and investment") draws on the Watson interview above and on three further items.
+
+- **Watson episode description.** "Ex-Citadel MD: Equity Long-Short Is Dead in 3 Years", Odds on Open, November 2026, as listed on [Apple Podcasts](https://podcasts.apple.com/us/podcast/odds-on-open/id1802640849). Adds to the post: one long-running agent per stock, monitoring between earnings, portfolio agents feeding sizing and risk, the growth of family offices, and senior analysts moving from investing in assets to creating them. Read from the published description, not the recording.
+- **Brett Caughran**, former portfolio manager at Citadel and D. E. Shaw, same programme, 9 April 2026 ([summary](https://podwise.ai/episodes/7728196)). AI as a power tool for reaching the consensus view; relying on it alone loses; a good time to become a junior analyst. Read from a third-party summary.
+- **Alix Pasquet**, hedge-fund manager, same programme, 29 January 2026 ([episode page](https://ethankho.substack.com/p/ai-makes-analysts-lazy-hedge-fund-543)). Keeps AI tools away from analysts and argues for manual training. Read from the episode page's introduction.
+- **US Bureau of Labor Statistics**, 2025–35 projections for finance occupations ([financial analysts](https://www.bls.gov/ooh/business-and-financial/financial-analysts.htm)). First-hand official data.
+
+These are opinions from one podcast's guests, chosen because they disagree with each other. The site sets them beside the official projection and marks its own conclusions as interpretation.
+
+## Second post by Ethan Kho (not yet read)
+
+- **Post:** <https://x.com/ethanrkho/status/2128171418450108909>
+- **Posted by:** Ethan Kho (@ethanrkho), about 2 December 2026
+
+**Status.** X does not allow this post to be read automatically, and its text was not supplied. Nothing on the site rests on it. Add what it says here once the text is available.

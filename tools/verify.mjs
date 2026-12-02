@@ -57,7 +57,7 @@ truthy("every place has eleven values in each age band", Object.values(E).every(
 truthy("every job family has six ratings between -2 and 2 for each scenario", D.families.every(f => D.scenarios.every(s => Array.isArray(f.r[s.id]) && f.r[s.id].length === D.horizons.length && f.r[s.id].every(v => Number.isInteger(v) && v >= -2 && v <= 2))));
 truthy("scenario odds sum to 100%", Math.abs(D.scenarios.reduce((a, s) => a + s.odds, 0) - 100) < 0.11);
 for (const y of Object.keys(D.worldTotals)) check("UN world total " + y + " within 0.1% of the three age bands", D.worldTotals[y] / total("WLD", +y) - 1, 0, 0.001);
-truthy("every cited source id exists", (() => { const used = new Set(); const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === "object") { if (Array.isArray(o.s)) o.s.forEach(x => used.add(x)); Object.values(o).forEach(walk); } }; [D.horizons, D.families, D.logic, D.signposts, D.alsoWatch, D.track, D.forecasters, D.actions].forEach(walk); return [...used].every(x => D.sources[x]); })());
+truthy("every cited source id exists", (() => { const used = new Set(); const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === "object") { if (Array.isArray(o.s)) o.s.forEach(x => used.add(x)); Object.values(o).forEach(walk); } }; [D.horizons, D.families, D.logic, D.signposts, D.alsoWatch, D.track, D.forecasters, D.actions, D.finance].forEach(walk); return [...used].every(x => D.sources[x]); })());
 
 {
   const fs = require("node:fs");
@@ -132,6 +132,8 @@ check("Northern America: over-65s (%)", 100 * (at("NAM", "old", 2076) / at("NAM"
 check("Oceania 2076 (%)", 100 * chg("OCE", 2076), 35, 0.6);
 check("Pakistan 2076 (%)", 100 * chg("PAK", 2076), 99, 1);
 
+check("credit analysts, 2025-35 (%)", 100 * (61.9 / 64.7 - 1), -4, 0.5);
+check("tellers, 2025-35 (%)", 100 * (294.5 / 339.2 - 1), -13, 0.5);
 console.log("\n-- stylised models");
 const S = Object.fromEntries(D.scenarios.map(s => [s.id, s]));
 for (const [id, y, want] of [["steady", 2036, 22], ["steady", 2046, 53], ["steady", 2056, 75], ["steady", 2066, 83], ["gradual", 2036, 13], ["gradual", 2046, 25], ["gradual", 2056, 43], ["gradual", 2066, 60], ["gradual", 2076, 72], ["rapid", 2036, 56], ["rapid", 2046, 83]])

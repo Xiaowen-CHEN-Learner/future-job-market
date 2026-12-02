@@ -481,6 +481,13 @@
       h("ol", { class: "acts__list" }, g.items.map(it => h("li", null, [h("b", { text: it.t }), h("p", null, [it.why, " ", chips(it.s, it.view)])])))
     ])));
 
+    const fin = D.finance;
+    $("finTable").appendChild(table([{ label: "Occupation" }, { label: "Jobs, 2025–35", num: true }], fin.official.rows));
+    $("finNote").appendChild(document.createTextNode(fin.official.note + " ")); $("finNote").appendChild(chips(fin.official.s));
+    fin.practitioner.forEach(o => $("finPract").appendChild(h("li", null, [o.t, " ", chips(o.s)])));
+    fin.other.forEach(o => $("finOther").appendChild(h("li", null, [o.t, " ", chips(o.s)])));
+    fin.reading.forEach(c => $("finReading").appendChild(h("li", null, [c, " ", chips([], true)])));
+
     D.faster.claims.forEach((c, i) => $("fasterClaims").appendChild(h("li", null, [c, " ", chips(D.faster.s)])));
     D.faster.reading.forEach((c, i) => $("fasterReading").appendChild(h("li", null, [c, " ", chips(i === 1 ? ["fri"] : [], true)])));
 

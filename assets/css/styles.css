@@ -532,6 +532,14 @@ td.is-col .cell { outline: 2px solid var(--ink); outline-offset: 0; }
 .faster__h { font-family: var(--sans); font-weight: 700; font-size: 0.86rem; color: var(--ink-2); }
 .srclist b { font-family: var(--sans); font-weight: 650; }
 @media (max-width: 62rem) { .faster { grid-template-columns: minmax(0, 1fr); } }
+.closer { margin-top: 3rem; padding-top: 1.75rem; border-top: 1px solid var(--rule); scroll-margin-top: 4rem; }
+.closer__lede { max-width: 66ch; margin-top: 0.6rem; }
+.closer__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.1fr) minmax(0, 1.1fr); gap: 1.75rem clamp(1.5rem, 3.5vw, 3rem); margin-top: 1.5rem; }
+.closer__sub { margin-top: 2rem; }
+.closer__reading { counter-reset: rd; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem clamp(1.5rem, 4vw, 3rem); margin-top: 0.8rem; font-size: 0.97rem; line-height: 1.5; }
+.closer__reading li { counter-increment: rd; display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); }
+.closer__reading li::before { content: counter(rd); font-family: var(--sans); font-weight: 800; }
+@media (max-width: 62rem) { .closer__grid, .closer__reading { grid-template-columns: minmax(0, 1fr); } }
 .y2 { display: none; }
 /* the smallest phones: four-digit years no longer fit side by side */
 @media (max-width: 24rem) {
