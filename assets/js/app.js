@@ -94,7 +94,9 @@
     const wrap = h("span", { class: "chips" });
     (ids || []).forEach(id => {
       const s = D.sources[id]; if (!s) return;
-      wrap.appendChild(h("a", { class: s.kind === "post" ? "chip chip--post" : "chip", href: s.url, target: "_blank", rel: "noopener", title: s.org + ": " + s.title, text: s.label }));
+      // a source with no public address links to its entry in the source list instead
+      wrap.appendChild(s.url ? h("a", { class: s.kind === "post" ? "chip chip--post" : "chip", href: s.url, target: "_blank", rel: "noopener", title: s.org + ": " + s.title, text: s.label })
+        : h("a", { class: "chip", href: "#src-" + id, title: s.org + ": " + s.title, text: s.label }));
     });
     if (view) wrap.appendChild(h("span", { class: "chip chip--view", title: "This passage goes beyond the sources: it is this site's interpretation.", text: "interpretation" }));
     return wrap;
@@ -479,6 +481,9 @@
       h("ol", { class: "acts__list" }, g.items.map(it => h("li", null, [h("b", { text: it.t }), h("p", null, [it.why, " ", chips(it.s, it.view)])])))
     ])));
 
+    D.faster.claims.forEach((c, i) => $("fasterClaims").appendChild(h("li", null, [c, " ", chips(D.faster.s)])));
+    D.faster.reading.forEach((c, i) => $("fasterReading").appendChild(h("li", null, [c, " ", chips(i === 1 ? ["fri"] : [], true)])));
+
     D.track.forEach(t => $("track").appendChild(h("div", { class: "track__item" }, [
       h("div", null, [h("span", { class: "track__when", text: t.when }), h("span", { class: "track__who", text: t.who })]),
       h("div", { class: "track__col" }, [h("b", { text: "What was said" }), t.said]),
@@ -487,7 +492,7 @@
     ])));
 
     D.method.forEach(t => $("methodList").appendChild(h("li", { text: t })));
-    Object.keys(D.sources).filter(id => D.sources[id].kind !== "post").forEach(id => { const s = D.sources[id]; $("srcList").appendChild(h("li", { id: "src-" + id }, h("div", null, [h("a", { href: s.url, target: "_blank", rel: "noopener", text: s.title }), h("span", { text: s.org })]))); });
+    Object.keys(D.sources).filter(id => D.sources[id].kind !== "post").forEach(id => { const s = D.sources[id]; $("srcList").appendChild(h("li", { id: "src-" + id }, h("div", null, [s.url ? h("a", { href: s.url, target: "_blank", rel: "noopener", text: s.title }) : h("b", { text: s.title }), h("span", { text: s.org })]))); });
     D.postTopics.forEach(tp => $("postGroups").appendChild(h("section", { class: "posts__group" }, [
       h("h4", { class: "h4", text: tp.name }),
       h("ul", { class: "posts__list" }, Object.keys(D.sources).filter(id => D.sources[id].kind === "post" && D.sources[id].topic === tp.id).map(id => { const s = D.sources[id]; return h("li", { id: "src-" + id }, [

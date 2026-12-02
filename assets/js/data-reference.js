@@ -274,7 +274,7 @@ FJM.actions = {
     { who: "If you work or study", items: [
       { t: "Learn to direct and check AI inside your own field", why: `About 39% of employed Americans used generative AI at work in a given week of 2026, yet it assisted only 6% of hours. The advantage is in that gap: knowing a field well enough to set the task and to tell when the answer is wrong.`, s: ["stl", "wef", "x-amodei"], view: true },
       { t: "Get real responsibility early", why: `The squeeze is on entry-level work: employment of 22-to-25-year-olds in the most exposed occupations is 19% behind their peers, while experienced workers show no such gap. Experience and judgment are what is protected, so choose first jobs, apprenticeships and projects for what they let you own.`, s: ["canaries", "bgi"], view: true },
-      { t: "Lean towards work that needs hands, presence or a name on the decision", why: `Ageing fixes the demand: health care and social assistance supply 37% of new US jobs to 2035, and the world is short of health workers. Robots reach this work a decade or more after software reaches office work.`, s: ["bls", "who"], view: true },
+      { t: "Lean towards work that needs hands, presence or a name on the decision", why: `Ageing fixes the demand: health care and social assistance supply 37% of new US jobs to 2035, and the world is short of health workers. Robots reach this work a decade or more after software reaches office work.`, s: ["bls", "who", "bernstein"], view: true },
       { t: "Plan for several occupations and a longer working life", why: `About 60% of US jobs in 2018 were in kinds of work that did not exist in 1940, and pension ages are rising. Treat learning as something done every few years, not once, and keep the costs of changing direction low.`, s: ["autor", "oecd-pen"], view: true },
       { t: "Build the working method, not just the prompt", why: `Accounts of how Andrej Karpathy works with AI agents make one point twice over: results depend less on which model is used, or on clever prompts, than on what surrounds it. That means clean context, tools, a loop in which the work is checked, and limits on what the agent may do. It is a skill that can be practised now, and the courses for it are free.`, s: ["x-karpathy-harness", "x-karpathy-work", "x-amodei"], view: true },
       { t: "Bring proof of what you can do, and knowledge a model lacks", why: `A former Citadel managing director expects the routine research work of a stock analyst to be automated within three years, and fewer hedge-fund jobs by 2028. His advice to students is to arrive with a set of tests showing what their AI work gets right, not a demonstration, and to build expertise that can be handed to a model. This is one practitioner's forecast, not a measurement.`, s: ["x-watson"], view: true }
@@ -303,6 +303,23 @@ FJM.actions = {
     steady: `Expect one major change of occupation in mid-career and a decade of reorganisation in the 2030s. Skills go out of date faster than degrees are earned, so the capacity to retrain matters more than the first qualification.`,
     rapid: `Wages become a less reliable source of income within twenty years. What then matters most is decided by institutions, early: income support, access to ownership of automated capital, and who is accountable for machines.`
   }
+};
+
+/* -------------------------------------------------- the case for a faster path
+ * A short account, in this site's words, of one investment bank's argument.
+ */
+FJM.faster = {
+  claims: [
+    `Counted by raw power, the world's data centres draw about as much electricity as all 8.3 billion human brains would by the end of 2028, and on the note's central estimate installed chips out-compute those brains in total by 2034 (by about 2050 on most of its assumptions).`,
+    `If software keeps getting more efficient at its recent pace, the note says the crossing could come as early as 2028. Its authors call superintelligence possible within five years and likely within thirty.`,
+    `For work, it argues that tasks lose value because they can be automated, not the reverse, and that people move to wherever they keep a comparative advantage: today that is work furthest from digital text with checkable answers, such as physical tasks and judgment under uncertainty.`
+  ],
+  reading: [
+    `This is the hardware half of the Rapid scenario, argued by analysts who cover the companies that sell the hardware. The note itself treats the size of a brain's computing power as uncertain by several orders of magnitude.`,
+    `Having the computing power is not the same as doing the work. Software has to be good enough, firms have to reorganise, robots have to be built and rules have to allow it, which is why economists surveyed in 2025–26 gave rapid progress about one chance in seven.`,
+    `Where it agrees with this site: the benchmark gap it lists, with AI ahead on screen-based tasks and far behind on household chores, is the same order of automation used in the job table above.`
+  ],
+  s: ["bernstein"]
 };
 
 /* -------------------------------------------------------------- region notes */
@@ -367,6 +384,7 @@ FJM.sources = {
   "hours": { label: "Our World in Data", title: "Are we working more than ever?", org: "Our World in Data", url: "https://ourworldindata.org/working-more-than-ever" },
   "keynes": { label: "Keynes 1930", title: "Economic possibilities for our grandchildren", org: "John Maynard Keynes", url: "https://www.marxists.org/reference/subject/economics/keynes/1930/our-grandchildren.htm" },
   "frey": { label: "Frey & Osborne 2013", title: "The future of employment: how susceptible are jobs to computerisation?", org: "Oxford Martin School", url: "https://www.oxfordmartin.ox.ac.uk/publications/the-future-of-employment" },
+  "bernstein": { label: "Bernstein 2026", title: "Weekend Tech Byte: Why advanced super intelligence could happen within 5 years, and what it might mean for humanity", org: "Bernstein (Société Générale Group), research note for clients, 27 November 2026; not publicly available", url: "" },
   "farm": { label: "US farm history", title: "Automation, history and jobs (farm employment and electrification figures from the US Council of Economic Advisers)", org: "Quartz", url: "https://qz.com/automation-history-jobs-ai-042026" },
 
   /* Posts on X. kind "post" keeps them out of the numbered source list; they are shown
