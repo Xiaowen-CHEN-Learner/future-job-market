@@ -15,7 +15,7 @@ Pick a year and a scenario at the top of the page and every section follows.
 | The short version | The base case in one paragraph, and all six years side by side |
 | Outlook | What the world looks like in the chosen year, what the job market looks like, what is close to certain and what is open |
 | People | How many people of working age each region and country has, from UN projections |
-| Jobs | Sixteen families of work rated from "much less" to "much more" employment than in 2026, across the six years |
+| Jobs | Sixteen families of work rated from "much less" to "much more" employment than in 2026, across the six years, with closer looks at finance and investment and at AI-native service firms |
 | Reasoning | The five steps the outlook is built on, and two simple models you can change yourself |
 | Evidence | What forecasters disagree about, which early signs would tell the scenarios apart, and how earlier predictions about work turned out |
 | Solution: what to do | What follows for people who work or study, teachers and schools, employers and policy makers, and what depends on the scenario |

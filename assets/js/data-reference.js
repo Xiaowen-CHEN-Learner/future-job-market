@@ -277,6 +277,7 @@ FJM.actions = {
       { t: "Lean towards work that needs hands, presence or a name on the decision", why: `Ageing fixes the demand: health care and social assistance supply 37% of new US jobs to 2035, and the world is short of health workers. Robots reach this work a decade or more after software reaches office work.`, s: ["bls", "who", "bernstein"], view: true },
       { t: "Plan for several occupations and a longer working life", why: `About 60% of US jobs in 2018 were in kinds of work that did not exist in 1940, and pension ages are rising. Treat learning as something done every few years, not once, and keep the costs of changing direction low.`, s: ["autor", "oecd-pen"], view: true },
       { t: "Build the working method, not just the prompt", why: `Accounts of how Andrej Karpathy works with AI agents make one point twice over: results depend less on which model is used, or on clever prompts, than on what surrounds it. That means clean context, tools, a loop in which the work is checked, and limits on what the agent may do. It is a skill that can be practised now, and the courses for it are free.`, s: ["x-karpathy-harness", "x-karpathy-work", "x-amodei"], view: true },
+      { t: "Treat years in a traditional industry as an asset", why: `Y Combinator expects new firms in tax, audit, insurance, mortgages and parts of health care and logistics to deliver services with AI doing most of the work, and it looks for founders who know the industry from the inside. Someone who has done the work can tell which steps a machine can take and which need a person. The advice is to start with a few real clients, learn how the work is delivered, then automate what repeats.`, s: ["yc-services"], view: true },
       { t: "Bring proof of what you can do, and knowledge a model lacks", why: `A former Citadel managing director expects the routine research work of a stock analyst to be automated within three years, and fewer hedge-fund jobs by 2028. His advice to students is to arrive with a set of tests showing what their AI work gets right, not a demonstration, and to build expertise that can be handed to a model. This is one practitioner's forecast, not a measurement.`, s: ["x-watson"], view: true }
     ] },
     { who: "If you teach or run a school", items: [
@@ -353,6 +354,67 @@ FJM.finance = {
     steady: { mechanism: "As research and reporting take fewer hours, one analyst can cover more companies. Firms can expand coverage or reduce team size. The balance determines what happens to hiring.", watch: "Track companies covered per analyst alongside junior hiring. Rising coverage with fewer recruits would support this reading." },
     rapid: { mechanism: "If research agents can monitor many companies at once, teams could shrink quickly. Managers would spend more time challenging assumptions, deciding how much risk to take and explaining decisions to clients.", watch: "Look for sustained cuts to analyst teams even as the number of companies they cover holds steady or rises." }
   }
+};
+
+/* --------------------------------------------- a new kind of firm: AI-native services
+ * Y Combinator's talk, in this site's words, and what it implies for jobs.
+ * The worked examples and the reading are this site's judgment.
+ */
+FJM.services = {
+  lede: `Y Combinator, the startup accelerator, expects some of the largest companies of the next decade to be service firms rebuilt so that AI does most of the work: tax, audit, insurance, law, parts of health care and logistics. Such a firm sells the finished work, so it competes for jobs directly instead of making staff faster.`,
+  shift: [
+    { h: "Software sold a tool", p: `The customer’s own staff did the work, and paid per user or per month.` },
+    { h: "An AI-native firm sells the result", p: `A filed tax return, a settled claim, an approved submission, paid per outcome. The customer does not see how much was done by people and how much by models.` }
+  ],
+  tests: [
+    { t: "Already outsourced", p: `Customers pay a vendor for this today and care about the result, not how it is made. The new firm replaces a supplier instead of asking customers to change how they work.` },
+    { t: "Mostly automatable", p: `Most steps can run without a person, and human judgment is needed at a few points only. If every order still needs a lot of human work, it is a traditional service firm.` },
+    { t: "Hard enough to need experts", p: `If one prompt could solve the problem, customers would soon solve it themselves. The value is in work that needs industry knowledge, judgment and a complex workflow together.` },
+    { t: "Regulated", p: `Licences and legal accountability raise the bar for newcomers. Panacea, a YC company, pairs experienced FDA regulatory consultants with an AI platform: a rival can copy the software, not the experience and credentials.` }
+  ],
+  exclude: `YC advises against businesses that need equipment and on-site labour. Software margins do not reach physical operations, so it leaves them to robotics founders.`,
+  run: [
+    { t: "Measure throughput, turnaround and variance", p: `How many orders are finished a day, how long each takes, and how much quality varies between them. Inconsistent results lose customers faster than higher prices or slower delivery.` },
+    { t: "Start with people and AI, then turn repeated work into systems", p: `Take on only a few early clients. Repeated steps become agents, skills, knowledge bases and standard workflows; otherwise ten times the customers needs ten times the staff.` },
+    { t: "Price on the value delivered", p: `Charge per outcome, not per seat, hour or amount of computing used. Panacea charges per completed study, where the industry bills by the hour.` },
+    { t: "Aim for software-like margins", p: `YC calls the shrinking human time per order “AI operating leverage”. Traditional service firms top out at margins of about 30%; the bet is 50% or more, in markets two to three times the size of software’s.` }
+  ],
+  marks: { yes: "Yes", partly: "Partly", no: "No" },
+  examples: [
+    { name: "Tax preparation", r: ["yes", "yes", "yes", "yes"],
+      why: [`Households and firms already pay preparers.`, `Most returns follow rules and records.`, `Complex returns need a professional.`, `Preparers are registered and sign returns.`],
+      verdict: `Passes all four, and YC names tax as a fit.`,
+      jobs: `Seasonal preparation work shrinks. The people who stay review, sign and take the difficult cases.` },
+    { name: "Insurance claims", r: ["yes", "partly", "yes", "yes"],
+      why: [`Insurers already use outside claims administrators.`, `Desk work can be automated; inspections and disputes cannot.`, `Assessing cover and liability takes expertise.`, `Adjusters are licensed in most US states.`],
+      verdict: `A strong fit for desk-based claims; YC names insurance.`,
+      jobs: `Claims handling at a desk goes first. Field inspection and disputed claims keep people longer.` },
+    { name: "FDA filings", r: ["yes", "partly", "yes", "yes"],
+      why: [`Biotechs and device makers hire regulatory consultants.`, `Drafting and checking documents can be automated; strategy cannot.`, `Submissions need years of regulatory experience.`, `The work is the regulation itself.`],
+      verdict: `YC’s own example, through Panacea.`,
+      jobs: `Senior consultants handle more submissions each. Junior drafting work shrinks.` },
+    { name: "Bookkeeping", r: ["yes", "yes", "partly", "no"],
+      why: [`Small firms often outsource it.`, `Most entries follow fixed rules.`, `Routine books are close to what a tool can do alone.`, `Bookkeeping itself is not licensed.`],
+      verdict: `Fits, but with little to protect it: prices are likely to fall fast.`,
+      jobs: `Fewer bookkeepers per client. The work left is catching errors and advising.` },
+    { name: "Customer support", r: ["yes", "yes", "no", "no"],
+      why: [`Call centres are a large outsourced industry.`, `Most enquiries are routine.`, `Much of it is simple enough for a company’s own AI tool.`, `Little regulation in most sectors.`],
+      verdict: `Fails the expertise test, so companies may automate it with software themselves.`,
+      jobs: `The jobs shrink either way; what differs is who sells the automation.` },
+    { name: "Home repairs", r: ["yes", "no", "partly", "partly"],
+      why: [`Households hire tradespeople.`, `The work is physical and on site.`, `Skilled trades take years to learn.`, `Some trades are licensed.`],
+      verdict: `Outside the model: YC leaves physical work to robotics.`,
+      jobs: `Demand for trades holds up longest, as the job table above shows.` }
+  ],
+  reading: [
+    { t: "It competes for the job, not the task", p: `Software made a worker faster. A firm that sells the finished work replaces the vendor, and the vendor’s staff, as a whole. Work that is already outsourced is first in line, because the customer only has to change supplier.` },
+    { t: "Fewer people per order is the business model", p: `These firms are judged on how little human time each order needs, so revenue can grow without hiring in step. In the Steady scenario this is one of the main routes by which the reorganisation of the 2030s reaches service jobs.` },
+    { t: "Those who stay hold judgment, quality and the licence", p: `In YC’s picture people make the key decisions, check quality and deal with the client, and in regulated work a licensed person signs. The production work beneath them, often done by juniors, is what shrinks: the same first-rung problem as in finance.` },
+    { t: "Industry experience becomes a way in", p: `YC wants founders who know an industry from the inside as well as AI and operations. Expect many small firms and one-person companies, and new roles that connect a client’s workflow to AI, such as forward-deployed engineers.` },
+    { t: "Read it as an investor’s thesis", p: `Steady quality at scale, outcome pricing and 50% margins are targets. Few such firms have shown them yet, and in regulated work the liability is real.` }
+  ],
+  via: `This block came to the site through a Chinese-language summary of the talk posted on X by MX狗哥 (@RachidSettas) in early December 2026. Its points are checked here against the talk itself; the summary’s pricing examples in yuan, and its advice to start from an industry you know, are the poster’s own.`,
+  s: ["yc-services"]
 };
 
 /* -------------------------------------------------- the case for a faster path
@@ -439,6 +501,7 @@ FJM.sources = {
   "ooo-watson": { label: "Watson interview 2026", title: "Ex-Citadel MD: Equity Long-Short Is Dead in 3 Years (episode description)", org: "Odds on Open, hosted by Ethan Kho, November 2026", url: "https://podcasts.apple.com/us/podcast/odds-on-open/id1802640849" },
   "ooo-caughran": { label: "Caughran interview 2026", title: "Now Is the Best Time to Become a Junior Analyst (episode summary)", org: "Odds on Open, hosted by Ethan Kho, 9 April 2026", url: "https://podwise.ai/episodes/7728196" },
   "ooo-pasquet": { label: "Pasquet interview 2026", title: "“AI Makes Analysts Lazy”: Alix Pasquet on the importance of analog training", org: "Odds on Open, hosted by Ethan Kho, 29 January 2026", url: "https://ethankho.substack.com/p/ai-makes-analysts-lazy-hedge-fund-543" },
+  "yc-services": { label: "YC talk 2026", title: "How to Build an AI-Native Services Company", org: "Y Combinator, talk by visiting partner Charlie Warren, 3 June 2026 (video, 11 minutes)", url: "https://www.youtube.com/watch?v=gSNFJbgoaHI" },
   "farm": { label: "US farm history", title: "Automation, history and jobs (farm employment and electrification figures from the US Council of Economic Advisers)", org: "Quartz", url: "https://qz.com/automation-history-jobs-ai-042026" },
 
   /* Posts on X. kind "post" keeps them out of the numbered source list; they are shown

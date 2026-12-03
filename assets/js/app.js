@@ -597,6 +597,33 @@
       h("ol", { class: "acts__list" }, g.items.map(it => h("li", null, [h("b", { text: it.t }), h("p", null, [it.why, " ", chips(it.s, it.view)])])))
     ])));
 
+    // AI-native service firms
+    const svc = D.services;
+    $("svcLede").append(svc.lede, " ", chips(svc.s));
+    svc.shift.forEach((c, i) => $("svcShift").appendChild(h("div", { class: "svc__card" + (i ? " svc__card--now" : "") }, [h("b", { text: c.h }), h("p", { text: c.p })])));
+    svc.tests.forEach(o => $("svcTests").appendChild(h("li", null, [h("b", { text: o.t }), h("p", null, [o.p, " ", chips(svc.s)])])));
+    $("svcExclude").append(svc.exclude, " ", chips(svc.s));
+    svc.run.forEach(o => $("svcRun").appendChild(h("li", null, [h("b", { text: o.t }), h("p", null, [o.p, " ", chips(svc.s)])])));
+    svc.reading.forEach(o => $("svcReading").appendChild(h("li", null, [h("b", { text: o.t }), h("p", null, [o.p, " ", chips([], true)])])));
+    $("svcVia").textContent = svc.via;
+    let svcIndex = 0;
+    const svcPick = radios($("svcPick"), svc.examples.map((x, i) => ({ value: i, label: x.name })), v => { svcIndex = Number(v); renderService(); });
+    function renderService() {
+      const x = svc.examples[svcIndex], box = $("svcResult");
+      svcPick.set(svcIndex); clear(box);
+      const passed = x.r.filter(m => m === "yes").length;
+      box.appendChild(h("ul", { class: "svc__marks", "aria-label": x.name + ": " + passed + " of 4 tests fully met" }, svc.tests.map((tt, i) => h("li", null, [
+        h("span", { class: "svc__mark svc__mark--" + x.r[i], "aria-hidden": "true" }),
+        h("span", { class: "svc__test" }, [h("b", { text: tt.t }), h("em", { text: svc.marks[x.r[i]] })]),
+        h("span", { class: "svc__why", text: x.why[i] })
+      ]))));
+      box.appendChild(h("div", { class: "svc__verdict" }, [
+        h("p", null, [h("b", { text: "Verdict. " }), x.verdict]),
+        h("p", null, [h("b", { text: "For jobs. " }), x.jobs, " ", chips([], true)])
+      ]));
+    }
+    renderService();
+
     D.faster.claims.forEach((c, i) => $("fasterClaims").appendChild(h("li", null, [c, " ", chips(D.faster.s)])));
     D.faster.reading.forEach((c, i) => $("fasterReading").appendChild(h("li", null, [c, " ", chips(i === 1 ? ["fri"] : [], true)])));
 
