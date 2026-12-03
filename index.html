@@ -196,20 +196,66 @@
           <aside class="family" id="familyPanel" aria-live="polite"></aside>
         </div>
 
-        <section class="closer" id="finance" aria-labelledby="finH">
-          <h3 class="h3" id="finH">A closer look: finance and investment</h3>
-          <p class="closer__lede">Finance is made of information, rules and numbers, so it is one of the first white-collar fields where the change is visible. Three views of it, then this site’s reading.</p>
-          <div class="closer__grid">
-            <div>
-              <h4 class="faster__h">US official projection, 2025 to 2035</h4>
-              <div class="tablewrap tablewrap--open" id="finTable"></div>
-              <p class="fig__note" id="finNote"></p>
-            </div>
-            <div><h4 class="faster__h">What one practitioner expects</h4><ul class="facts" id="finPract"></ul></div>
-            <div><h4 class="faster__h">Two other views</h4><ul class="facts" id="finOther"></ul></div>
+        <section class="finance" id="finance" aria-labelledby="finH">
+          <header class="finance__header">
+            <h3 id="finH">Finance and investment</h3>
+            <p>Analyst jobs can grow even as AI takes over parts of the job. What do the employment numbers tell us, and where do investors disagree?</p>
+          </header>
+          <div class="finance__tabs" role="tablist" aria-label="Finance and investment views">
+            <button type="button" role="tab" id="finJobsTab" aria-controls="finJobs" aria-selected="true">Job outlook</button>
+            <button type="button" role="tab" id="finViewsTab" aria-controls="finViews" aria-selected="false" tabindex="-1">Investor views</button>
+            <button type="button" role="tab" id="finScenariosTab" aria-controls="finScenarios" aria-selected="false" tabindex="-1">Scenarios</button>
           </div>
-          <h4 class="faster__h closer__sub">How this site reads it</h4>
-          <ol class="closer__reading" id="finReading"></ol>
+
+          <div class="finance__panel" id="finJobs" role="tabpanel" aria-labelledby="finJobsTab">
+            <div class="finance__jobs">
+              <div>
+                <h4 class="finance__title">Where are US finance jobs growing?</h4>
+                <p class="finance__sub">Bureau of Labor Statistics projections, 2025–2035. Select an occupation to explore its work.</p>
+                <div class="seg finance__metric" id="finMetric" role="radiogroup" aria-label="Employment measure"></div>
+                <div class="finance__chart" id="finRoles" role="radiogroup" aria-label="Choose an occupation"></div>
+                <p class="finance__legend" id="finLegend"></p>
+                <p class="finance__source" id="finSource"></p>
+              </div>
+              <aside class="finance__detail" aria-live="polite" aria-atomic="true">
+                <h5 id="finRoleName"></h5>
+                <p class="finance__figure" id="finValue"></p>
+                <p class="finance__comparison" id="finComparison"></p>
+                <dl class="finance__tasks">
+                  <dt>Example of routine work</dt><dd id="finRoutine"></dd>
+                  <dt>Where judgment enters</dt><dd id="finJudgment"></dd>
+                </dl>
+              </aside>
+            </div>
+          </div>
+
+          <div class="finance__panel" id="finViews" role="tabpanel" aria-labelledby="finViewsTab" hidden>
+            <div class="finance__topline">
+              <div><h4 class="finance__title">What changes on an equity research team?</h4>
+                <p class="finance__sub">Three investors describe how they would run a team. Each view comes from a 2026 interview.</p></div>
+              <label class="finance__select">Compare views on
+                <select id="finTopic"><option value="workflow">Research workflow</option><option value="training">Training junior analysts</option></select>
+              </label>
+            </div>
+            <div id="finDebate" aria-live="polite">
+              <div class="finance__voices" id="finVoices"></div>
+              <p class="finance__reading" id="finQuestion"></p>
+            </div>
+            <details class="finance__more"><summary>Watson’s forecast for portfolio managers and firms</summary><div id="finWatson"></div></details>
+          </div>
+
+          <div class="finance__panel" id="finScenarios" role="tabpanel" aria-labelledby="finScenariosTab" hidden>
+            <div class="finance__topline">
+              <div><h4 class="finance__title">How much finance work might there be?</h4>
+                <p class="finance__sub">The site’s judgment for finance, accounting and insurance compared with 2026. The year and scenario also update the Jobs table.</p></div>
+              <label class="finance__select">Outlook year <select id="finYear"></select></label>
+            </div>
+            <div class="finance__paths" id="finPaths" role="radiogroup" aria-label="Compare automation scenarios"></div>
+            <div class="finance__scenario-note" aria-live="polite" aria-atomic="true">
+              <div><h5 id="finPathTitle"></h5><p id="finMechanism"></p></div>
+              <div><h5>What to watch</h5><p id="finWatch"></p></div>
+            </div>
+          </div>
         </section>
       </div>
     </section>

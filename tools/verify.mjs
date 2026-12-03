@@ -132,8 +132,20 @@ check("Northern America: over-65s (%)", 100 * (at("NAM", "old", 2076) / at("NAM"
 check("Oceania 2076 (%)", 100 * chg("OCE", 2076), 35, 0.6);
 check("Pakistan 2076 (%)", 100 * chg("PAK", 2076), 99, 1);
 
-check("credit analysts, 2025-35 (%)", 100 * (61.9 / 64.7 - 1), -4, 0.5);
-check("tellers, 2025-35 (%)", 100 * (294.5 / 339.2 - 1), -13, 0.5);
+console.log("\n-- US finance projections (BLS Table 1.2)");
+check("all-occupations growth benchmark (%)", D.finance.official.benchmark, 3.5, 0);
+// Published employment and annual openings in thousands. Employment is rounded.
+for (const [name, start, end, openings] of [
+  ["Financial and investment analysts", 377.2, 404.3, 24.7],
+  ["Accountants and auditors", 1595.2, 1674.6, 115.3],
+  ["Personal financial advisors", 299.4, 303.5, 17.1],
+  ["Credit analysts", 64.7, 61.9, 3.1],
+  ["Tellers", 339.2, 294.5, 26.8]
+]) {
+  const role = D.finance.official.roles.find(r => r.name === name);
+  check(name + ", ten-year growth (%)", role?.growth ?? NaN, 100 * (end / start - 1), 0.1);
+  check(name + ", average openings per year", role?.openings ?? NaN, 1000 * openings, 0);
+}
 console.log("\n-- stylised models");
 const S = Object.fromEntries(D.scenarios.map(s => [s.id, s]));
 for (const [id, y, want] of [["steady", 2036, 22], ["steady", 2046, 53], ["steady", 2056, 75], ["steady", 2066, 83], ["gradual", 2036, 13], ["gradual", 2046, 25], ["gradual", 2056, 43], ["gradual", 2066, 60], ["gradual", 2076, 72], ["rapid", 2036, 56], ["rapid", 2046, 83]])

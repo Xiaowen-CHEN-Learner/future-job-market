@@ -12,7 +12,7 @@
 
 **Also in the post.** If pod returns flatten while managers' pay still passes gains through and the firm nets the losses, many funds may close. Multi-manager funds keep research in central books as well as in pods. Proprietary trading firms are better aligned to adopt AI than some multi-managers held back by their technology incentives. Senior analysts are leaving so as not to fall behind. Crowding and short-term momentum add an AI factor risk when large companies move like small ones.
 
-**Used on the site.** Solution: what to do, "If you work or study", action 6 (bring proof of what you can do, and knowledge a model lacks); Jobs, "A closer look: finance and investment", the points under "What one practitioner expects".
+**Used on the site.** Solution: what to do, "If you work or study", action 6 (bring proof of what you can do, and knowledge a model lacks); Jobs → Finance and investment → Investor views, under research workflow and training junior analysts.
 
 ## Dario Amodei on what a school-leaver should do
 
@@ -27,14 +27,14 @@
 **Used on the site.** Solution: what to do, "If you work or study", actions 1 and 5; "If you teach or run a school", action 4.
 
 
-## Finance and investment: the material behind "A closer look"
+## Finance and investment
 
-The site's finance block (Jobs section, "A closer look: finance and investment") draws on the Watson interview above and on three further items.
+The Finance and investment section draws on the Watson interview above and the following sources.
 
 - **Watson episode description.** "Ex-Citadel MD: Equity Long-Short Is Dead in 3 Years", Odds on Open, November 2026, as listed on [Apple Podcasts](https://podcasts.apple.com/us/podcast/odds-on-open/id1802640849). Adds to the post: one long-running agent per stock, monitoring between earnings, portfolio agents feeding sizing and risk, the growth of family offices, and senior analysts moving from investing in assets to creating them. Read from the published description, not the recording.
 - **Brett Caughran**, former portfolio manager at Citadel and D. E. Shaw, same programme, 9 April 2026 ([summary](https://podwise.ai/episodes/7728196)). AI as a power tool for reaching the consensus view; relying on it alone loses; a good time to become a junior analyst. Read from a third-party summary.
 - **Alix Pasquet**, hedge-fund manager, same programme, 29 January 2026 ([episode page](https://ethankho.substack.com/p/ai-makes-analysts-lazy-hedge-fund-543)). Keeps AI tools away from analysts and argues for manual training. Read from the episode page's introduction.
-- **US Bureau of Labor Statistics**, 2025–35 projections for finance occupations ([financial analysts](https://www.bls.gov/ooh/business-and-financial/financial-analysts.htm)). First-hand official data.
+- **US Bureau of Labor Statistics**, 2025–35 employment growth, average annual openings and the all-occupations growth benchmark. [BLS Table 1.2](https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm)
 
 These are opinions from one podcast's guests, chosen because they disagree with each other. The site sets them beside the official projection and marks its own conclusions as interpretation.
 
@@ -48,4 +48,4 @@ These are opinions from one podcast's guests, chosen because they disagree with 
 
 **Checked.** First-hand: the interviewer's own clip of the guest's words. The timing is one practitioner's forecast.
 
-**Used on the site.** Jobs, "A closer look: finance and investment": the third point under "What one practitioner expects", and the fourth point of the site's reading (the senior job is redefined).
+**Used on the site.** Jobs → Finance and investment → Investor views, under research workflow and Watson’s forecast for portfolio managers and firms.

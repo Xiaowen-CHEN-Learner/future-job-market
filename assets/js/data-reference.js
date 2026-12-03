@@ -308,28 +308,51 @@ FJM.actions = {
 /* ---------------------------------------- a closer look: finance and investment */
 FJM.finance = {
   official: {
-    rows: [["Financial analysts", "+7%"], ["Accountants and auditors", "+5%"], ["All occupations", "+3.5%"], ["Personal financial advisors", "+1%"], ["Credit analysts", "−4%"], ["Tellers", "−13%"]],
-    note: `The official projection has research and accounting jobs growing faster than the average, advice flat, and credit checking and branch work shrinking.`,
-    s: ["bls-fin", "bls"]
+    benchmark: 3.5,
+    s: ["bls-fin"],
+    // BLS Table 1.2. Growth is percent over the decade. Openings are annual average counts.
+    roles: [
+      { name: "Financial and investment analysts", growth: 7.2, openings: 24700,
+        routine: "Update a valuation model after an earnings release.",
+        judgment: "Decide whether weaker margins change the investment thesis." },
+      { name: "Accountants and auditors", growth: 5.0, openings: 115300,
+        routine: "Match ledger entries to invoices and flag exceptions.",
+        judgment: "Decide whether an unexplained difference is material enough to investigate." },
+      { name: "Personal financial advisors", growth: 1.4, openings: 17100,
+        routine: "Recalculate a retirement plan under several spending assumptions.",
+        judgment: "Help a client choose a withdrawal plan they can live with in a downturn." },
+      { name: "Credit analysts", growth: -4.3, openings: 3100,
+        routine: "Extract debt balances and calculate interest coverage from a filing.",
+        judgment: "Decide whether a borrower with seasonal cash flow can service its next payment." },
+      { name: "Tellers", growth: -13.2, openings: 26800,
+        routine: "Process a routine deposit and generate a receipt.",
+        judgment: "Recognise an unusual withdrawal and decide when to involve a supervisor." }
+    ]
   },
-  practitioner: [
-    { t: `A former head of equities engineering at Citadel, Michael Watson, expects the routine half of stock research to be automated within three years: starting coverage of a company, preparing for earnings, comparing valuations and tracking what the market expects.`, s: ["ooo-watson", "x-watson"] },
-    { t: `He describes the replacement as one long-running AI agent per stock, with other agents monitoring between earnings and feeding position sizes and risk. What the portfolio manager still controls is the context those agents are given.`, s: ["ooo-watson", "x-watson"] },
-    { t: `The portfolio manager's own job changes too. By 2028, in his account, the AI does the work and the manager supplies the reasoning: not just choosing to buy a stock, but stating why, and answering the system when it pushes back. He expects managers to have put everything they know about their stocks and their methods into these systems by the end of 2028, which leaves them needing a new source of edge.`, s: ["x-watson-pm"] },
-    { t: `He also sees pressure on the firms. If pod returns flatten while managers are still paid out of the gains they make, with the firm absorbing the losses of the others, many funds may not survive. Proprietary trading firms, in his view, are better set up to adopt AI than some multi-manager funds, and senior analysts are already leaving rather than be left behind.`, s: ["x-watson"] },
-    { t: `For jobs, his interview raises smaller hedge-fund headcounts by 2028, an uncertain future for junior analysts, growth at family offices, and senior analysts moving from picking assets to creating them.`, s: ["ooo-watson", "x-watson"] }
+  investors: [
+    { name: "Michael Watson", role: "Former head of equities engineering at Citadel",
+      workflow: { title: "Automate the first pass", t: "Watson expects agents to prepare earnings briefs, compare valuations and track expectations within three years of his 2026 interview. The manager sets the context and has to defend the trade.", s: ["ooo-watson", "x-watson-pm"] },
+      training: { title: "Show what your tools get right", t: "Watson expects smaller hedge-fund teams by 2028. He wants juniors to bring a set of tests that show when their research tools succeed or fail, alongside their own sector knowledge.", s: ["ooo-watson", "x-watson"] } },
+    { name: "Brett Caughran", role: "Former portfolio manager at Citadel and D. E. Shaw",
+      workflow: { title: "Find the consensus faster", t: "Caughran uses AI to reach the market’s starting view quickly. The analyst earns an edge by identifying the two or three variables that could make that view wrong.", s: ["ooo-caughran"] },
+      training: { title: "Practise finding what matters", t: "Caughran sees a good time to enter equity research. A junior who can explain which assumptions drive a valuation can contribute even when everyone has the same AI summary.", s: ["ooo-caughran"] } },
+    { name: "Alix Pasquet", role: "Hedge-fund manager",
+      workflow: { title: "Keep the manual work", t: "Pasquet keeps AI tools away from his analysts. In his view, getting to an answer faster can weaken the research that supports the fund’s investment decisions.", s: ["ooo-pasquet"] },
+      training: { title: "Build judgment through repetition", t: "Pasquet argues that working through research by hand is how young investors develop judgment. Delegating the early steps removes opportunities to learn from them.", s: ["ooo-pasquet"] } }
   ],
-  other: [
-    { t: `Brett Caughran, a former portfolio manager at Citadel and D. E. Shaw, calls AI a power tool that speeds up reaching the consensus view of a company. Relying on its output alone loses, he says, because the edge is in knowing the two or three variables that decide an investment. He thinks it is a good time to start as a junior analyst.`, s: ["ooo-caughran"] },
-    { t: `Alix Pasquet, a hedge-fund manager, keeps AI tools away from his analysts. His argument is that the tools make the analyst faster in ways that make the fund worse, and that young investors are losing the slow, manual training earlier generations had.`, s: ["ooo-pasquet"] }
+  debate: {
+    workflow: "The disagreement starts with the earnings brief. Is producing it a task to delegate, a shortcut to consensus, or part of discovering what the market has missed?",
+    training: "If juniors stop building the first model, where will they practise challenging its assumptions? Each approach gives them a different route to that skill."
+  },
+  watsonDetail: [
+    { t: "Watson envisages a research agent following each stock between earnings reports and other agents informing sizing and risk. By the end of 2028, he expects portfolio managers to have recorded their methods and reasoning in those systems.", s: ["ooo-watson", "x-watson-pm"] },
+    { t: "He sees pressure on multi-manager funds if gains in successful teams are paid out while the firm absorbs losses elsewhere. He suggests proprietary trading firms may adapt faster, family offices may grow and some senior analysts may move from selecting investments to creating them.", s: ["ooo-watson", "x-watson"] }
   ],
-  reading: [
-    `The work splits into three layers, automated in this order. Process: gathering, modelling, monitoring, reconciling, reporting. Judgment: deciding which few facts matter and acting when the evidence is incomplete. Accountability and trust: signing accounts, owning risk, answering to a regulator, advising a client, raising capital.`,
-    `The official numbers and the practitioners are not really in conflict. Projections extend past trends and count job titles; practitioners describe tasks inside those titles. An analyst job can survive on paper while most of what a first-year analyst used to do is gone.`,
-    `The exposed position is the first rung. Junior roles are where process work is concentrated, and they are also how judgment has been learned. Firms that automate them need another way to train people, and newcomers need evidence of judgment earlier than before.`,
-    `The senior job is not spared, it is redefined. When the manager's role becomes explaining the reasoning behind each decision to a system that keeps it, what a manager knows can be copied into the firm. Lasting value then sits in what is harder to hand over: fresh judgment, relationships with clients and capital, and the ability to create new assets rather than only pick them.`,
-    `Fewer people per dollar managed is the likely direction in every scenario. What differs is speed: by the mid-2030s in the Steady case, within five years in the Rapid one. This is why the job table rates finance, accounting and insurance as less work from 2036.`
-  ]
+  scenarios: {
+    gradual: { mechanism: "Routine preparation gets cheaper while demand for advice and review can support headcount. Client relationships and responsibility for signing off on decisions slow the shift.", watch: "Do employers keep hiring juniors and give them time to review work with senior staff?" },
+    steady: { mechanism: "As research and reporting take fewer hours, one analyst can cover more companies. Firms can expand coverage or reduce team size. The balance determines what happens to hiring.", watch: "Track companies covered per analyst alongside junior hiring. Rising coverage with fewer recruits would support this reading." },
+    rapid: { mechanism: "If research agents can monitor many companies at once, teams could shrink quickly. Managers would spend more time challenging assumptions, deciding how much risk to take and explaining decisions to clients.", watch: "Look for sustained cuts to analyst teams even as the number of companies they cover holds steady or rises." }
+  }
 };
 
 /* -------------------------------------------------- the case for a faster path
@@ -412,7 +435,7 @@ FJM.sources = {
   "keynes": { label: "Keynes 1930", title: "Economic possibilities for our grandchildren", org: "John Maynard Keynes", url: "https://www.marxists.org/reference/subject/economics/keynes/1930/our-grandchildren.htm" },
   "frey": { label: "Frey & Osborne 2013", title: "The future of employment: how susceptible are jobs to computerisation?", org: "Oxford Martin School", url: "https://www.oxfordmartin.ox.ac.uk/publications/the-future-of-employment" },
   "bernstein": { label: "Bernstein 2026", title: "Weekend Tech Byte: Why advanced super intelligence could happen within 5 years, and what it might mean for humanity", org: "Bernstein (Société Générale Group), research note for clients, 27 November 2026; not publicly available", url: "" },
-  "bls-fin": { label: "BLS occupations 2026", title: "Occupational Outlook Handbook and occupational projections, 2025–35: financial analysts, personal financial advisors, accountants and auditors, credit analysts, tellers", org: "US Bureau of Labor Statistics", url: "https://www.bls.gov/ooh/business-and-financial/financial-analysts.htm" },
+  "bls-fin": { label: "BLS occupations 2026", title: "Table 1.2. Occupational projections and worker characteristics, 2025–35", org: "US Bureau of Labor Statistics", url: "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm" },
   "ooo-watson": { label: "Watson interview 2026", title: "Ex-Citadel MD: Equity Long-Short Is Dead in 3 Years (episode description)", org: "Odds on Open, hosted by Ethan Kho, November 2026", url: "https://podcasts.apple.com/us/podcast/odds-on-open/id1802640849" },
   "ooo-caughran": { label: "Caughran interview 2026", title: "Now Is the Best Time to Become a Junior Analyst (episode summary)", org: "Odds on Open, hosted by Ethan Kho, 9 April 2026", url: "https://podwise.ai/episodes/7728196" },
   "ooo-pasquet": { label: "Pasquet interview 2026", title: "“AI Makes Analysts Lazy”: Alix Pasquet on the importance of analog training", org: "Odds on Open, hosted by Ethan Kho, 29 January 2026", url: "https://ethankho.substack.com/p/ai-makes-analysts-lazy-hedge-fund-543" },

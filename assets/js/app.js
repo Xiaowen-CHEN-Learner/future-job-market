@@ -413,7 +413,123 @@
     const arc = h("div", { class: "arc" });
     bands.forEach((b, k) => arc.appendChild(h("div", { class: "arc__item" + (b.on ? " is-on" : "") }, [h("div", { class: "arc__when", text: b.label }), h("div", { text: f.arc[k] })])));
     panel.appendChild(arc);
+    if (f.id === "finance") panel.appendChild(h("a", { class: "family__src", href: "#finance", text: "Explore finance and investment" }));
     panel.appendChild(h("p", { class: "family__src" }, [chips(f.s, true)]));
+  }
+
+  /* ------------------------------------------------ finance and investment */
+  const fin = D.finance;
+  const financeFamily = D.families.find(f => f.id === "finance");
+  const finTabs = Array.from(document.querySelectorAll("#finance [role=tab]"));
+  function showFinanceTab(tab) {
+    finTabs.forEach(btn => {
+      const selected = btn === tab;
+      btn.setAttribute("aria-selected", String(selected));
+      btn.tabIndex = selected ? 0 : -1;
+      $(btn.getAttribute("aria-controls")).hidden = !selected;
+    });
+  }
+  finTabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => showFinanceTab(tab));
+    tab.addEventListener("keydown", e => {
+      const next = { ArrowRight: (i + 1) % finTabs.length, ArrowLeft: (i + finTabs.length - 1) % finTabs.length, Home: 0, End: finTabs.length - 1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      showFinanceTab(finTabs[next]);
+      finTabs[next].focus();
+    });
+  });
+
+  const { roles, benchmark } = fin.official;
+  const finPercent = n => sign(n) + Math.abs(n).toFixed(1) + "%";
+  const growthLimit = Math.max(Math.abs(benchmark), ...roles.map(role => Math.abs(role.growth)));
+  const openingsLimit = Math.max(...roles.map(role => role.openings));
+  let metric = "growth", roleIndex = 0;
+  const finMetric = radios($("finMetric"), [
+    { value: "growth", label: "Employment growth" }, { value: "openings", label: "Annual openings" }
+  ], value => { metric = value; renderFinanceChart(); });
+
+  const finRoles = radios($("finRoles"), roles.map((role, i) => ({
+    value: i, kids: [
+      h("span", { class: "finance__name", text: role.name }),
+      h("span", { class: "finance__track", "aria-hidden": "true" }, h("i")),
+      h("b", { class: "finance__number" })
+    ]
+  })), value => { roleIndex = Number(value); renderFinanceRole(); });
+
+  function renderFinanceRole() {
+    const role = roles[roleIndex], growth = metric === "growth";
+    const gap = +(role.growth - benchmark).toFixed(1);
+    finRoles.set(roleIndex);
+    $("finRoleName").textContent = role.name;
+    $("finValue").textContent = growth ? finPercent(role.growth) : fmtInt(role.openings);
+    if (growth) {
+      const units = Math.abs(gap) === 1 ? "percentage point" : "percentage points";
+      const comparison = gap === 0 ? "In line with" : [Math.abs(gap), units, gap > 0 ? "above" : "below"].join(" ");
+      $("finComparison").textContent = "Projected employment change, 2025–35. " + comparison + " the US average.";
+    } else {
+      $("finComparison").textContent = "Projected openings per year, including replacements. Projected employment change over the decade is " + finPercent(role.growth) + ".";
+    }
+    $("finRoutine").textContent = role.routine;
+    $("finJudgment").textContent = role.judgment;
+  }
+  function renderFinanceChart() {
+    const growth = metric === "growth", chart = $("finRoles");
+    finMetric.set(metric);
+    chart.classList.toggle("is-growth", growth);
+    chart.style.setProperty("--benchmark", (50 + 50 * benchmark / growthLimit) + "%");
+    Array.from(chart.children).forEach((button, i) => {
+      const role = roles[i], value = growth ? finPercent(role.growth) : fmtInt(role.openings);
+      const bar = button.querySelector("i");
+      const width = growth ? 50 * Math.abs(role.growth) / growthLimit : 100 * role.openings / openingsLimit;
+      bar.style.width = width + "%";
+      bar.style.left = growth ? Math.min(50, 50 + 50 * role.growth / growthLimit) + "%" : "0";
+      bar.classList.toggle("is-negative", growth && role.growth < 0);
+      button.querySelector("b").textContent = value;
+      button.setAttribute("aria-label", role.name + ", " + value + (growth ? " employment change" : " annual openings"));
+    });
+    $("finLegend").classList.toggle("has-marker", growth);
+    $("finLegend").textContent = growth ? "All US occupations " + finPercent(benchmark) + " over the decade. The solid line marks zero." : "Average openings per year from growth and workers leaving an occupation.";
+    renderFinanceRole();
+  }
+  $("finSource").appendChild(chips(fin.official.s));
+  renderFinanceChart();
+
+  function renderFinanceDebate() {
+    const topic = $("finTopic").value;
+    $("finVoices").replaceChildren(...fin.investors.map(person => {
+      const view = person[topic];
+      return h("article", { class: "finance__voice" }, [
+        h("h5", { text: person.name }), h("p", { class: "finance__byline", text: person.role }),
+        h("h6", { text: view.title }), h("p", { text: view.t }), chips(view.s)
+      ]);
+    }));
+    $("finQuestion").replaceChildren(h("b", { text: "The open question" }), fin.debate[topic]);
+  }
+  $("finTopic").addEventListener("change", renderFinanceDebate);
+  fin.watsonDetail.forEach(detail => $("finWatson").appendChild(para(detail)));
+  renderFinanceDebate();
+
+  HORIZONS.forEach(year => $("finYear").appendChild(h("option", { value: year, text: String(year) })));
+  $("finYear").addEventListener("change", e => setState({ year: Number(e.target.value) }, { announce: true }));
+  const finPaths = radios($("finPaths"), SC.map(s => ({
+    value: s.id, kids: [h("span", { text: s.name }), h("b"), h("small", { text: "work than in 2026" })]
+  })), value => setState({ scen: value }, { announce: true }));
+  function renderFinanceScenario() {
+    $("finYear").value = state.year;
+    finPaths.set(state.scen);
+    const column = HORIZONS.indexOf(state.year);
+    Array.from($("finPaths").children).forEach((button, i) => {
+      const rating = financeFamily.r[SC[i].id][column];
+      const label = rating === 0 ? "About the same" : D.ratingShort[rating];
+      button.querySelector("b").textContent = label;
+      button.querySelector("small").textContent = rating === 0 ? "work as in 2026" : "work than in 2026";
+      button.setAttribute("aria-label", SC[i].name + ", " + state.year + ", " + label + " work compared with 2026");
+    });
+    const selected = fin.scenarios[state.scen];
+    $("finPathTitle").textContent = "Why the " + state.scen + " path looks this way";
+    $("finMechanism").textContent = selected.mechanism;
+    $("finWatch").textContent = selected.watch;
   }
 
   /* ------------------------------------------------------------- reasoning */
@@ -481,13 +597,6 @@
       h("ol", { class: "acts__list" }, g.items.map(it => h("li", null, [h("b", { text: it.t }), h("p", null, [it.why, " ", chips(it.s, it.view)])])))
     ])));
 
-    const fin = D.finance;
-    $("finTable").appendChild(table([{ label: "Occupation" }, { label: "Jobs, 2025–35", num: true }], fin.official.rows));
-    $("finNote").appendChild(document.createTextNode(fin.official.note + " ")); $("finNote").appendChild(chips(fin.official.s));
-    fin.practitioner.forEach(o => $("finPract").appendChild(h("li", null, [o.t, " ", chips(o.s)])));
-    fin.other.forEach(o => $("finOther").appendChild(h("li", null, [o.t, " ", chips(o.s)])));
-    fin.reading.forEach(c => $("finReading").appendChild(h("li", null, [c, " ", chips([], true)])));
-
     D.faster.claims.forEach((c, i) => $("fasterClaims").appendChild(h("li", null, [c, " ", chips(D.faster.s)])));
     D.faster.reading.forEach((c, i) => $("fasterReading").appendChild(h("li", null, [c, " ", chips(i === 1 ? ["fri"] : [], true)])));
 
@@ -538,7 +647,7 @@
       h("p", null, [D.actions.byScenario[s.id], " ", chips([], true)])
     ])));
   }
-  function render() { renderHero(); renderGlance(); renderOutlook(); renderPeople(); renderJobs(); renderReasoning(); renderAction(); markScrollables(); }
+  function render() { renderHero(); renderGlance(); renderOutlook(); renderPeople(); renderJobs(); renderFinanceScenario(); renderReasoning(); renderAction(); markScrollables(); }
 
   // first paint: draw the route with its one orchestrated entrance
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
