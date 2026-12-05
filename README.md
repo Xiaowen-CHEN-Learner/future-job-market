@@ -1,6 +1,6 @@
 # The next fifty years of work
 
-An interactive outlook on the world and its job market 5, 10, 20, 30, 40 and 50 years from now: 2031, 2036, 2046, 2056, 2066 and 2076, counted from 2026.
+What happens to a junior analyst’s job when software can do some of the routine work? The finance section compares U.S. employment projections with investors’ views on training analysts. Across 16 job families, you can change how quickly automation takes hold and compare the outlook for 2031, 2036, 2046, 2056, 2066 and 2076 against 2026.
 
 **Open the site: <https://xiaowen-chen-learner.github.io/future-job-market/>**
 
@@ -8,7 +8,7 @@ It is one page with no build step, no tracking and no outside requests. Everythi
 
 ## What it shows
 
-Pick a year and a scenario at the top of the page and every section follows.
+Pick a year and an automation scenario to update the outlook and the job-family ratings.
 
 | Section | What it answers |
 | --- | --- |
@@ -49,7 +49,7 @@ The anchor years span McKinsey's published range for that milestone. The odds ar
 - **Stylised models:** the "tasks done by machines" curve and the "jobs in new kinds of work" curve. Both are simple formulas with stated assumptions, shown on the page with sliders so the assumptions can be changed.
 - **Judgment:** the job-family ratings and the descriptions of the far horizons. These are marked "interpretation" on the page.
 
-Confidence falls with distance, and the page says so at every stop. Wars, pandemics and financial crises are not covered. It is an outlook to think with, not advice on any personal, financial or career decision.
+The farther out you look, the more the outlook depends on assumptions. The scenarios exclude wars, pandemics and financial crises. They are for comparing possible outcomes and do not provide personal, financial or career advice.
 
 ## Run it locally
 
