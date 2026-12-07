@@ -57,7 +57,7 @@ truthy("every place has eleven values in each age band", Object.values(E).every(
 truthy("every job family has six ratings between -2 and 2 for each scenario", D.families.every(f => D.scenarios.every(s => Array.isArray(f.r[s.id]) && f.r[s.id].length === D.horizons.length && f.r[s.id].every(v => Number.isInteger(v) && v >= -2 && v <= 2))));
 truthy("scenario odds sum to 100%", Math.abs(D.scenarios.reduce((a, s) => a + s.odds, 0) - 100) < 0.11);
 for (const y of Object.keys(D.worldTotals)) check("UN world total " + y + " within 0.1% of the three age bands", D.worldTotals[y] / total("WLD", +y) - 1, 0, 0.001);
-truthy("every cited source id exists", (() => { const used = new Set(); const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === "object") { if (Array.isArray(o.s)) o.s.forEach(x => used.add(x)); Object.values(o).forEach(walk); } }; [D.horizons, D.families, D.logic, D.signposts, D.alsoWatch, D.track, D.forecasters, D.actions, D.finance, D.services].forEach(walk); return [...used].every(x => D.sources[x]); })());
+truthy("every cited source id exists", (() => { const used = new Set(); const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === "object") { if (Array.isArray(o.s)) o.s.forEach(x => used.add(x)); Object.values(o).forEach(walk); } }; [D.horizons, D.families, D.logic, D.signposts, D.alsoWatch, D.track, D.forecasters, D.actions, D.finance, D.services, D.abundance].forEach(walk); return [...used].every(x => D.sources[x]); })());
 
 {
   const fs = require("node:fs");
@@ -147,6 +147,28 @@ for (const [name, start, end, openings] of [
   check(name + ", average openings per year", role?.openings ?? NaN, 1000 * openings, 0);
 }
 truthy("every AI-native service example rates all four tests", D.services.examples.every(x => x.r.length === D.services.tests.length && x.why.length === D.services.tests.length && x.r.every(m => m in D.services.marks)));
+console.log("\n-- the furthest view: robot arithmetic and the figures quoted beside it");
+{
+  const R = D.abundance.robots, steps = y => y - R.baseYear;
+  const climb = (target, n) => { let lo = 1.0001, hi = 50; for (let i = 0; i < 80; i++) { const g = (lo + hi) / 2; if ((R.base * g * (Math.pow(g, n) - 1)) / (g - 1) < target) lo = g; else hi = g; } return (lo + hi) / 2; };
+  const cars = R.ladder.find(x => x.id === "cars").v, top = R.ladder.find(x => x.id === "forecast").v;
+  const avg = R.defaultTarget / steps(R.defaultYear), g = climb(R.defaultTarget, steps(R.defaultYear));
+  check("2 billion robots by 2041: average a year (millions)", avg / 1e6, 125, 0.5);
+  check("the same, as a multiple of world vehicle output", avg / cars, 1.3, 0.05);
+  check("the same, as a multiple of the highest forecast for 2035", avg / top, 19, 0.5);
+  check("yearly multiple needed on a steady climb", g, 2.0, 0.05);
+  check("robots built in 2041 alone on that climb (billions)", (R.base * Math.pow(g, steps(R.defaultYear))) / 1e9, 1.0, 0.05);
+  check("yearly multiple implied by the low forecast for 2035", Math.pow(R.forecast.low / R.base, 1 / (R.forecast.year - R.baseYear)), 1.7, 0.05);
+  check("yearly multiple implied by the high forecast for 2035", Math.pow(R.forecast.high / R.base, 1 / (R.forecast.year - R.baseYear)), 1.9, 0.05);
+  check("1 billion robots by 2050: yearly multiple needed", climb(1e9, steps(2050)), 1.5, 0.05);
+  truthy("the highest 2035 forecast in the ladder matches the forecast range", top === R.forecast.high);
+  truthy("the default choice is among the options", R.targets.includes(R.defaultTarget) && R.years.includes(R.defaultYear));
+  check("United States: people 65+ per 100 of working age, 2026", dep("USA", 2026), 29, 0.5);
+  check("United States: people 65+ per 100 of working age, 2076", dep("USA", 2076), 46, 0.5);
+  const lf = D.forecasters.rows.find(r => r.measure.startsWith("Adults in the labour force"));
+  truthy("economists' rapid-AI forecast for 2050 labour-force participation is 55.0%, from 62.6%", !!lf && lf.y2050[1] === "55.0%" && lf.latest.startsWith("62.6%"));
+}
+
 console.log("\n-- stylised models");
 const S = Object.fromEntries(D.scenarios.map(s => [s.id, s]));
 for (const [id, y, want] of [["steady", 2036, 22], ["steady", 2046, 53], ["steady", 2056, 75], ["steady", 2066, 83], ["gradual", 2036, 13], ["gradual", 2046, 25], ["gradual", 2056, 43], ["gradual", 2066, 60], ["gradual", 2076, 72], ["rapid", 2036, 56], ["rapid", 2046, 83]])

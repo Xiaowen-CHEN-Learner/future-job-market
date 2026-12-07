@@ -2,7 +2,7 @@
 
 Notes on posts and talks collected for [the site](https://xiaowen-chen-learner.github.io/future-job-market/), filed by topic.
 
-Most of these are posts on X that summarise interviews and lectures. They are second-hand accounts, so they are kept apart from the site's data sources. The posts inform the **Solution: what to do** section and the closer looks in the **Jobs** section; no number on the site rests on them. Where a post reports a talk that can be found, the site cites the talk itself. The one research note in the folder is a first-hand document and is used under **Checks on the view**. Each note records who posted it, which talk it reports, what could be checked against another source, and where the site uses it. The notes summarise; they do not copy the posts.
+Most of these are posts on X that summarise interviews and lectures. They are second-hand accounts, so they are kept apart from the site's data sources. The posts inform the **Solution: what to do** section, the closer looks in the **Jobs** section and one of the **Checks on the view**; no number on the site rests on them. Where a post reports a talk that can be found, the site cites the talk itself. The one research note in the folder is a first-hand document and is used under **Checks on the view**. Each note records who posted it, which talk it reports, what could be checked against another source, and where the site uses it. The notes summarise; they do not copy the posts.
 
 | Topic | Post | Reports on | Posted | Checked? | Used on the site |
 | --- | --- | --- | --- | --- | --- |
@@ -15,6 +15,7 @@ Most of these are posts on X that summarise interviews and lectures. They are se
 | [Working with AI](working-with-ai.md) | [@LanzhiAI](https://x.com/LanzhiAI/status/2124064775235580275) | Andrej Karpathy's working method, from a screen recording | 21 Nov 2026 | Not traced to an original | If you work or study, 5 |
 | [Where AI is heading](ai-capability.md) | [Hux (@huxlab)](https://x.com/huxlab/status/2124320798152560708) | Geoffrey Hinton's Royal Institution lecture | 21 Nov 2026 | Lecture confirmed (30 May 2025); main points match | If you employ people, 4 |
 | [Where AI is heading](ai-capability.md) | Bernstein research note (no public link) | Its own argument that superintelligence could arrive within five years | 27 Nov 2026 | First-hand document, read in full | Checks on the view: the case for a faster path |
+| [Where AI is heading](ai-capability.md) | Chinese-language write-up, shared as text (no link) | Elon Musk on The Tim Pool Show | 7 Dec 2026 | Main claims confirmed in news reports and summaries; recording not viewed | Checks on the view: the furthest view |
 | [Change to education](education.md) | [Jay (@pu3he)](https://x.com/pu3he/status/2119404517636890773) | Demis Hassabis on inverting the classroom | 8 Nov 2026 | Confirmed by a news report quoting him | If you teach or run a school, 1 and 2 |
 
 Posting times are as shown on X on 30 November and 2 December 2026. Links are given without tracking parameters.

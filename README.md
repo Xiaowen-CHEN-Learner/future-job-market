@@ -17,7 +17,7 @@ Pick a year and an automation scenario to update the outlook and the job-family 
 | People | How many people of working age each region and country has, from UN projections |
 | Jobs | Sixteen families of work rated from "much less" to "much more" employment than in 2026, across the six years, with closer looks at finance and investment and at AI-native service firms |
 | Reasoning | The five steps the outlook is built on, and two simple models you can change yourself |
-| Evidence | What forecasters disagree about, which early signs would tell the scenarios apart, and how earlier predictions about work turned out |
+| Evidence | What forecasters disagree about, which early signs would tell the scenarios apart, two views that go further than this site (a bank's case for superintelligence within five years, and Elon Musk's case that work becomes optional, with a check of the robot arithmetic), and how earlier predictions about work turned out |
 | Solution: what to do | What follows for people who work or study, teachers and schools, employers and policy makers, and what depends on the scenario |
 | Sources | Every source cited on the page, with links, the method notes, and the posts on X that inform the Solution section |
 

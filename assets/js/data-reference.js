@@ -434,6 +434,47 @@ FJM.faster = {
   s: ["bernstein"]
 };
 
+/* ------------------------------------------ the furthest view: work becomes optional
+ * Elon Musk's interview with Tim Pool, in this site's words, with a check of the
+ * robot arithmetic. The reading and the framing of the calculator are this site's judgment.
+ */
+FJM.abundance = {
+  lede: `The strongest claim that paid work is about to become optional comes from Elon Musk, whose companies build the robots. He made it at length in a 94-minute interview with Tim Pool released on 7 December 2026. Pool put the fear plainly: professionals who trained for years could lose their income and their standing as AI replaces them.`,
+  s: ["musk-pool", "musk-report"],
+  claims: [
+    `Superintelligence is already arriving. He calls it a “supersonic tsunami”, says we are already in the singularity, and says it has shocked even him about six times this year.`,
+    `In 10 to 15 years he expects, most likely, billions of robots, and AI far smarter than all people combined.`,
+    `Work becomes optional. He expects what he now calls “universal epic income” in about five years, ten at most. His examples: a ride-hail driver who owns 20 driverless cars working around the clock, a builder who directs a team of robots, one person running a company with AI agents.`,
+    `Without superintelligence and robots, he argues, the United States and Europe cannot pay their way: birth rates are below replacement, and removing all government waste would not cover the cost of an ageing population.`,
+    `What stays scarce is people. When AI can produce any content, he expects human interaction, such as live entertainment and sport, to keep its value. He also names the brake on abundance: building robots, factories and supply chains, not AI.`
+  ],
+  reading: [
+    { h: `It goes beyond this site’s Rapid scenario.`, t: `Economists asked to assume AI that beats people at most tasks by 2030 still expect 55% of American adults to be in the labour force in 2050, against 62.6% in early 2025. A singularity is a claim about what AI can do. Jobs change as fast as it is put to use, and in mid-2026 it assisted about 6% of the hours Americans worked.`, s: ["fri", "stl"] },
+    { h: `The robot count can be checked.`, t: `About 13,000 humanoid robots were shipped in 2025. Forecasts for 2035 run from 2.6 to 6.5 million a year, and a billion in use is one bank’s figure for 2050. His timetable is at least a decade ahead of them. The calculator below shows what it would take.`, s: ["omdia", "gsrobot", "ms"] },
+    { h: `He sells the robots, and his dates have run late.`, t: `In 2019 he expected a million driverless Tesla taxis on the road by 2020. That did not happen; about 1,500 were registered in Texas by late November 2026. He aimed for at least 5,000 Optimus robots in 2025; Tesla had built hundreds by that July, and was reported to be making several hundred a week by August 2026. Late is not never, and both are now growing. The dates are the weak part of the forecast.`, s: ["tc-optimus", "robotaxi-count", "optimus-2026"] },
+    { h: `High income for all is a choice about ownership.`, t: `The driver in his example has to own the 20 cars. If a fleet company owns them, the driver has neither the job nor the income. This year he has pointed to two routes: cheques from the federal government, and people owning the machines. Both depend on tax and ownership rules, the step this site leaves open.`, s: ["eweek-uhi", "musk-pool"] },
+    { h: `Where it agrees with this site.`, t: `The ageing pressure is real: in UN projections the United States goes from 29 to 46 people over 65 for every 100 of working age by 2076, and Europe from 33 to 53. Robots are one answer; later retirement, migration, more people in work and taxes are the others. And what he expects to stay scarce is this site’s 2066 stop: people are paid for what only people can offer.`, s: ["un", "oecd-pen"] },
+    { h: `For the professional who fears losing everything at once.`, t: `So far the measured loss is at the entrance: employment of 22-to-25-year-olds in the most exposed occupations is 19% behind their peers, while experienced workers show no such gap. In this site’s base case the first decade changes what is inside jobs more than how many there are.`, s: ["canaries"] }
+  ],
+  robots: {
+    base: 13000, baseYear: 2025,
+    targets: [1e9, 2e9, 5e9, 10e9], defaultTarget: 2e9,
+    years: [2036, 2041, 2050], defaultYear: 2041,
+    forecast: { year: 2035, low: 2.6e6, high: 6.5e6 },
+    ladder: [
+      { id: "phones", name: `Smartphones shipped in 2025`, v: 1.26e9, show: `1.26 billion` },
+      { id: "cars", name: `Cars, trucks and buses built in 2025`, v: 96.4e6, show: `96 million` },
+      { id: "forecast", name: `Humanoid robots, highest forecast for 2035`, v: 6.5e6, show: `6.5 million` },
+      { id: "industrial", name: `Industrial robots installed in 2025`, v: 603000, show: `600,000` },
+      { id: "humanoids", name: `Humanoid robots shipped in 2025`, v: 13000, show: `13,000` }
+    ],
+    sub: `Choose a number and a date. The starting choice is the gentlest reading of his words: two billion, at the far end of his 10 to 15 years. One billion by 2050 is the bank forecast.`,
+    note: `Plain division, not a forecast. It counts every robot built from 2026 and assumes none wears out, so real output would have to be higher. Counts of humanoid robots shipped in 2025 run from about 7,000 to 18,000 depending on what is included; 13,000 is used here. If “robots” is read to include driverless cars and other machines, the number is easier to reach.`,
+    s: ["omdia", "ifr-humanoid", "idc-humanoid", "gsrobot", "ifr", "oica", "idc-phones"]
+  },
+  via: `Added from a Chinese-language write-up of the interview that was shared with this site as text; its author and link were not supplied. The points above were checked against published reports and summaries of the interview, not the full recording. The interview’s sections on cryptocurrency, traffic, brain implants, US federal spending and politics are outside this site’s subject and are not used.`
+};
+
 /* -------------------------------------------------------------- region notes */
 FJM.regionNotes = {
   WLD: `The world's working-age population keeps growing until about 2070, but all of the net growth is in Africa. Outside Africa it peaks in the late 2030s and is about 430 million smaller in 2076 than today.`,
@@ -502,6 +543,17 @@ FJM.sources = {
   "ooo-caughran": { label: "Caughran interview 2026", title: "Now Is the Best Time to Become a Junior Analyst (episode summary)", org: "Odds on Open, hosted by Ethan Kho, 9 April 2026", url: "https://podwise.ai/episodes/7728196" },
   "ooo-pasquet": { label: "Pasquet interview 2026", title: "“AI Makes Analysts Lazy”: Alix Pasquet on the importance of analog training", org: "Odds on Open, hosted by Ethan Kho, 29 January 2026", url: "https://ethankho.substack.com/p/ai-makes-analysts-lazy-hedge-fund-543" },
   "yc-services": { label: "YC talk 2026", title: "How to Build an AI-Native Services Company", org: "Y Combinator, talk by visiting partner Charlie Warren, 3 June 2026 (video, 11 minutes)", url: "https://www.youtube.com/watch?v=gSNFJbgoaHI" },
+  "musk-pool": { label: "Musk interview 2026", title: "Elon Musk interviewed by Tim Pool on the singularity, robots and income", org: "The Tim Pool Show, released 7 December 2026 (video, 94 minutes)", url: "https://www.youtube.com/watch?v=JtqP8AufO64" },
+  "musk-report": { label: "Interview report 2026", title: "Musk says AI and robots could make human work obsolete", org: "NewsBytes, 7 December 2026", url: "https://www.newsbytesapp.com/news/science/musk-says-ai-and-robots-could-make-human-work-obsolete/story" },
+  "omdia": { label: "Omdia 2026", title: "Chinese firms outpace US rivals in 2025 humanoid robot shipments, as AgiBot takes lead (Omdia’s count for 2025 and forecast for 2035)", org: "South China Morning Post, January 2026", url: "https://www.scmp.com/tech/tech-trends/article/3339346/chinese-firms-outpace-us-rivals-2025-humanoid-robot-shipments-agibot-takes-lead" },
+  "idc-humanoid": { label: "IDC humanoids 2026", title: "Chinese vendors dominate humanoid robot market in 2025 (IDC’s count of about 18,000 shipped)", org: "IT Brief, 9 February 2026", url: "https://itbrief.com.au/story/chinese-vendors-dominate-humanoid-robot-market-in-2025" },
+  "ifr-humanoid": { label: "IFR humanoids 2026", title: "IFR counts 7,000 humanoid robot sales as workplace pilots stay small", org: "TechRepublic, 24 September 2026", url: "https://www.techrepublic.com/article/news-humanoid-robot-sales-7000-workplace-pilots/" },
+  "oica": { label: "OICA 2026", title: "Auto industry growth shifted east in 2025 amid global repositioning (world vehicle production in 2025)", org: "International Organization of Motor Vehicle Manufacturers (OICA)", url: "https://oica.net/auto-industry-growth-shifted-east-in-2025-amid-global-repositioning/" },
+  "idc-phones": { label: "IDC phones 2026", title: "Worldwide smartphone shipments, fourth quarter and full year 2025", org: "IDC, 13 January 2026", url: "https://www.idc.com/resource-center/press-releases/q425mobilephonetop5/" },
+  "tc-optimus": { label: "TechCrunch 2025", title: "Tesla is reportedly behind on its pledge to build 5,000 Optimus bots this year", org: "TechCrunch, 25 July 2025", url: "https://techcrunch.com/2025/07/25/tesla-is-reportedly-behind-on-its-pledge-to-build-5000-optimus-bots-this-year/" },
+  "optimus-2026": { label: "TechRepublic 2026", title: "Elon Musk’s Tesla Optimus timeline: robots targeted for 2027 launch", org: "TechRepublic, 12 October 2026", url: "https://www.techrepublic.com/article/news-tesla-optimus-robot-production-2027-sales-timeline/" },
+  "robotaxi-count": { label: "Robotaxi registry 2026", title: "Tesla Robotaxi: how many vehicles are registered in Texas? (weekly reading of the Texas vehicle registry)", org: "Tesla Mag, reading of 20 November 2026", url: "https://www.tesla-mag.com/en/tesla-robotaxi-fleet/" },
+  "eweek-uhi": { label: "eWeek 2026", title: "Elon Musk proposes ‘universal high income’ to combat rising AI unemployment", org: "eWeek, 20 April 2026", url: "https://www.eweek.com/news/elon-musk-universal-high-income-ai-economy/" },
   "farm": { label: "US farm history", title: "Automation, history and jobs (farm employment and electrification figures from the US Council of Economic Advisers)", org: "Quartz", url: "https://qz.com/automation-history-jobs-ai-042026" },
 
   /* Posts on X. kind "post" keeps them out of the numbered source list; they are shown

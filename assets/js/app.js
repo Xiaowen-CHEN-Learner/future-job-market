@@ -627,6 +627,43 @@
     D.faster.claims.forEach((c, i) => $("fasterClaims").appendChild(h("li", null, [c, " ", chips(D.faster.s)])));
     D.faster.reading.forEach((c, i) => $("fasterReading").appendChild(h("li", null, [c, " ", chips(i === 1 ? ["fri"] : [], true)])));
 
+    // the furthest view: Musk's abundance claim, with a check of the robot arithmetic
+    const ab = D.abundance, rb = ab.robots;
+    $("abLede").append(ab.lede, " ", chips(ab.s));
+    ab.claims.forEach(c => $("abClaims").appendChild(h("li", null, [c, " ", chips(["musk-pool"])])));
+    ab.reading.forEach(o => $("abReading").appendChild(h("li", null, [h("b", { text: o.h }), " ", o.t, " ", chips(o.s, true)])));
+    $("abVia").textContent = ab.via;
+    $("rbSub").textContent = rb.sub;
+    $("rbNote").append(rb.note, " ", chips(rb.s));
+    let rbT = rb.defaultTarget, rbY = rb.defaultYear;
+    const rbTargets = radios($("rbTarget"), rb.targets.map(v => ({ value: v, label: String(v / 1e9), aria: v / 1e9 + " billion robots" })), v => { rbT = Number(v); renderRobots(); });
+    const rbYears = radios($("rbYear"), rb.years.map(y => ({ value: y, label: String(y) })), v => { rbY = Number(v); renderRobots(); });
+    const bigNum = n => n >= 999.5e6 ? trim(n / 1e9, 1) + " billion" : n >= 9.95e6 ? fmtInt(n / 1e6) + " million" : n >= 1e6 ? trim(n / 1e6, 1) + " million" : fmtInt(Math.round(n / 1000) * 1000);
+    const timesOf = r => (r < 0.95 ? Math.round(r * 100) + "% of" : r < 1.05 ? "about the same as" : (r < 9.95 ? trim(r, 1) : fmtInt(r)) + " times");
+    // the yearly multiple at which output, starting from the base year, adds up to the target
+    function robotGrowth(target, steps) {
+      let lo = 1.0001, hi = 50;
+      for (let i = 0; i < 80; i++) { const g = (lo + hi) / 2; if ((rb.base * g * (Math.pow(g, steps) - 1)) / (g - 1) < target) lo = g; else hi = g; }
+      return (lo + hi) / 2;
+    }
+    const impliedGrowth = v => Math.pow(v / rb.base, 1 / (rb.forecast.year - rb.baseYear));
+    const twoSig = n => { const p = Math.pow(10, Math.floor(Math.log10(n)) - 1); return Math.round(n / p) * p; }; // a stylised path does not earn a third digit
+    function renderRobots() {
+      rbTargets.set(rbT); rbYears.set(rbY);
+      const steps = rbY - rb.baseYear, avg = rbT / steps, g = robotGrowth(rbT, steps), last = rb.base * Math.pow(g, steps);
+      const cars = rb.ladder.find(x => x.id === "cars"), fc = rb.ladder.find(x => x.id === "forecast");
+      $("rbFigure").textContent = bigNum(avg);
+      $("rbUnit").textContent = "robots a year, on average, from " + (rb.baseYear + 1) + " to " + rbY;
+      $("rbText1").textContent = "That is " + timesOf(avg / cars.v) + " the world’s output of cars, trucks and buses, and " + timesOf(avg / fc.v) + " the highest forecast for humanoid robots in " + rb.forecast.year + ".";
+      $("rbText2").textContent = "The average is the easy version, because production starts from about " + fmtInt(rb.base) + " a year. On a steady climb, output would have to multiply by " + trim(g, 1) + " every year for " + steps + " years, ending with about " + bigNum(twoSig(last)) + " built in " + rbY + " alone. Forecasts for " + rb.forecast.year + " work out at " + trim(impliedGrowth(rb.forecast.low), 1) + " to " + trim(impliedGrowth(rb.forecast.high), 1) + " times a year, for ten years.";
+      const list = $("rbLadder"); clear(list);
+      rb.ladder.map(x => ({ v: x.v, show: x.show, name: x.name }))
+        .concat([{ v: avg, show: bigNum(avg), name: "Needed each year, on average", need: true }])
+        .sort((x, y) => y.v - x.v)
+        .forEach(x => list.appendChild(h("li", { class: x.need ? "is-need" : null }, [h("b", { text: x.show }), h("span", { text: x.name })])));
+    }
+    renderRobots();
+
     D.track.forEach(t => $("track").appendChild(h("div", { class: "track__item" }, [
       h("div", null, [h("span", { class: "track__when", text: t.when }), h("span", { class: "track__who", text: t.who })]),
       h("div", { class: "track__col" }, [h("b", { text: "What was said" }), t.said]),
