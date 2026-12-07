@@ -106,4 +106,4 @@ The full list, with links, is in the Sources section of the site. The main ones:
 
 Fonts: [Overpass](https://overpassfont.org/) and [Source Serif 4](https://github.com/adobe-fonts/source-serif), both under the SIL Open Font License. The licence texts are in `assets/fonts/`.
 
-Compiled on 30 November 2026. Research, writing and build assisted by Claude.
+Compiled on 30 November 2026, last updated on 7 December 2026. Research, writing and build assisted by Claude.

@@ -683,6 +683,7 @@
     ])));
     $("refFolder").href = D.referenceFolder;
     $("compiled").textContent = D.meta.compiled;
+    if (D.meta.updated) $("updated").textContent = ", last updated on " + D.meta.updated + ",";
   })();
 
   /* ----------------------------------------------------------------- theme */

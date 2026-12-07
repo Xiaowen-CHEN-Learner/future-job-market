@@ -8,6 +8,7 @@ window.FJM = window.FJM || {};
 FJM.meta = {
   baseYear: 2026,
   compiled: "30 November 2026",
+  updated: "7 December 2026",
   defaultBirthYear: 2004
 };
 
