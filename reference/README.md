@@ -2,7 +2,7 @@
 
 Notes on posts and talks collected for [the site](https://xiaowen-chen-learner.github.io/future-job-market/), filed by topic.
 
-Most of these are posts on X that summarise interviews and lectures. They are second-hand accounts, so they are kept apart from the site's data sources. The posts inform the **Solution: what to do** section, the closer looks in the **Jobs** section and one of the **Checks on the view**; no number on the site rests on them. Where a post reports a talk that can be found, the site cites the talk itself. The one research note in the folder is a first-hand document and is used under **Checks on the view**. Each note records who posted it, which talk it reports, what could be checked against another source, and where the site uses it. The notes summarise; they do not copy the posts.
+Most of these are posts on X that summarise interviews and lectures. They are second-hand accounts, so they are kept apart from the site's data sources. The posts inform the **Solution: what to do** section, the closer looks in the **Jobs** section and one of the **Checks on the view**; no figure in the outlook rests on them. Where a post reports a talk that can be found, the site cites the talk itself. The one research note in the folder is a first-hand document and is used under **Checks on the view**. Each note records who posted it, which talk it reports, what could be checked against another source, and where the site uses it. The notes summarise; they do not copy the posts.
 
 | Topic | Post | Reports on | Posted | Checked? | Used on the site |
 | --- | --- | --- | --- | --- | --- |

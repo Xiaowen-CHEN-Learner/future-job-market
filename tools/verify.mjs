@@ -7,6 +7,7 @@
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import fs from "node:fs";
 
 const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -181,6 +182,24 @@ check("working year after 30 more years of the 150-year trend (% change)", 100 *
 check("working year after 50 more years (% change)", 100 * (Math.exp(HOURS * 50) - 1), -21, 0.5);
 check("income multiple after 50 years at 1.5% a year", Math.pow(1.015, 50), 2.1, 0.02);
 check("job growth 2025-35 as a share of 2015-25 growth", 3.5 / 10.9, 0.33, 0.02);
+
+console.log("\n-- page structure: every link inside the page has somewhere to land");
+{
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
+  D.actions.groups.forEach(g => ids.add(g.id));                // set by assets/js/app.js
+  Object.keys(D.sources).forEach(id => ids.add("src-" + id));  // one per source and post
+  const targets = [...new Set([...html.matchAll(/href="#([^"]+)"/g)].map(m => m[1]))];
+  const missing = targets.filter(t => !ids.has(t));
+  truthy(`all ${targets.length} in-page link targets exist` + (missing.length ? " (missing: " + missing.join(", ") + ")" : ""), missing.length === 0);
+  truthy("every Solution group has an id for the in-section links", D.actions.groups.every(g => /^do-[a-z]+$/.test(g.id)) && new Set(D.actions.groups.map(g => g.id)).size === D.actions.groups.length);
+  const dupes = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]).filter((id, i, a) => a.indexOf(id) !== i);
+  truthy("no id is used twice in index.html" + (dupes.length ? " (repeated: " + dupes.join(", ") + ")" : ""), dupes.length === 0);
+  const robots = D.signposts.find(x => x.name.startsWith("Robots"));
+  truthy("the robots signpost quotes the same 2025 humanoid count as the calculator", !!robots && robots.now.includes(D.abundance.robots.base.toLocaleString("en-GB")) && robots.s.includes("omdia"));
+  const share = path.join(root, (html.match(/property="og:image" content="[^"]*\/(assets\/[^"]+)"/) || [])[1] || "missing");
+  truthy("the share image named in the page head exists", fs.existsSync(share));
+}
 
 console.log(`\n${n} checks, ${failed} failed`);
 process.exit(failed ? 1 : 0);

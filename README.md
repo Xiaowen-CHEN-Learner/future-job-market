@@ -4,6 +4,8 @@ What happens to a junior analyst’s job when software can do some of the routin
 
 **Open the site: <https://xiaowen-chen-learner.github.io/future-job-market/>**
 
+[![The top of the site: the title above a route map with stops from 2026 to 2076 and three lines for rapid, steady and gradual automation](assets/screenshots/hero.png)](https://xiaowen-chen-learner.github.io/future-job-market/)
+
 It is one page with no build step, no tracking and no outside requests. Everything it needs is in this repository.
 
 ## What it shows
@@ -19,9 +21,11 @@ Pick a year and an automation scenario to update the outlook and the job-family 
 | Reasoning | The five steps the outlook is built on, and two simple models you can change yourself |
 | Evidence | What forecasters disagree about, which early signs would tell the scenarios apart, two views that go further than this site (a bank's case for superintelligence within five years, and Elon Musk's case that work becomes optional, with a check of the robot arithmetic), and how earlier predictions about work turned out |
 | Solution: what to do | What follows for people who work or study, teachers and schools, employers and policy makers, and what depends on the scenario |
-| Sources | Every source cited on the page, with links, the method notes, and the posts on X that inform the Solution section |
+| Sources | Every source cited on the page, with links, the method notes, and the posts on X that inform the Solution section and the investor views on finance |
 
-Enter a birth year to see how old you would be at each stop.
+Enter a birth year to see how old you would be at each stop. Once you scroll, a bar at the top of the screen keeps the year and scenario within reach and lists the sections, so any part of the page is one tap away.
+
+![The job table: sixteen families of work rated at six dates, with the detail for the selected family beside it](assets/screenshots/jobs.png)
 
 ## How the argument is built
 
@@ -67,7 +71,7 @@ Then open <http://localhost:8000>. Opening `index.html` directly in a browser al
 node tools/verify.mjs
 ```
 
-This recomputes the figures quoted in the text from the population data and the two models, and fails if any of them no longer match. Run it after changing the data or the wording.
+This recomputes the figures quoted in the text from the population data and the two models, and fails if any of them no longer match. It also checks that every link inside the page has somewhere to land. Run it after changing the data, the wording or the page structure.
 
 ## What is in the repository
 
@@ -80,8 +84,10 @@ assets/js/data-reference.js   job families, reasoning steps, evidence tables, so
 assets/js/charts.js           the route map and the charts (hand-written SVG)
 assets/js/app.js              state, the two models, and rendering
 assets/fonts/                 Overpass and Source Serif 4, with their licences
-tools/verify.mjs              number checks
-reference/                    notes on the posts and talks the Solution section draws on, by topic
+assets/share.png              the picture shown when the link is shared
+assets/screenshots/           the two pictures in this README
+tools/verify.mjs              number and link checks
+reference/                    notes on the posts and talks the site draws on, by topic
 ```
 
 To change the content, edit the two `data-*.js` content files. Each statement lists the ids of its sources in an `s` array, and the ids are defined at the bottom of `data-reference.js`.
@@ -90,7 +96,7 @@ The link above is served by GitHub Pages from the `main` branch, root folder (re
 
 ## The reference folder
 
-[`reference/`](reference/) holds notes on posts and talks collected for the site, filed by topic: work and careers, working with AI, where AI is heading, and change to education. These are second-hand accounts, so each note says who posted it, which talk it reports, what could be checked against another source, and where the site uses it. They inform the Solution section only; no number on the site rests on them. To add one, add a note to the topic file, then an entry with `kind: "post"` to the sources in `data-reference.js`.
+[`reference/`](reference/) holds notes on posts and talks collected for the site, filed by topic: work and careers, working with AI, where AI is heading, and change to education. These are second-hand accounts, so each note says who posted it, which talk it reports, what could be checked against another source, and where the site uses it. They inform the Solution section, the closer looks under Jobs and one of the Checks on the view; no figure in the outlook rests on them. To add one, add a note to the topic file, then an entry with `kind: "post"` to the sources in `data-reference.js`.
 
 ## Sources and credits
 

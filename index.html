@@ -8,7 +8,15 @@
   <meta property="og:title" content="The next fifty years of work">
   <meta property="og:description" content="Six stops between 2031 and 2076: what the world looks like, what the job market looks like, and how sure anyone can be.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://xiaowen-chen-learner.github.io/future-job-market/">
+  <meta property="og:image" content="https://xiaowen-chen-learner.github.io/future-job-market/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The next fifty years of work. A route map with stops at 2031, 2036, 2046, 2056, 2066 and 2076, and three lines for gradual, steady and rapid automation.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://xiaowen-chen-learner.github.io/future-job-market/">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#eef1ef">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -67,10 +75,39 @@
     </div>
   </header>
 
-  <div class="strip" id="strip" role="region" aria-label="Year and scenario" hidden>
+  <div class="strip" id="strip" role="region" aria-label="Year, scenario and sections" hidden>
     <div class="wrap strip__in">
       <div class="strip__years" id="stripYears" role="radiogroup" aria-label="Year"></div>
       <div class="strip__scen" id="stripScen" role="radiogroup" aria-label="Scenario"></div>
+      <div class="strip__nav">
+        <button class="navbtn" id="navBtn" type="button" aria-expanded="false" aria-controls="navMenu">
+          <svg viewBox="0 0 14 16" width="14" height="16" aria-hidden="true"><path d="M3 3v10M8 3h6M8 8h6M8 13h6"/><circle cx="3" cy="3" r="2"/><circle cx="3" cy="8" r="2"/><circle cx="3" cy="13" r="2"/></svg>
+          <span class="vh">Sections. You are in </span><span class="navbtn__now" id="navNow">Summary</span>
+        </button>
+        <nav class="navmenu" id="navMenu" aria-label="Jump to a section" hidden>
+          <ol class="navmenu__list">
+            <li><a href="#top"><b>Top</b><span>Route map and birth year</span></a></li>
+            <li><a href="#summary"><b>Summary</b><span>The short version</span></a></li>
+            <li><a href="#outlook"><b>Outlook</b><span>The chosen year in detail</span></a></li>
+            <li><a href="#people"><b>People</b><span>Who will be of working age</span></a></li>
+            <li><a href="#jobs"><b>Jobs</b><span>Where the work is</span></a>
+              <ul class="navmenu__sub">
+                <li><a href="#finance">Finance and investment</a></li>
+                <li><a href="#services">AI-native service firms</a></li>
+              </ul>
+            </li>
+            <li><a href="#reasoning"><b>Reasoning</b><span>How the view is built</span></a></li>
+            <li><a href="#evidence"><b>Evidence</b><span>Checks on the view</span></a>
+              <ul class="navmenu__sub">
+                <li><a href="#faster-path">The case for a faster path</a></li>
+                <li><a href="#abundance">Work becomes optional</a></li>
+              </ul>
+            </li>
+            <li><a href="#solution"><b>Solution</b><span>What to do</span></a></li>
+            <li><a href="#sources"><b>Sources</b><span>Sources and method</span></a></li>
+          </ol>
+        </nav>
+      </div>
     </div>
   </div>
 
@@ -179,6 +216,14 @@
       <div class="wrap">
         <h2 class="h2">Where the work is</h2>
         <p class="sec__lede">Select a job family to see why employment might rise or fall relative to 2026. Each rating is a judgment about the scenario you chose.</p>
+        <div class="inside">
+          <p class="inside__label" id="jobsParts">In this section</p>
+          <ul class="inside__list" aria-labelledby="jobsParts">
+            <li><a href="#matrix">Sixteen job families</a></li>
+            <li><a href="#finance">Finance and investment</a></li>
+            <li><a href="#services">AI-native service firms</a></li>
+          </ul>
+        </div>
 
         <div class="filters">
           <div class="seg" id="sortSeg" role="radiogroup" aria-label="Order of rows"></div>
@@ -336,21 +381,31 @@
       <div class="wrap">
         <h2 class="h2">Checks on the view</h2>
         <p class="sec__lede">Compare economists’ forecasts with earlier predictions and track the indicators that would support each scenario.</p>
+        <div class="inside">
+          <p class="inside__label" id="eviParts">In this section</p>
+          <ul class="inside__list" aria-labelledby="eviParts">
+            <li><a href="#forecasts">Economists’ forecasts</a></li>
+            <li><a href="#signposts">Signposts</a></li>
+            <li><a href="#faster-path">The case for a faster path</a></li>
+            <li><a href="#abundance">Work becomes optional</a></li>
+            <li><a href="#earlier-forecasts">Earlier forecasts</a></li>
+          </ul>
+        </div>
 
         <div class="evi">
-          <section aria-labelledby="fcH" class="evi__block">
+          <section aria-labelledby="fcH" class="evi__block" id="forecasts">
             <h3 class="h3" id="fcH">What economists expect for 2030 and 2050</h3>
             <div class="tablewrap tablewrap--open" id="fcTable"></div>
             <p class="fig__note" id="fcNote"></p>
           </section>
 
-          <section aria-labelledby="spH" class="evi__block">
+          <section aria-labelledby="spH" class="evi__block" id="signposts">
             <h3 class="h3" id="spH">Signposts: which path are we on?</h3>
             <div class="tablewrap tablewrap--open" id="spTable"></div>
             <ul class="facts facts--watch" id="alsoWatch"></ul>
           </section>
 
-          <section aria-labelledby="fpH" class="evi__block">
+          <section aria-labelledby="fpH" class="evi__block" id="faster-path">
             <h3 class="h3" id="fpH">The case for a faster path</h3>
             <div class="faster">
               <div><h4 class="faster__h">What a November 2026 Bernstein note argues</h4><ul class="facts" id="fasterClaims"></ul></div>
@@ -389,7 +444,7 @@
             <p class="svc__via" id="abVia"></p>
           </section>
 
-          <section aria-labelledby="trH" class="evi__block">
+          <section aria-labelledby="trH" class="evi__block" id="earlier-forecasts">
             <h3 class="h3" id="trH">Earlier forecasts, and what happened</h3>
             <div class="track" id="track"></div>
           </section>
@@ -404,8 +459,12 @@
         <h2 class="h2">Solution: what to do</h2>
         <p class="sec__lede">What follows from the outlook. These hold in all three scenarios, so they do not depend on guessing the speed of AI correctly. They are general conclusions, not advice for any one person.</p>
         <p class="sec__note">Chips marked “via X” link to posts that summarise talks and interviews. They are commentary, not data, and are listed under <a href="#posts">Posts on X</a>.</p>
+        <div class="inside">
+          <p class="inside__label" id="actParts">In this section</p>
+          <ul class="inside__list" id="actPartsList" aria-labelledby="actParts"></ul>
+        </div>
         <div class="acts" id="actGroups"></div>
-        <div class="actscen">
+        <div class="actscen" id="by-scenario">
           <h3 class="h3">What depends on the scenario</h3>
           <ul class="actscen__list" id="actScen"></ul>
         </div>
@@ -416,19 +475,27 @@
     <section class="sec" id="sources">
       <div class="wrap">
         <h2 class="h2">Sources and method</h2>
+        <div class="inside">
+          <p class="inside__label" id="srcParts">In this section</p>
+          <ul class="inside__list" aria-labelledby="srcParts">
+            <li><a href="#method">Method</a></li>
+            <li><a href="#source-list" id="srcLink">Sources</a></li>
+            <li><a href="#posts">Posts on X</a></li>
+          </ul>
+        </div>
         <div class="sources__grid">
-          <div>
+          <div id="method">
             <h3 class="h4">Method</h3>
             <ul class="method" id="methodList"></ul>
           </div>
-          <div>
+          <div id="source-list">
             <h3 class="h4">Sources</h3>
             <ol class="srclist" id="srcList"></ol>
           </div>
         </div>
         <div class="posts" id="posts">
           <h3 class="h3">Posts on X</h3>
-          <p class="posts__lede">Six posts that summarise talks and interviews. They are second-hand accounts, not data: they inform <a href="#solution">Solution: what to do</a> and nothing else on this page. Each note says what was checked. Fuller notes are in the <a id="refFolder" href="https://github.com/Xiaowen-CHEN-Learner/future-job-market/tree/main/reference">reference folder</a> of the repository.</p>
+          <p class="posts__lede"><span id="postCount">Seven</span> posts that summarise talks and interviews. They are second-hand accounts, not data, and no figure in the outlook rests on them. They inform <a href="#solution">Solution: what to do</a> and the investor views under <a href="#finance">Finance and investment</a>. Two other blocks, on <a href="#services">AI-native service firms</a> and on <a href="#abundance">work becoming optional</a>, came from a post and a write-up shared without links; they cite the talk and published reports instead. Each note below says what was checked. Fuller notes are in the <a id="refFolder" href="https://github.com/Xiaowen-CHEN-Learner/future-job-market/tree/main/reference">reference folder</a> of the repository.</p>
           <div class="posts__grid" id="postGroups"></div>
         </div>
       </div>

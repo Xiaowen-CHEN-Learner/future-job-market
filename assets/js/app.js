@@ -592,10 +592,13 @@
     sp.appendChild(sb); $("spTable").appendChild(sp);
     D.alsoWatch.forEach(o => $("alsoWatch").appendChild(h("li", null, [o.t, " ", chips(o.s)])));
 
-    D.actions.groups.forEach(g => $("actGroups").appendChild(h("section", { class: "acts__group" }, [
+    D.actions.groups.forEach(g => $("actGroups").appendChild(h("section", { class: "acts__group", id: g.id }, [
       h("h3", { class: "h3", text: g.who }),
       h("ol", { class: "acts__list" }, g.items.map(it => h("li", null, [h("b", { text: it.t }), h("p", null, [it.why, " ", chips(it.s, it.view)])])))
     ])));
+
+    D.actions.groups.map(g => [g.id, g.who]).concat([["by-scenario", "What depends on the scenario"]])
+      .forEach(([id, text]) => $("actPartsList").appendChild(h("li", null, h("a", { href: "#" + id, text }))));
 
     // AI-native service firms
     const svc = D.services;
@@ -681,6 +684,10 @@
         h("p", null, [s.note].concat(s.also ? [" Checked against: ", h("a", { href: s.also.url, target: "_blank", rel: "noopener", text: s.also.text }), "."] : []))
       ]); }))
     ])));
+    const ids = Object.keys(D.sources), nPosts = ids.filter(id => D.sources[id].kind === "post").length;
+    const words = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
+    $("postCount").textContent = words[nPosts] || String(nPosts);
+    $("srcLink").textContent = (ids.length - nPosts) + " sources";
     $("refFolder").href = D.referenceFolder;
     $("compiled").textContent = D.meta.compiled;
     if (D.meta.updated) $("updated").textContent = ", last updated on " + D.meta.updated + ",";
@@ -690,8 +697,15 @@
   (function theme() {
     const btn = $("themeBtn"), root = document.documentElement;
     const isDark = () => root.getAttribute("data-theme") === "dark" || (!root.getAttribute("data-theme") && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
-    const sync = () => { const d = isDark(); btn.textContent = d ? "Light mode" : "Dark mode"; btn.setAttribute("aria-pressed", d ? "true" : "false"); };
+    const bar = document.querySelector('meta[name="theme-color"]');
+    const sync = () => {
+      const d = isDark(); btn.textContent = d ? "Light mode" : "Dark mode"; btn.setAttribute("aria-pressed", d ? "true" : "false");
+      // the phone browser's own toolbar takes the page colour
+      const paper = getComputedStyle(root).getPropertyValue("--paper").trim(); if (bar && paper) bar.setAttribute("content", paper);
+    };
     btn.addEventListener("click", () => { const next = isDark() ? "light" : "dark"; root.setAttribute("data-theme", next); try { localStorage.setItem("fjm-theme", next); } catch (e) { /* storage unavailable */ } sync(); });
+    // follow the device when it switches between light and dark and no choice has been saved
+    if (window.matchMedia) { const mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", sync); }
     sync();
   })();
 
@@ -724,7 +738,34 @@
   // (a scroll check, not an IntersectionObserver: jumps via anchor links skip the observer)
   const syncStrip = (function strip() {
     const sw = $("scenSwitch"), el = $("strip"); let ticking = false;
-    const sync = () => { ticking = false; const r = sw.getBoundingClientRect(); el.hidden = r.width === 0 || r.bottom > 40; };
+
+    // section menu: the button names the section in view, the list jumps to any of them
+    const btn = $("navBtn"), menu = $("navMenu"), now = $("navNow");
+    const links = Array.from(menu.querySelectorAll("a"));
+    const stops = links.map(a => ({ a, li: a.parentNode, sec: document.getElementById(a.getAttribute("href").slice(1)), top: a.parentNode.parentNode.classList.contains("navmenu__list") }));
+    let here = null, hereSub = null;
+    const setOpen = open => {
+      menu.hidden = !open; btn.setAttribute("aria-expanded", open ? "true" : "false");
+      // on a short screen the list scrolls: bring the current stop into view
+      if (open && here && menu.scrollHeight > menu.clientHeight) menu.scrollTop = Math.max(0, here.li.offsetTop - menu.clientHeight / 2);
+    };
+    btn.addEventListener("click", () => setOpen(menu.hidden));
+    menu.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+    document.addEventListener("pointerdown", e => { if (!menu.hidden && !e.target.closest(".strip__nav")) setOpen(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) { setOpen(false); btn.focus(); } });
+    el.addEventListener("focusout", e => { if (!menu.hidden && e.relatedTarget && !e.relatedTarget.closest(".strip__nav")) setOpen(false); });
+    function locate() {
+      const line = el.offsetHeight + 28; let sec = stops[0], sub = null;
+      stops.forEach(s => { const r = s.sec.getBoundingClientRect(); if (s.top) { if (r.top <= line) sec = s; } else if (r.top <= line && r.bottom > line) sub = s; });
+      if (sec !== here) {
+        if (here) { here.li.classList.remove("is-here"); here.a.removeAttribute("aria-current"); }
+        here = sec; sec.li.classList.add("is-here"); sec.a.setAttribute("aria-current", "location");
+        now.textContent = sec.a.querySelector("b").textContent;
+      }
+      if (sub !== hereSub) { if (hereSub) hereSub.li.classList.remove("is-here"); hereSub = sub; if (sub) sub.li.classList.add("is-here"); }
+    }
+
+    const sync = () => { ticking = false; const r = sw.getBoundingClientRect(); el.hidden = r.width === 0 || r.bottom > 40; if (el.hidden) setOpen(false); else locate(); };
     window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
     sync();
     return sync;
