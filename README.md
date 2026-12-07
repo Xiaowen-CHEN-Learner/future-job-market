@@ -73,6 +73,8 @@ node tools/verify.mjs
 
 This recomputes the figures quoted in the text from the population data and the two models, and fails if any of them no longer match. It also checks that every link inside the page has somewhere to land. Run it after changing the data, the wording or the page structure.
 
+GitHub runs the same check on every push to `main`: [![Check the numbers](https://github.com/Xiaowen-CHEN-Learner/future-job-market/actions/workflows/verify.yml/badge.svg)](https://github.com/Xiaowen-CHEN-Learner/future-job-market/actions/workflows/verify.yml)
+
 ## What is in the repository
 
 ```
@@ -87,6 +89,7 @@ assets/fonts/                 Overpass and Source Serif 4, with their licences
 assets/share.png              the picture shown when the link is shared
 assets/screenshots/           the two pictures in this README
 tools/verify.mjs              number and link checks
+.github/workflows/verify.yml  runs those checks on GitHub after every push
 reference/                    notes on the posts and talks the site draws on, by topic
 ```
 

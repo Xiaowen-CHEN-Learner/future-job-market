@@ -1,0 +1,19 @@
+name: Check the numbers
+
+# Recomputes every figure quoted on the page and checks the links inside it.
+# Runs on each push to main and on pull requests; it does not publish anything.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recompute the figures and check the in-page links
+        run: node tools/verify.mjs
