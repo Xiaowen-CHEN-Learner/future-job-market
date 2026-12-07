@@ -192,7 +192,7 @@ svg { display: block; }
 .navbtn { display: inline-flex; align-items: center; gap: 0.45rem; min-width: 7.1rem; background: none; border: 1px solid var(--rule); border-radius: 6px; padding: 0.3rem 0.65rem 0.24rem 0.5rem; font-weight: 650; font-size: 0.9rem; line-height: 1; color: var(--ink); }
 .navbtn:hover, .navbtn[aria-expanded="true"] { border-color: var(--ink); background: var(--hair); }
 .navbtn svg { flex: none; fill: var(--paper); stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
-.navmenu { position: absolute; right: 0; top: calc(100% + 0.6rem); width: min(21rem, 100vw - 2rem); max-height: calc(100vh - var(--strip-h) - 1.5rem); overflow-y: auto; overscroll-behavior: contain; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 0.6rem 0.5rem; box-shadow: 0 14px 34px -14px rgb(0 0 0 / 0.4); font-size: 0.95rem; line-height: 1.25; }
+.navmenu { position: absolute; right: 0; top: calc(100% + 0.6rem); width: min(21rem, 100vw - 2rem); max-height: calc(100vh - var(--strip-h) - 1.5rem); max-height: calc(100dvh - var(--strip-h) - 1.5rem); overflow-y: auto; overscroll-behavior: contain; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 0.6rem 0.5rem; box-shadow: 0 14px 34px -14px rgb(0 0 0 / 0.4); font-size: 0.95rem; line-height: 1.25; }
 .navmenu[hidden] { display: none; }
 .navmenu__list > li { position: relative; padding-left: 1.55rem; }
 .navmenu__list > li::before { content: ""; position: absolute; left: 0.5rem; top: 0.74rem; width: 0.68rem; height: 0.68rem; border-radius: 50%; border: 2px solid var(--ink); background: var(--surface); z-index: 1; }

@@ -197,8 +197,10 @@ console.log("\n-- page structure: every link inside the page has somewhere to la
   truthy("no id is used twice in index.html" + (dupes.length ? " (repeated: " + dupes.join(", ") + ")" : ""), dupes.length === 0);
   const robots = D.signposts.find(x => x.name.startsWith("Robots"));
   truthy("the robots signpost quotes the same 2025 humanoid count as the calculator", !!robots && robots.now.includes(D.abundance.robots.base.toLocaleString("en-GB")) && robots.s.includes("omdia"));
-  const share = path.join(root, (html.match(/property="og:image" content="[^"]*\/(assets\/[^"]+)"/) || [])[1] || "missing");
-  truthy("the share image named in the page head exists", fs.existsSync(share));
+  const share = (html.match(/property="og:image" content="[^"]*\/(assets\/[^"]+)"/) || [])[1] || "og:image is missing";
+  const files = [...new Set([...html.matchAll(/(?:href|src)="(assets\/[^"#?]+)"/g)].map(m => m[1]).concat(share))];
+  const lost = files.filter(f => !fs.existsSync(path.join(root, f)));
+  truthy(`all ${files.length} files the page loads or names exist` + (lost.length ? " (missing: " + lost.join(", ") + ")" : ""), lost.length === 0);
 }
 
 console.log(`\n${n} checks, ${failed} failed`);

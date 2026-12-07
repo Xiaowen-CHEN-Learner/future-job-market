@@ -87,6 +87,7 @@ assets/js/charts.js           the route map and the charts (hand-written SVG)
 assets/js/app.js              state, the two models, and rendering
 assets/fonts/                 Overpass and Source Serif 4, with their licences
 assets/share.png              the picture shown when the link is shared
+assets/apple-touch-icon.png   the icon phones use for a home-screen shortcut
 assets/screenshots/           the two pictures in this README
 tools/verify.mjs              number and link checks
 .github/workflows/verify.yml  runs those checks on GitHub after every push
