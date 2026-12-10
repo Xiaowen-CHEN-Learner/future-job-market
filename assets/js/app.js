@@ -627,6 +627,38 @@
     }
     renderService();
 
+    // new rails: the essay's three technologies, then its six stages of who carries out a transaction
+    const rl = D.rails;
+    $("railsLede").append(rl.lede, " ", chips(rl.s));
+    rl.triad.forEach(o => $("railsTriad").appendChild(h("li", null, [
+      h("p", { class: "rails__name" }, [h("b", { text: o.name }), h("span", { text: o.part })]),
+      h("p", { class: "rails__claim" }, [h("span", { class: "rails__k", text: "In the essay" }), o.claim, " ", chips(rl.s)]),
+      h("p", { class: "rails__check" }, [h("span", { class: "rails__k", text: "Checked" }), o.check, " ", chips(o.s)])
+    ])));
+    rl.reading.forEach(o => $("railsReading").appendChild(h("li", null, [h("b", { text: o.t }), h("p", null, [o.p, " ", chips(o.s, true)])])));
+    $("railsVia").textContent = rl.via;
+    let railsIndex = 2;   // opens on 1999, the stage with the fullest job record
+    const railsPick = radios($("railsStops"), rl.stages.map((x, i) => ({ value: i, cls: "rails__stop", aria: x.when + ": " + x.name,
+      kids: [h("span", { class: "rails__when", text: x.when }), h("span", { class: "rails__dot", "aria-hidden": "true" })] })), v => { railsIndex = Number(v); renderRails(); });
+    function renderRails(focus) {
+      const x = rl.stages[railsIndex], box = $("railsStage"), last = rl.stages.length - 1;
+      railsPick.set(railsIndex); clear(box);
+      Array.from($("railsStops").children).forEach((b, i) => b.classList.toggle("is-past", i < railsIndex));
+      box.appendChild(h("p", { class: "rails__stagehead" }, [h("b", { text: x.name }), x.term ? h("span", { text: "The essay’s term: " + x.term }) : null]));
+      box.appendChild(h("dl", { class: "rails__facts" }, [
+        h("div", null, [h("dt", { text: "Who does it" }), h("dd", { text: x.who })]),
+        h("div", null, [h("dt", { text: "For example" }), h("dd", null, [x.example.t, " ", chips(x.example.s)])]),
+        h("div", { class: "rails__work" }, [h("dt", { text: "What happened to the work" }), h("dd", null, [x.work.t, " ", chips(x.work.s, x.work.view)])])
+      ]));
+      // back and forward, outside the announced panel so that focus can stay on them
+      const step = $("railsStep"); clear(step);
+      const go = (d, cls) => h("button", { type: "button", class: cls, data: { dir: d }, on: { click: () => { railsIndex += d; renderRails(d); } } }, (d < 0 ? "Back to " : "Go on to ") + rl.stages[railsIndex + d].when);
+      if (railsIndex > 0) step.appendChild(go(-1, "stepbtn"));
+      if (railsIndex < last) step.appendChild(go(1, "stepbtn stepbtn--next"));
+      if (focus) (step.querySelector('[data-dir="' + focus + '"]') || step.querySelector("button")).focus();
+    }
+    renderRails();
+
     D.faster.claims.forEach((c, i) => $("fasterClaims").appendChild(h("li", null, [c, " ", chips(D.faster.s)])));
     D.faster.reading.forEach((c, i) => $("fasterReading").appendChild(h("li", null, [c, " ", chips(i === 1 ? ["fri"] : [], true)])));
 

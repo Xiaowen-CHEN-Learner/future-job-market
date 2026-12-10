@@ -17,7 +17,7 @@ Pick a year and an automation scenario to update the outlook and the job-family 
 | The short version | The base case in one paragraph, and all six years side by side |
 | Outlook | What the world looks like in the chosen year, what the job market looks like, what is close to certain and what is open |
 | People | How many people of working age each region and country has, from UN projections |
-| Jobs | Sixteen families of work rated from "much less" to "much more" employment than in 2026, across the six years, with closer looks at finance and investment and at AI-native service firms |
+| Jobs | Sixteen families of work rated from "much less" to "much more" employment than in 2026, across the six years, with closer looks at finance and investment, at AI-native service firms, and at the new rails for transactions (AI agents, blockchains and quantum computing) |
 | Reasoning | The five steps the outlook is built on, and two simple models you can change yourself |
 | Evidence | What forecasters disagree about, which early signs would tell the scenarios apart, two views that go further than this site (a bank's case for superintelligence within five years, and Elon Musk's case that work becomes optional, with a check of the robot arithmetic), and how earlier predictions about work turned out |
 | Solution: what to do | What follows for people who work or study, teachers and schools, employers and policy makers, and what depends on the scenario |
@@ -100,7 +100,7 @@ The link above is served by GitHub Pages from the `main` branch, root folder (re
 
 ## The reference folder
 
-[`reference/`](reference/) holds notes on posts and talks collected for the site, filed by topic: work and careers, working with AI, where AI is heading, and change to education. These are second-hand accounts, so each note says who posted it, which talk it reports, what could be checked against another source, and where the site uses it. They inform the Solution section, the closer looks under Jobs and one of the Checks on the view; no figure in the outlook rests on them. To add one, add a note to the topic file, then an entry with `kind: "post"` to the sources in `data-reference.js`.
+[`reference/`](reference/) holds notes on the posts, talks and essays collected for the site, filed by topic: work and careers, working with AI, where AI is heading, and change to education. Most are second-hand accounts, so each note says who posted it, which talk it reports, what could be checked against another source, and where the site uses it. They inform the Solution section, the closer looks under Jobs and one of the Checks on the view; no figure in the outlook rests on them. To add one, add a note to the topic file, then an entry with `kind: "post"` to the sources in `data-reference.js`.
 
 ## Sources and credits
 
@@ -116,4 +116,4 @@ The full list, with links, is in the Sources section of the site. The main ones:
 
 Fonts: [Overpass](https://overpassfont.org/) and [Source Serif 4](https://github.com/adobe-fonts/source-serif), both under the SIL Open Font License. The licence texts are in `assets/fonts/`.
 
-Compiled on 30 November 2026, last updated on 7 December 2026. Research, writing and build assisted by Claude.
+Compiled on 30 November 2026, last updated on 10 December 2026. Research, writing and build assisted by Claude.

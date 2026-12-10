@@ -417,6 +417,63 @@ FJM.services = {
   s: ["yc-services"]
 };
 
+/* -------------------------------------------------- new rails: AI, crypto and quantum
+ * Franklin Templeton's essay "The New Triad", summarised in this site's words, not reproduced.
+ * `stages` follows the essay's account of who carries out a transaction. The job outcomes
+ * beside each stage (`work`) come from the sources named there, not from the essay.
+ */
+FJM.rails = {
+  lede: `Franklin Templeton, an asset manager, argues that three technologies arriving together will change who carries out a transaction: AI agents decide and act, blockchains record and settle, and quantum computing later adds computing power. Its essay of December 2026 traces the same shift through the last sixty years, and that history can be checked against job counts.`,
+  s: ["ft-triad"],
+  triad: [
+    { name: "Artificial intelligence", part: "decides and acts",
+      claim: `Agents plan a task, act and check the result with little supervision. Given access to accounts and wallets of their own, they can buy and sell.`,
+      check: `At work on screen-based tasks, though generative AI still assisted only 6.3% of US work hours in mid-2026.`, s: ["stl"] },
+    { name: "Crypto technologies", part: "record and settle",
+      claim: `Wallets, shared ledgers and self-executing contracts let two parties deal without a company in the middle. Both see the same record, payment is final in seconds, and token holders vote on the network’s rules.`,
+      check: `In use, but small. Franklin Templeton’s own tokenised funds held about $2.6 billion in October 2026.`, s: ["benji-cost"] },
+    { name: "Quantum computing", part: "computes",
+      claim: `Quantum bits hold many combinations at once, allowing calculations beyond today’s machines. Practical use will take time; the nearer effect is the threat to today’s encryption.`,
+      check: `No date for a useful machine, but firm dates for the defence. US standards deprecate today’s public-key encryption after 2030 and disallow it after 2035. On 2 December 2026 US agencies urged a faster move after AI firms disclosed discoveries affecting some encryption in use; they saw no immediate and widespread threat.`, s: ["nist-pqc", "record-crypto"] }
+  ],
+  stages: [
+    { when: "1960", name: "A clerk, by hand", term: "",
+      who: `The company’s own staff. The customer asks, and waits.`,
+      example: { t: `Booking a flight meant an agent finding a card in a rotating file and writing out the ticket. It took 90 minutes on average.`, s: ["ibm-sabre"] },
+      work: { t: `Every transaction takes a person’s time, so a firm can grow only by adding clerks.`, s: [], view: true } },
+    { when: "1964", name: "A clerk at a terminal", term: "one-to-many",
+      who: `Still the company’s staff, now typing into the company’s own system.`,
+      example: { t: `American Airlines’ Sabre system cut a booking to a few seconds. By the mid-1960s it handled 7,500 reservations an hour.`, s: ["ibm-sabre"] },
+      work: { t: `Each agent could serve far more customers, and the job stayed. Travel agencies were still hiring a generation later: 143,500 US jobs in 1987, when the official count begins, and 191,600 at the peak in 1997.`, s: ["bls-travel"], view: true } },
+    { when: "1999", name: "The customer, online", term: "many-to-one",
+      who: `The customer, typing straight into the company’s system.`,
+      example: { t: `By mid-1999 four million Americans had online brokerage accounts and placed about a quarter of retail share trades, the essay reports.`, s: ["ft-triad"] },
+      work: { t: `The middleman’s keying task went, and the jobs followed. US travel agencies employed 93,800 people in 2025, about half the 1997 peak. The 61,500 travel agents who remain advise and plan as well as book, and officials expect little change in their number to 2035. Bank tellers are on the same path: 13% fewer by 2035 in official projections.`, s: ["bls-travel", "bls-ooh-travel", "bls-fin"], view: true } },
+    { when: "2010s", name: "Two strangers, on a platform", term: "many-to-many",
+      who: `Buyers and sellers both serve themselves. A company sits between them, sets the rules, takes a fee from each side and keeps the data.`,
+      example: { t: `Ride-sharing, home-letting and app stores. The essay’s complaint is that the platform’s owner can change prices or cut off a user at will.`, s: ["ft-triad"] },
+      work: { t: `The work moves outside the firm. Uber counts 9.7 million drivers and couriers a month, whom it treats as independent contractors, against about 34,000 employees: roughly 285 earners for each employee.`, s: ["uber-q4", "uber-ar"], view: true } },
+    { when: "2021", name: "A contract between peers", term: "peer-to-peer",
+      who: `Software on a shared ledger. A contract holds the terms, a data feed confirms delivery and payment moves from one wallet to the other.`,
+      example: { t: `In the essay’s account, Franklin Templeton’s tokenised money fund, launched in 2021, uses four such contracts: one checks that the buyer has passed identity checks, one issues the shares, one works out each day’s yield and one pays it.`, s: ["ft-triad", "benji-cost"] },
+      work: { t: `Record-keeping and settlement are the tasks at stake. The firm has said that about 50,000 fund transactions cost it roughly $1.50 each on its conventional transfer-agency system and about $1.13 in total on a blockchain. Its transfer agent still holds the controls to correct errors and freeze accounts.`, s: ["benji-cost"], view: true } },
+    { when: "2025", name: "Software on both sides", term: "machine-to-machine",
+      who: `AI agents with their own identities and wallets, buying and paying per request. People set the goal and the spending limit.`,
+      example: { t: `Agents made about 140 million payments in nine months of 2025, worth $43 million in all: 31 cents each on average. The essay argues that card fees would swallow payments that small, which is why they run on blockchains.`, s: ["nevermined-micro", "ft-triad"] },
+      work: { t: `Too early for job counts, and the volumes are small: Visa processes 140 million transactions about every four hours. One firm built for this stage, the personal-agent start-up Instinct, had 14 employees when investors valued it at $10 billion in September 2026.`, s: ["visa-fy26", "instinct"], view: true } }
+  ],
+  reading: [
+    { t: "Read it as a direction, from an interested party", p: `Franklin Templeton sells tokenised funds and crypto products, and the essay uses its own platform as the example. Its legal notes are more cautious than its argument: blockchain, they say, “may never be implemented to a scale that provides identifiable benefits”.`, s: ["ft-triad"] },
+    { t: "The history supports the mechanism, with a long lag", p: `At each stage a keying or checking task left the person in the middle, and the job count followed years later. Travel agencies were still adding jobs in 1997, 33 years after Sabre, and halved only once customers could book for themselves. This is the third step of this site’s reasoning, count tasks rather than jobs, seen in one industry.`, s: ["bls-travel", "ibm-sabre"] },
+    { t: "In finance the exposed work is in the middle and the back office", p: `Settlement, reconciliation and transfer-agency work exists because separate records have to be made to agree. A shared ledger removes the reason for the task instead of speeding it up. That fits this site’s rating for finance and accounting: less work from 2036 in the Steady scenario. The work that grows is writing and auditing the contracts, holding the keys, setting limits for agents and moving every system to new encryption before the 2030 and 2035 deadlines.`, s: ["benji-cost", "nist-pqc"] },
+    { t: "One of its numbers measures something else", p: `The essay puts machine-to-machine payments at $7.84 billion in 2025 and $52.62 billion in 2030. At its source that is a research firm’s estimate of the market for AI agent software, not of payments, and the payments counted so far are far smaller. The direction of the argument survives, but the last stage is still too small to measure in jobs.`, s: ["nevermined-a2a", "nevermined-micro"] }
+  ],
+  // the figures behind the sentences above, kept here so that tools/verify.mjs can recompute them
+  inputs: { sabreYear: 1964, travelFirstYear: 1987, travelFirst: 143500, travelPeakYear: 1997, travelPeak: 191600, travel2025: 93800,
+    uberEarners: 9.7e6, uberStaff: 34000, agentPayments: 140e6, agentValue: 43e6, visaQuarter: 74.2e9, visaQuarterDays: 92 },
+  via: `This block summarises “The New Triad: Technologies That Will Define the 21st Century” by Sandy Kaul, head of digital assets and innovation at Franklin Templeton, published on 9 December 2026 and shared with this site as text. It is a summary in this site’s words, not a reproduction, and the job figures beside each stage come from the sources named there, not from the essay. The essay gives 45 minutes for a booking before Sabre; IBM’s own history says 90, and that is the figure used here. Nothing in this block is investment advice.`
+};
+
 /* -------------------------------------------------- the case for a faster path
  * A short account, in this site's words, of one investment bank's argument.
  */
@@ -555,6 +612,19 @@ FJM.sources = {
   "robotaxi-count": { label: "Robotaxi registry 2026", title: "Tesla Robotaxi: how many vehicles are registered in Texas? (weekly reading of the Texas vehicle registry)", org: "Tesla Mag, reading of 20 November 2026", url: "https://www.tesla-mag.com/en/tesla-robotaxi-fleet/" },
   "eweek-uhi": { label: "eWeek 2026", title: "Elon Musk proposes ‘universal high income’ to combat rising AI unemployment", org: "eWeek, 20 April 2026", url: "https://www.eweek.com/news/elon-musk-universal-high-income-ai-economy/" },
   "farm": { label: "US farm history", title: "Automation, history and jobs (farm employment and electrification figures from the US Council of Economic Advisers)", org: "Quartz", url: "https://qz.com/automation-history-jobs-ai-042026" },
+  "ft-triad": { label: "Franklin Templeton 2026", title: "The New Triad: Technologies That Will Define the 21st Century", org: "Sandy Kaul, Franklin Templeton Digital Assets, 9 December 2026 (essay, published on X and in the firm’s insights library)", url: "https://x.com/FTDA_US/status/2130663026713911667" },
+  "ibm-sabre": { label: "IBM history", title: "Sabre: the first online reservation system", org: "IBM", url: "https://www.ibm.com/history/sabre" },
+  "bls-travel": { label: "BLS travel agencies", title: "Employment in travel agencies (NAICS 56151), United States, annual", org: "US Bureau of Labor Statistics, via FRED", url: "https://fred.stlouisfed.org/data/IPUPN56151W200000000" },
+  "bls-ooh-travel": { label: "BLS handbook 2026", title: "Occupational Outlook Handbook: Travel agents (jobs in 2025 and outlook to 2035)", org: "US Bureau of Labor Statistics", url: "https://www.bls.gov/ooh/sales/travel-agents.htm" },
+  "uber-q4": { label: "Uber 2026", title: "Uber fourth quarter 2025 prepared remarks (monthly drivers and couriers)", org: "Uber Technologies, 4 February 2026", url: "https://s23.q4cdn.com/407969754/files/doc_earnings/2025/q4/transcript/Uber-Q4-25-Prepared-Remarks.pdf" },
+  "uber-ar": { label: "Uber annual report", title: "Uber 2025 Annual Report (Form 10-K: employees, and the status of drivers)", org: "Uber Technologies, 2026", url: "https://s23.q4cdn.com/407969754/files/doc_events/2026/May/04/2025-Annual-Report.pdf" },
+  "benji-cost": { label: "crypto.news 2026", title: "Franklin Templeton CEO questions how rivals tokenize funds (the Benji fund, its size, its transfer agent and the firm’s cost comparison)", org: "crypto.news, 8 October 2026", url: "https://crypto.news/franklin-templeton-ceo-questions-how-rivals-tokenize-funds/" },
+  "nevermined-a2a": { label: "Nevermined, Jan 2026", title: "45 Agent-to-Agent Payment Stats for 2026 (the essay’s source for $7.84 billion and $52.62 billion, which the page gives as MarketsandMarkets’ estimate of the AI agents market)", org: "Nevermined, a seller of payment software for AI agents, 5 January 2026", url: "https://nevermined.ai/blog/agent-to-agent-payment-statistics" },
+  "nevermined-micro": { label: "Nevermined, Mar 2026", title: "35 AI Micropayment Infrastructure Statistics (Circle’s count of agent payments in 2025)", org: "Nevermined, a seller of payment software for AI agents, 25 March 2026", url: "https://nevermined.ai/blog/ai-micropayment-infrastructure-statistics" },
+  "visa-fy26": { label: "Visa results 2026", title: "Visa Posts a Robust Final Quarter to Fiscal 2026 (74.2 billion processed transactions in the quarter)", org: "Digital Transactions, 28 October 2026", url: "https://www.digitaltransactions.net/visa-posts-a-robust-final-quarter-to-fiscal-2026/" },
+  "instinct": { label: "Seeking Alpha 2026", title: "This AI startup has 14 employees and a $10B valuation", org: "Seeking Alpha, 28 September 2026", url: "https://seekingalpha.com/news/4647687-this-ai-startup-has-14-employees-and-a-10b-valuation" },
+  "nist-pqc": { label: "NIST 2026", title: "Transition to Post-Quantum Cryptography Standards (NIST IR 8547, final)", org: "US National Institute of Standards and Technology, October 2026", url: "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf" },
+  "record-crypto": { label: "The Record 2026", title: "Feds: AI firms disclosed ‘recent discoveries’ on cryptography; NSA wants quicker switch to quantum resistance", org: "The Record, 2 December 2026", url: "https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance" },
 
   /* Posts on X. kind "post" keeps them out of the numbered source list; they are shown
    * under their topic instead. Notes on each are in the repository's reference/ folder. */

@@ -58,7 +58,7 @@ truthy("every place has eleven values in each age band", Object.values(E).every(
 truthy("every job family has six ratings between -2 and 2 for each scenario", D.families.every(f => D.scenarios.every(s => Array.isArray(f.r[s.id]) && f.r[s.id].length === D.horizons.length && f.r[s.id].every(v => Number.isInteger(v) && v >= -2 && v <= 2))));
 truthy("scenario odds sum to 100%", Math.abs(D.scenarios.reduce((a, s) => a + s.odds, 0) - 100) < 0.11);
 for (const y of Object.keys(D.worldTotals)) check("UN world total " + y + " within 0.1% of the three age bands", D.worldTotals[y] / total("WLD", +y) - 1, 0, 0.001);
-truthy("every cited source id exists", (() => { const used = new Set(); const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === "object") { if (Array.isArray(o.s)) o.s.forEach(x => used.add(x)); Object.values(o).forEach(walk); } }; [D.horizons, D.families, D.logic, D.signposts, D.alsoWatch, D.track, D.forecasters, D.actions, D.finance, D.services, D.abundance].forEach(walk); return [...used].every(x => D.sources[x]); })());
+truthy("every cited source id exists", (() => { const used = new Set(); const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === "object") { if (Array.isArray(o.s)) o.s.forEach(x => used.add(x)); Object.values(o).forEach(walk); } }; [D.horizons, D.families, D.logic, D.signposts, D.alsoWatch, D.track, D.forecasters, D.actions, D.finance, D.services, D.rails, D.abundance].forEach(walk); return [...used].every(x => D.sources[x]); })());
 
 {
   const fs = require("node:fs");
@@ -182,6 +182,32 @@ check("working year after 30 more years of the 150-year trend (% change)", 100 *
 check("working year after 50 more years (% change)", 100 * (Math.exp(HOURS * 50) - 1), -21, 0.5);
 check("income multiple after 50 years at 1.5% a year", Math.pow(1.015, 50), 2.1, 0.02);
 check("job growth 2025-35 as a share of 2015-25 growth", 3.5 / 10.9, 0.33, 0.02);
+
+console.log("\n-- new rails: the job figures quoted beside the essay's six stages");
+{
+  const R = D.rails, I = R.inputs, text = JSON.stringify(R);
+  const says = (label, str) => truthy(label + ' ("' + str + '")', text.includes(str));
+  truthy("six stages, each with who, an example and what happened to the work", R.stages.length === 6 && R.stages.every(x => x.when && x.name && x.who && x.example.t && x.work.t && x.work.view === true));
+  truthy("three technologies, each with the essay's claim and a check", R.triad.length === 3 && R.triad.every(x => x.claim && x.check && x.s.length));
+  check("travel agencies in 2025 as a share of the 1997 peak", I.travel2025 / I.travelPeak, 0.5, 0.05);
+  says("the text gives the first count", I.travelFirst.toLocaleString("en-GB")); says("the text gives the peak", I.travelPeak.toLocaleString("en-GB")); says("the text gives the latest count", I.travel2025.toLocaleString("en-GB"));
+  check("years from Sabre to the travel-agency peak", I.travelPeakYear - I.sabreYear, 33, 0);
+  says("the text gives that lag", "33 years after Sabre");
+  check("Uber: earners for each employee", I.uberEarners / I.uberStaff, 285, 1);
+  says("the text gives that ratio", "roughly 285 earners");
+  check("average agent payment (dollars)", I.agentValue / I.agentPayments, 0.31, 0.005);
+  says("the text gives that average", "31 cents each");
+  check("hours Visa takes to process as many transactions as agents made in nine months", I.agentPayments / (I.visaQuarter / (I.visaQuarterDays * 24)), 4, 0.5);
+  says("the text gives that comparison", "about every four hours");
+  const tellers = D.finance.official.roles.find(x => x.name === "Tellers").growth;
+  check("tellers, projected change to 2035 (%), as quoted in the 1999 stage", -tellers, 13, 0.5);
+  says("the text gives that projection", "13% fewer by 2035");
+  const fin = D.families.find(f => f.id === "finance").r.steady;
+  truthy("finance work is rated lower from 2036 in Steady, as the reading says", fin[0] === 0 && fin.slice(1).every(v => v < 0));
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  truthy("the block is linked from the section menu and from the Jobs links", (html.match(/href="#rails"/g) || []).length === 2 && html.includes('id="rails"'));
+  truthy("the essay is quoted once, in under 15 words", (text.match(/\u201c[^\u201d]+\u201d/g) || []).filter(q => !q.includes("New Triad")).every(q => q.split(/\s+/).length < 15) && (text.match(/\u201c[^\u201d]+\u201d/g) || []).filter(q => !q.includes("New Triad")).length === 1);
+}
 
 console.log("\n-- page structure: every link inside the page has somewhere to land");
 {
