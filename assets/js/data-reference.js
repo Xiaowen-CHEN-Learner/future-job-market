@@ -474,6 +474,115 @@ FJM.rails = {
   via: `This block summarises “The New Triad: Technologies That Will Define the 21st Century” by Sandy Kaul, head of digital assets and innovation at Franklin Templeton, published on 9 December 2026 and shared with this site as text. It is a summary in this site’s words, not a reproduction, and the job figures beside each stage come from the sources named there, not from the essay. The essay gives 45 minutes for a booking before Sabre; IBM’s own history says 90, and that is the figure used here. Nothing in this block is investment advice.`
 };
 
+/* -------------------------------------------------- working for yourself: ten small businesses, tested
+ * A Chinese-language post lists ten businesses an ordinary person could start between 2026 and 2036.
+ * It is summarised here in this site's words, not translated or reproduced. The groups follow the
+ * post's own four parts. `check` and `catch` are this site's, from the sources named. `fit` is the
+ * site's judgment of how the force behind each idea looks to 2036 in each scenario: "with" (the force
+ * is with it), "catch" (works, with a catch), "early" (the window closes early) or "none" (not
+ * assessed). `note` is one sentence for every scenario, or one per scenario where the pace of AI
+ * changes the answer.
+ */
+FJM.ventures = {
+  lede: `A Chinese-language post shared in December 2026 lists ten small businesses that an ordinary person, with no family money and no elite degree, could start between 2026 and 2036. It tells readers to ignore the grand themes, such as commercial space and nuclear fusion, and to earn from slow, sure things instead: technology that spreads unevenly, a population that is ageing and living alone, and customers who mend more and buy less. Each idea is set here against this site’s evidence.`,
+  s: ["ten-businesses"],
+  fitLabels: { with: "Force is with it", catch: "Works, with a catch", early: "Window closes early", none: "Not assessed" },
+  fitOrder: ["with", "catch", "early", "none"],
+  groups: [
+    { name: "AI spreads more slowly than it improves",
+      t: `The first three ideas earn from the gap between what AI can do and what people have learned to do with it. The gap is real: in mid-2026 generative AI assisted 6.3% of US work hours, and 18% of US firms used AI in a business function.`, s: ["stl", "census"],
+      ideas: [
+        { name: "Set up AI for small firms",
+          what: `Package existing AI tools into ready-made workflows for one trade: replies to enquiries, customs paperwork, batch video editing, order follow-up. Charge small-business owners a yearly fee, or a share of the wages saved. The post’s premise is that most owners cannot yet write a good prompt.`,
+          check: { t: `This is the small end of the AI-native service firm described under Jobs, and the demand is there: most firms have not yet built AI into how they work.`, s: ["census", "yc-services"] },
+          more: { href: "#services", label: "AI-native service firms" },
+          catch: { t: `Y Combinator’s third test is the warning. If one prompt could solve a problem, customers soon solve it themselves, and the tools get easier every year. What lasts is knowledge of the trade, not knowledge of the tools.`, s: ["yc-services"], view: true },
+          fit: { gradual: "with", steady: "with", rapid: "early" },
+          note: { gradual: `Adoption takes a generation, so the gap stays open well past 2036.`, steady: `Adoption lags capability by about a decade: a good ten years, and then the gap closes.`, rapid: `Small firms get agents that set themselves up. The gap closes within a few years.` } },
+        { name: "Make to order on desktop machines",
+          what: `Run a small farm of 3D printers and laser engravers and sell one-off parts that large makers will not tool up for, such as fittings for discontinued cameras, campervans or one model of coffee machine. Find buyers on Etsy and enthusiast forums, and print only when an order arrives.`,
+          check: { t: `The machines are cheap and spreading fast. Shipments of 3D printers priced up to $2,500 were 23% higher in the second quarter of 2026 than a year earlier, and China exported 3.9 million 3D printers in the first half of the year.`, s: ["context-3dp"] },
+          catch: { t: `That is also the problem: anyone can buy the same machine, and the printer maker Creality has warned of price competition. The post’s “gross margin above 500%” can only be a mark-up on materials, because a margin cannot pass 100% of the price, and it leaves out the seller’s time. What protects a seller is knowing a niche, not owning a printer.`, s: ["context-3dp"], view: true },
+          fit: { gradual: "catch", steady: "catch", rapid: "catch" },
+          note: `It does not depend on how fast AI moves. It depends on how many others buy a printer.` },
+        { name: "Be the trusted human reviewer",
+          what: `Choose one narrow buying decision, such as used electric cars for first-time buyers or back-support office equipment under 2,000 yuan. Test with your own money and tell the truth for three years. With 20,000 to 30,000 people who trust you, earn from group-buy commissions or paid advice.`,
+          check: { t: `This site rates creative and media work “less” than today to 2036 in the Steady scenario, because small teams with AI can produce far more content. The post’s idea is the other side of that: when content costs nothing, a named person with a record is what stays scarce.`, s: [], view: true },
+          catch: { t: `Slow and fragile. It takes years, depends on platforms that can change their rules, and one undisclosed paid placement undoes it. The post’s claim that fake reviews have multiplied a hundredfold is not sourced.`, s: [], view: true },
+          fit: { gradual: "catch", steady: "with", rapid: "with" },
+          note: { gradual: `Less machine-made noise, so a smaller premium for a human voice.`, steady: `Machine-made content floods in through the early 2030s, and a trusted name gains.`, rapid: `The flood comes sooner and the premium is higher. So is the supply of convincing fakes.` } }
+      ] },
+    { name: "The population turns",
+      t: `The next three follow people, not technology. China’s over-65s grow from 214 million in 2026 to 324 million in 2036 in UN projections, while its working-age population falls by 75 million. Marriage registrations in 2025 were about half the 2013 number.`, s: ["un", "cn-marriage-2024", "cn-marriage-2025"],
+      ideas: [
+        { name: "Make homes safe for new retirees",
+          what: `Serve people born in the 1960s and 1970s as they retire: two-hour bathroom refits with grab rails and non-slip floors that need no demolition, slow-paced tours and photography with no shopping stops, and gait insoles and light rehabilitation at home.`,
+          check: { t: `The surest force on the list. China gains about 110 million people over 65 by 2036, all of them already born. Falls are the second-largest cause of accidental death worldwide, and people over 60 suffer the most fatal ones. The World Health Organization lists changes to the home among the measures that prevent them.`, s: ["un", "who-falls"] },
+          catch: { t: `Not all of them can pay, whatever the post says about generous pensions. Retired urban employees received 3,825 yuan a month on average in 2024. The 180 million people on the residents’ scheme received 246 yuan. The customer is the urban retiree, or their children.`, s: ["caixin-pension", "cn-pension-residents"], view: true },
+          fit: { gradual: "with", steady: "with", rapid: "with" },
+          note: `The same whatever AI does: demography does not wait for technology.` },
+        { name: "Serve people who live alone, and their pets",
+          what: `Skip ordinary pet shops for high-priced emotional services: home nursing for old pets, pet funerals and keepsakes, and weekend interest groups for city people, such as alcohol-free socials, evening craft classes and hiking.`,
+          check: { t: `The trend is real. Marriage registrations in China fell from 13.5 million in 2013 to 6.1 million in 2024, and recovered only to 6.8 million in 2025. City households spent 312.6 billion yuan on dogs and cats in 2025.`, s: ["cn-marriage-2024", "cn-marriage-2025", "pets-36kr"] },
+          catch: { t: `The easy years are over. The number of pet dogs and cats grew by under 2% in 2025, and two listed pet companies reported net profits down by more than a third in the first half of 2026, amid heavy price competition. That evidence is from pet goods, not services, but it does not fit the post’s line that almost nobody haggles.`, s: ["pets-36kr"], view: true },
+          fit: { gradual: "catch", steady: "catch", rapid: "catch" },
+          note: `It depends on the incomes of young city workers more than on AI. Those incomes are under most pressure in Rapid.` },
+        { name: "Help the tired middle-aged",
+          what: `Offer people aged 35 to 60 services they can feel working, instead of supplements: posture and fascia studios for desk workers, bedroom refits for better sleep, and one-to-one reading of health-check reports with diet coaching.`,
+          check: { t: `Demand fits this site’s outlook, which rates clinical health care and care work above today’s level in every scenario to the 2040s, driven by ageing more than by technology.`, s: ["un"], view: true },
+          catch: { t: `The law draws the line. In China, diagnosing or treating a condition requires a licensed medical institution and qualified staff, and the post itself describes this idea as a lighter kind of medical care. Reading a health report and advising on it can cross that line. The post’s figure of nine in ten people affected is not sourced.`, s: ["cn-medical"], view: true },
+          fit: { gradual: "catch", steady: "catch", rapid: "catch" },
+          note: `The same in every scenario. The limit is regulation, not demand.` }
+      ] },
+    { name: "Thrift, and hands that stay scarce",
+      t: `Three more rest on customers who spend carefully and on work that needs a skilled person on site. This site can check the second part. It rates skilled trades as having more work than today to 2036 in every scenario, and a study of Chinese job listings in 2025 counted 7 or 8 applications for each service or delivery opening, against 196 for each administrative or research one.`, s: ["caixin-mismatch"], view: true,
+      ideas: [
+        { name: "Adapt Chinese goods for foreign homes",
+          what: `Stop reselling single items from wholesale sites. Modify proven Chinese products for local conditions, such as curtains and lamps for renters that need no drilling or wiring. Or hold unbranded stock in a warehouse abroad and take small engraved orders from local gyms and salons.`,
+          check: { t: `Trade rules push the same way as the post. The European Union ended its duty exemption for parcels worth under €150 in July 2026, after 5.9 billion low-value items arrived in 2025.`, s: ["eu-parcels"] },
+          catch: { t: `Trade policy decides this one, not technology, and it can change in a season. Stock held abroad pays normal duties and ties up cash, which strains the post’s own rule against heavy assets.`, s: [], view: true },
+          fit: { gradual: "catch", steady: "catch", rapid: "catch" },
+          note: `The same in every scenario. Tariffs are the swing factor.` },
+        { name: "Repair and refurbish",
+          what: `Specialise in third-party repair of expensive durable goods: espresso machines, Dyson appliances, luxury bags and shoes. Or rent out second-hand catering equipment to people opening a shop.`,
+          check: { t: `Repair is varied, hands-on work in other people’s homes and shops, the kind this site expects machines to reach last. The law is moving the same way in Europe: since 31 July 2026 makers of listed goods must repair them and supply parts at a reasonable price.`, s: ["eu-repair"], view: true },
+          catch: { t: `Makers still control parts, software and warranties, and repair at the level of the circuit board takes real training. The post’s claim of unusually good cash flow is not sourced.`, s: [], view: true },
+          fit: { gradual: "with", steady: "with", rapid: "with" },
+          note: `The same in every scenario to 2036.` },
+        { name: "Take a skilled trade upmarket",
+          what: `Do on-site technical work properly: smart-home networks, deep cleaning of air-conditioning and water-softening systems, checks on electric-car batteries and motors, home organising. Wear a uniform, post prices and find customers through local short video.`,
+          check: { t: `This matches the site’s rating: skilled trades have more work than today to 2036 in every scenario. A 2025 study by the Chinese Academy of Social Sciences and the recruiter Zhaopin found office posts drawing many times more applicants per opening than blue-collar and service jobs. Y Combinator tells AI start-ups to stay out of work that needs equipment and on-site labour.`, s: ["caixin-mismatch", "yc-services"], view: true },
+          more: { href: "#matrix", label: "Sixteen job families" },
+          catch: { t: `Two of the post’s claims go further than the evidence. Its forecast that AI removes more than half of ordinary office jobs within ten years is close to this site’s Rapid scenario, and economists give AI progress at that pace about one chance in seven. And the post’s claim that AI will never reach this work is too strong: this site rates trades below today’s level from the 2060s in Steady, once robots leave the factory. The forecast that hourly pay will match rich countries is the post’s own: few applicants can mean a job is unattractive as well as scarce.`, s: ["fri"], view: true },
+          fit: { gradual: "with", steady: "with", rapid: "with" },
+          note: { gradual: `Protected for decades: robots stay in factories and warehouses.`, steady: `Protected to the 2040s, then robots reach homes and building sites.`, rapid: `Still protected to 2036, but robots arrive a decade sooner than in Steady.` } }
+      ] },
+    { name: "Money already earned",
+      t: `The post closes with a rule for savings. It is not a business, and it is outside what this site covers.`, s: [],
+      ideas: [
+        { name: "Save by rule, not by hunch",
+          what: `The last item is about savings, not work: do not depend on one wage, do not borrow to speculate, give up short-term trading, and put what is left each month into broad index funds and other income-paying assets.`,
+          check: { t: `Not assessed. This site covers work, not investments, and gives no view on what to buy.`, s: [] },
+          fit: { gradual: "none", steady: "none", rapid: "none" },
+          note: `Outside this site’s subject in every scenario.` }
+      ] }
+  ],
+  reading: [
+    { t: "Its instinct is this site’s method", p: `The post distrusts grand forecasts and builds on what is already in motion. This site starts from the same place: population first, because everyone who will be 65 in 2036 is already born. The three ideas that have the force with them in every scenario rest on ageing and on hands-on work.`, s: ["un"] },
+    { t: "What it leaves out is everyone else", p: `An idea that needs little money and no licence can be copied by anyone who reads the same list. In the United States, where the records are long, about a fifth of the businesses opened in March 2013 had closed within a year, half within five years and two-thirds within ten. A mark-up of 500% and customers who do not haggle describe the first seller in a niche, not the tenth.`, s: ["bls-survival"] },
+    { t: "Only one idea needs AI to stay hard to use", p: `Setting up AI for small firms earns from the gap between what the tools can do and what owners know, and AI is closing that gap. The trusted reviewer is the opposite case and gains as machine-made content spreads. The other seven business ideas turn on things AI does not decide before 2036: who is getting older, who lives alone, what trade rules allow, and who will come to the house to mend something.`, s: [] },
+    { t: "It is written for China, but the forces travel", p: `By 2036 China has 35 people over 65 for every 100 of working age, up from 22 in 2026. The United States reaches the same 35, and Japan 58. The People section shows the same turn country by country.`, s: ["un"] }
+  ],
+  // the figures behind the sentences above, kept here so that tools/verify.mjs can recompute them
+  inputs: { marriages2013: 13.469e6, marriages2024: 6.106e6, marriages2025: 6.76e6,
+    pensionUrban: 3825, pensionResidents: 246, pensionResidentsPeople: 180.39e6,
+    survive1: 79.6, survive5: 50.6, survive10: 34.7,
+    petMarket2025: 312.6e9, petProfitFalls: [-49.57, -37.63], petGrowth: [1.6, 1.9],
+    applicants: { delivery: 8, services: 7, admin: 196 },
+    printerGrowth: 23, printerExportsH1: 3.9e6, euParcels2025: 5.9e9 },
+  via: `This block summarises a Chinese-language post whose title translates as “How ordinary people can break out of their class in the next ten years: 2026 to 2036, do only these ten down-to-earth businesses”. It was shared with this site as text on 12 December 2026. Its author and link were not supplied, and a search did not find it; lists of this kind are common on Chinese social media. The post is summarised in this site’s words, not translated here, and the checks and catches are this site’s. Nothing in this block is business, career or investment advice for any one person.`
+};
+
 /* -------------------------------------------------- the case for a faster path
  * A short account, in this site's words, of one investment bank's argument.
  */
@@ -552,6 +661,7 @@ FJM.method = [
   `Job-family outlooks are judgments on a five-point scale relative to employment in 2026 ("much more" and "much less" mean roughly a quarter or more). They lean towards advanced and upper-middle-income economies; in poorer countries the same shifts arrive later.`,
   `Scenario odds are the average probabilities economists gave in 2025–26 to slow, moderate and rapid AI progress by 2030. They are used here as a rough guide to the three scenarios, which are defined by adoption, not capability alone.`,
   `Posts on X are listed separately from the sources. They are second-hand summaries of talks and interviews, marked "via X" where they are cited: under "Solution: what to do" and in the investor views on finance. No figure in the outlook rests on them.`,
+  `The verdicts on the ten small-business ideas under "Solution" are judgments of the force behind each idea to 2036, not forecasts for any one business. The post they come from is listed among the sources. Its own figures are not used: each check rests on a published source, and where the post gives a number without one, the text says so.`,
   `Not covered: wars, pandemics, financial crises and other shocks, which can dominate any five-year period. This is an outlook to think with, not advice on any personal, financial or career decision.`
 ];
 
@@ -625,6 +735,19 @@ FJM.sources = {
   "instinct": { label: "Seeking Alpha 2026", title: "This AI startup has 14 employees and a $10B valuation", org: "Seeking Alpha, 28 September 2026", url: "https://seekingalpha.com/news/4647687-this-ai-startup-has-14-employees-and-a-10b-valuation" },
   "nist-pqc": { label: "NIST 2026", title: "Transition to Post-Quantum Cryptography Standards (NIST IR 8547, final)", org: "US National Institute of Standards and Technology, October 2026", url: "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf" },
   "record-crypto": { label: "The Record 2026", title: "Feds: AI firms disclosed ‘recent discoveries’ on cryptography; NSA wants quicker switch to quantum resistance", org: "The Record, 2 December 2026", url: "https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance" },
+  "ten-businesses": { label: "Shared post, Dec 2026", title: "How ordinary people can break out of their class in the next ten years: 2026 to 2036, do only these ten down-to-earth, ‘anti-grand-narrative’ businesses (in Chinese)", org: "Social-media post shared with this site as text on 12 December 2026; author and link not supplied", url: "" },
+  "who-falls": { label: "WHO falls", title: "Falls (fact sheet)", org: "World Health Organization, 26 April 2021", url: "https://www.who.int/news-room/fact-sheets/detail/falls" },
+  "caixin-pension": { label: "Caixin, Jul 2025", title: "China’s retiree pension hike for 2025 is the smallest on record (average pensions in 2024, by scheme)", org: "Caixin Global, 11 July 2025", url: "https://www.caixinglobal.com/2025-07-11/chinas-retiree-pension-hike-for-2025-is-the-smallest-on-record-102340154.html" },
+  "cn-pension-residents": { label: "China Daily, Dec 2025", title: "Pension increases seen boosting consumption (the residents’ pension in 2024: 180.39 million recipients, 246 yuan a month on average)", org: "China Daily, 26 December 2025", url: "https://www.chinadaily.com.cn/a/202512/26/WS694de591a310d6866eb3092d.html" },
+  "cn-marriage-2024": { label: "China Daily, Nov 2025", title: "China records 10-year low in first marriages (registrations: 13.469 million in 2013, 6.106 million in 2024)", org: "China Daily, 5 November 2025", url: "https://www.chinadaily.com.cn/a/202511/05/WS690b478da310bfcd27fc507c.html" },
+  "cn-marriage-2025": { label: "SCMP 2026", title: "China’s marriage rebound: will more 2025 knots bring more baby bumps in 2026? (6.76 million registrations in 2025)", org: "South China Morning Post, 2026", url: "https://www.scmp.com/economy/china-economy/article/3343330/chinas-marriage-rebound-will-more-2025-knots-bring-more-baby-bumps-2026" },
+  "pets-36kr": { label: "36Kr 2026", title: "Report on the slowdown in China’s pet industry (market size and pet numbers in 2025, listed firms’ results for the first half of 2026)", org: "36Kr Europe, 20 October 2026", url: "https://eu.36kr.com/en/p/4033442331563143" },
+  "context-3dp": { label: "CONTEXT 2026", title: "Drones, rockets and phones push industrial 3D printer revenue up 40% as desktop market shows signs of saturation (CONTEXT data for the second quarter of 2026)", org: "3D Printing Industry, 16 October 2026", url: "https://3dprintingindustry.com/news/drones-rockets-and-phones-push-industrial-3d-printer-revenue-up-40-as-desktop-market-shows-signs-of-saturation-255747/" },
+  "eu-parcels": { label: "Brussels Times 2026", title: "EU scraps €150 exemption as imported parcels face new customs duty", org: "The Brussels Times, 1 July 2026", url: "https://www.brusselstimes.com/2209649/eu-scraps-e150-exemption-as-imported-parcels-face-new-customs-duty" },
+  "eu-repair": { label: "EU repair law", title: "Directive on common rules promoting the repair of goods (Directive (EU) 2024/1799, applied from 31 July 2026)", org: "European Commission", url: "https://commission.europa.eu/law/law-topic/consumer-protection-law/directive-repair-goods_en" },
+  "caixin-mismatch": { label: "Caixin, Apr 2026", title: "China’s labor market faces severe structural mismatch, report finds (study by the Chinese Academy of Social Sciences and Zhaopin, January to October 2025)", org: "Caixin Global, 10 April 2026", url: "https://www.caixinglobal.com/2026-04-10/chinas-labor-market-faces-severe-structural-mismatch-report-finds-102432398.html" },
+  "bls-survival": { label: "BLS business survival", title: "34.7 percent of business establishments born in 2013 were still operating in 2023", org: "US Bureau of Labor Statistics, The Economics Daily, 12 January 2024", url: "https://www.bls.gov/opub/ted/2024/34-7-percent-of-business-establishments-born-in-2013-were-still-operating-in-2023.htm" },
+  "cn-medical": { label: "Beijing Health Commission", title: "Crack down on the illegal medical practice and guarantee the health of the public (what counts as legal medical practice)", org: "Beijing Municipal Health Commission", url: "https://wjw.beijing.gov.cn/English/HealthServices/HealthIndications/201912/t20191216_1236387.html" },
 
   /* Posts on X. kind "post" keeps them out of the numbered source list; they are shown
    * under their topic instead. Notes on each are in the repository's reference/ folder. */

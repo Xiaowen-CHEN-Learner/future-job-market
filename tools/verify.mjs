@@ -58,7 +58,7 @@ truthy("every place has eleven values in each age band", Object.values(E).every(
 truthy("every job family has six ratings between -2 and 2 for each scenario", D.families.every(f => D.scenarios.every(s => Array.isArray(f.r[s.id]) && f.r[s.id].length === D.horizons.length && f.r[s.id].every(v => Number.isInteger(v) && v >= -2 && v <= 2))));
 truthy("scenario odds sum to 100%", Math.abs(D.scenarios.reduce((a, s) => a + s.odds, 0) - 100) < 0.11);
 for (const y of Object.keys(D.worldTotals)) check("UN world total " + y + " within 0.1% of the three age bands", D.worldTotals[y] / total("WLD", +y) - 1, 0, 0.001);
-truthy("every cited source id exists", (() => { const used = new Set(); const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === "object") { if (Array.isArray(o.s)) o.s.forEach(x => used.add(x)); Object.values(o).forEach(walk); } }; [D.horizons, D.families, D.logic, D.signposts, D.alsoWatch, D.track, D.forecasters, D.actions, D.finance, D.services, D.rails, D.abundance].forEach(walk); return [...used].every(x => D.sources[x]); })());
+truthy("every cited source id exists", (() => { const used = new Set(); const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === "object") { if (Array.isArray(o.s)) o.s.forEach(x => used.add(x)); Object.values(o).forEach(walk); } }; [D.horizons, D.families, D.logic, D.signposts, D.alsoWatch, D.track, D.forecasters, D.actions, D.finance, D.services, D.rails, D.abundance, D.ventures].forEach(walk); return [...used].every(x => D.sources[x]); })());
 
 {
   const fs = require("node:fs");
@@ -207,6 +207,63 @@ console.log("\n-- new rails: the job figures quoted beside the essay's six stage
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   truthy("the block is linked from the section menu and from the Jobs links", (html.match(/href="#rails"/g) || []).length === 2 && html.includes('id="rails"'));
   truthy("the essay is quoted once, in under 15 words", (text.match(/\u201c[^\u201d]+\u201d/g) || []).filter(q => !q.includes("New Triad")).every(q => q.split(/\s+/).length < 15) && (text.match(/\u201c[^\u201d]+\u201d/g) || []).filter(q => !q.includes("New Triad")).length === 1);
+}
+
+console.log("\n-- working for yourself: the checks set beside the ten ideas of the shared post");
+{
+  const V = D.ventures, I = V.inputs, ideas = V.groups.flatMap(g => g.ideas), text = JSON.stringify(V);
+  const says = (label, str) => truthy(label + ' ("' + str + '")', text.includes(str));
+  const SCN = D.scenarios.map(s => s.id), FITS = Object.keys(V.fitLabels), fam = id => D.families.find(f => f.id === id).r;
+  truthy("ten ideas in the post's four groups: nine businesses and one savings rule", ideas.length === 10 && V.groups.length === 4 && V.groups.map(g => g.ideas.length).join() === "3,3,3,1");
+  truthy("every idea has a summary, a check, a verdict for each scenario and a note", ideas.every(o => o.name && o.what && o.check.t && SCN.every(k => FITS.includes(o.fit[k])) && (typeof o.note === "string" ? o.note.length > 0 : SCN.every(k => o.note[k]))));
+  truthy("the nine businesses each carry a catch marked as interpretation; the savings rule is not assessed", ideas.slice(0, 9).every(o => o.catch && o.catch.t && o.catch.view === true && SCN.every(k => o.fit[k] !== "none")) && !ideas[9].catch && SCN.every(k => ideas[9].fit[k] === "none"));
+  truthy("a note differs by scenario only where the verdict or the pace of AI does", ideas.every(o => typeof o.note === "object" || new Set(SCN.map(k => o.fit[k])).size === 1));
+  const allWith = ideas.map((o, i) => (SCN.every(k => o.fit[k] === "with") ? i + 1 : 0)).filter(Boolean);
+  truthy("three ideas have the force with them in every scenario (4, 8 and 9), as the reading says", allWith.join() === "4,8,9");
+  const varies = ideas.map((o, i) => (new Set(SCN.map(k => o.fit[k])).size > 1 ? i + 1 : 0)).filter(Boolean);
+  truthy("only ideas 1 and 3 change with the scenario, leaving seven businesses that do not", varies.join() === "1,3" && 9 - varies.length === 7 && text.includes("The other seven business ideas"));
+  const count = k => FITS.map(f => ideas.filter(o => o.fit[k] === f).length).join();
+  truthy("verdict counts: Gradual 4-5-0-1, Steady 5-4-0-1, Rapid 4-4-1-1", V.fitOrder.join() === FITS.join() && count("gradual") === "4,5,0,1" && count("steady") === "5,4,0,1" && count("rapid") === "4,4,1,1");
+  check("China, people aged 65 and over in 2026 (millions)", at("CHN", "old", 2026) / 1e6, 214, 0.5);
+  check("China, people aged 65 and over in 2036 (millions)", at("CHN", "old", 2036) / 1e6, 324, 0.5);
+  check("China, gain in people aged 65 and over, 2026-36 (millions)", (at("CHN", "old", 2036) - at("CHN", "old", 2026)) / 1e6, 110, 1);
+  check("China, fall in working-age population, 2026-36 (millions)", -diff("CHN", 2036), 75, 0.5);
+  check("China, people over 65 per 100 of working age, 2026", dep("CHN", 2026), 22, 0.5);
+  check("China, people over 65 per 100 of working age, 2036", dep("CHN", 2036), 35, 0.5);
+  check("United States, the same ratio in 2036", dep("USA", 2036), 35, 0.5);
+  check("Japan, the same ratio in 2036", dep("JPN", 2036), 58, 0.5);
+  says("the text gives those ratios", "The United States reaches the same 35, and Japan 58");
+  check("marriage registrations in 2013 (millions)", I.marriages2013 / 1e6, 13.5, 0.05);
+  check("marriage registrations in 2024 (millions)", I.marriages2024 / 1e6, 6.1, 0.05);
+  check("marriage registrations in 2025 (millions)", I.marriages2025 / 1e6, 6.8, 0.05);
+  check("marriage registrations in 2025 as a share of 2013 (\"about half\")", I.marriages2025 / I.marriages2013, 0.5, 0.01);
+  says("the text gives both pensions", I.pensionUrban.toLocaleString("en-GB") + " yuan"); says("and", I.pensionResidents + " yuan");
+  check("people on the residents' pension scheme (millions)", I.pensionResidentsPeople / 1e6, 180, 0.5);
+  check("urban employees' average pension as a multiple of the residents' pension", I.pensionUrban / I.pensionResidents, 15.5, 0.1);
+  check("US establishments opened in March 2013 that had closed within a year (\"about a fifth\")", (100 - I.survive1) / 100, 0.2, 0.01);
+  check("... within five years (\"half\")", (100 - I.survive5) / 100, 0.5, 0.01);
+  check("... within ten years (\"two-thirds\")", (100 - I.survive10) / 100, 0.667, 0.02);
+  truthy("pet numbers grew by under 2% in 2025, and both listed firms' profits fell by more than a third", I.petGrowth.every(v => v > 0 && v < 2) && I.petProfitFalls.every(v => v < -100 / 3));
+  says("the text gives the pet market", (I.petMarket2025 / 1e9).toFixed(1) + " billion yuan");
+  says("the text gives the applicants per opening", "7 or 8 applications"); says("and", I.applicants.admin + " for each administrative");
+  truthy("those figures match the inputs", I.applicants.services === 7 && I.applicants.delivery === 8);
+  says("the text gives the printer figures", I.printerGrowth + "% higher"); says("and", (I.printerExportsH1 / 1e6).toFixed(1) + " million 3D printers");
+  says("the text gives the parcels", (I.euParcels2025 / 1e9).toFixed(1) + " billion low-value items");
+  const rapid = D.scenarios.find(s => s.id === "rapid").odds;
+  check("economists' odds of AI progress at the Rapid pace (\"about one chance in seven\")", rapid / 100, 0.143, 0.005);
+  truthy("skilled trades are rated above today's level in 2031 and 2036 in every scenario", SCN.every(k => fam("trades")[k][0] > 0 && fam("trades")[k][1] > 0));
+  truthy("in Steady, trades fall below today's level from the 2060s, not before", fam("trades").steady.slice(0, 4).every(v => v >= 0) && fam("trades").steady.slice(4).every(v => v < 0) && D.horizons[4].year === 2066);
+  truthy("in Rapid that happens a decade sooner than in Steady", D.horizons[fam("trades").rapid.findIndex(v => v < 0)].year + 10 === D.horizons[fam("trades").steady.findIndex(v => v < 0)].year);
+  truthy("clinical health care and care work are rated above today's level to 2046 in every scenario", ["health", "care"].every(id => SCN.every(k => fam(id)[k].slice(0, 3).every(v => v > 0))) && D.horizons[2].year === 2046);
+  truthy("creative work is rated \"less\" in 2031 and 2036 in Steady", fam("creative").steady[0] === -1 && fam("creative").steady[1] === -1 && D.ratingLabels["-1"] === "Less");
+  truthy("the scenario notes for idea 1 match the scenario summaries (a generation, about a decade)", D.scenarios[0].summary.includes("takes a generation") && D.scenarios[1].summary.includes("about a decade"));
+  truthy("Y Combinator's third test and its advice on on-site work are as the block quotes them", D.services.tests[2].p.includes("one prompt could solve") && D.services.exclude.includes("on-site labour"));
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  truthy("the block is linked from the section menu and the source notes, and its cross-links have targets", (html.match(/href="#own-business"/g) || []).length === 2 && html.includes('id="own-business"') && ideas.filter(o => o.more).every(o => html.includes('id="' + o.more.href.slice(1) + '"')));
+  const quotes = (text.match(/“[^”]+”/g) || []).filter(q => !q.includes("break out of their class") && q !== "“less”");   // not the title, not this site's own rating label
+  truthy("the post is quoted once, in under 15 words", quotes.length === 1 && quotes[0].split(/\s+/).length < 15);
+  truthy("the shared post has no link and is not listed as a post on X", D.sources["ten-businesses"].url === "" && !D.sources["ten-businesses"].kind);
+  truthy("the block says it is not advice", V.via.includes("not translated here") && V.via.includes("investment advice"));
 }
 
 console.log("\n-- page structure: every link inside the page has somewhere to land");

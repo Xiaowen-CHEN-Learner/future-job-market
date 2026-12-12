@@ -597,7 +597,7 @@
       h("ol", { class: "acts__list" }, g.items.map(it => h("li", null, [h("b", { text: it.t }), h("p", null, [it.why, " ", chips(it.s, it.view)])])))
     ])));
 
-    D.actions.groups.map(g => [g.id, g.who]).concat([["by-scenario", "What depends on the scenario"]])
+    D.actions.groups.map(g => [g.id, g.who]).concat([["by-scenario", "By scenario"], ["own-business", "Working for yourself"]])
       .forEach(([id, text]) => $("actPartsList").appendChild(h("li", null, h("a", { href: "#" + id, text }))));
 
     // AI-native service firms
@@ -758,7 +758,57 @@
       h("p", null, [D.actions.byScenario[s.id], " ", chips([], true)])
     ])));
   }
-  function render() { renderHero(); renderGlance(); renderOutlook(); renderPeople(); renderJobs(); renderFinanceScenario(); renderReasoning(); renderAction(); markScrollables(); }
+
+  // working for yourself: ten ideas from a shared post. Built once; the verdicts follow the scenario.
+  const vent = D.ventures, ventIdeas = [];
+  $("ventLede").append(vent.lede, " ", chips(vent.s));
+  const ventScen = radios($("ventScen"), SC.map(s => ({ value: s.id, label: s.name })), v => setState({ scen: v }, { announce: true }));
+  vent.groups.forEach(g => {
+    const list = h("ol", { class: "vent__list", start: String(ventIdeas.length + 1) });
+    g.ideas.forEach(o => {
+      const n = ventIdeas.length + 1;
+      const mark = h("i", { class: "vent__mark", "aria-hidden": "true" }), label = h("span"), note = h("p", { class: "vent__note" });
+      const details = h("details", { class: "vent__idea" }, [
+        h("summary", null, [h("span", { class: "vent__num", text: String(n) }), h("span", { class: "vent__name", text: o.name }), h("span", { class: "vent__fit" }, [mark, label]), h("span", { class: "vent__chev", "aria-hidden": "true" })]),
+        h("div", { class: "vent__body" }, [
+          h("dl", { class: "vent__facts" }, [
+            h("div", null, [h("dt", { text: "The post’s idea" }), h("dd", null, [o.what, " ", chips(vent.s)])]),
+            h("div", null, [h("dt", { text: "Checked" }), h("dd", null, [o.check.t, " ", chips(o.check.s, o.check.view), o.more ? h("a", { class: "vent__more", href: o.more.href, text: "See " + o.more.label }) : null])]),
+            o.catch ? h("div", null, [h("dt", { text: "The catch" }), h("dd", null, [o.catch.t, " ", chips(o.catch.s, o.catch.view)])]) : null
+          ]),
+          note
+        ])
+      ]);
+      ventIdeas.push({ o, mark, label, note, details });
+      list.appendChild(h("li", null, details));
+    });
+    $("ventGroups").appendChild(h("section", { class: "vent__group" }, [
+      h("div", { class: "vent__ghead" }, [h("h4", { class: "vent__gname", text: g.name }), h("p", { class: "vent__gtext" }, [g.t, " ", chips(g.s, g.view)])]),
+      list
+    ]));
+  });
+  vent.reading.forEach(o => $("ventReading").appendChild(h("li", null, [h("b", { text: o.t }), h("p", null, [o.p, " ", chips(o.s, true)])])));
+  $("ventVia").textContent = vent.via;
+  const ventAll = $("ventAll"), ventAllOpen = () => ventIdeas.every(x => x.details.open);
+  const syncVentAll = () => { ventAll.textContent = ventAllOpen() ? "Close all" : "Open all ten"; };
+  ventAll.addEventListener("click", () => { const open = !ventAllOpen(); ventIdeas.forEach(x => { x.details.open = open; }); syncVentAll(); });
+  ventIdeas.forEach(x => x.details.addEventListener("toggle", syncVentAll));
+  window.addEventListener("beforeprint", () => ventIdeas.forEach(x => { x.details.open = true; }));   // closed rows would not print
+  function renderVentures() {
+    const name = scen(state.scen).name, counts = {};
+    ventScen.set(state.scen);
+    ventIdeas.forEach(x => {
+      const fit = x.o.fit[state.scen], text = typeof x.o.note === "string" ? x.o.note : x.o.note[state.scen];
+      counts[fit] = (counts[fit] || 0) + 1;
+      x.mark.className = "vent__mark vent__mark--" + fit;
+      x.label.textContent = vent.fitLabels[fit];
+      clear(x.note);
+      x.note.append(h("b", { text: name + " scenario: " + vent.fitLabels[fit].toLowerCase() + "." }), " ", text, " ", fit === "none" ? "" : chips([], true));
+    });
+    const tally = $("ventTally"); clear(tally);
+    vent.fitOrder.forEach(k => tally.appendChild(h("li", { class: counts[k] ? null : "is-none" }, [h("i", { class: "vent__mark vent__mark--" + k, "aria-hidden": "true" }), h("b", { text: String(counts[k] || 0) }), vent.fitLabels[k]])));
+  }
+  function render() { renderHero(); renderGlance(); renderOutlook(); renderPeople(); renderJobs(); renderFinanceScenario(); renderReasoning(); renderAction(); renderVentures(); markScrollables(); }
 
   // first paint: draw the route with its one orchestrated entrance
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
