@@ -597,7 +597,7 @@
       h("ol", { class: "acts__list" }, g.items.map(it => h("li", null, [h("b", { text: it.t }), h("p", null, [it.why, " ", chips(it.s, it.view)])])))
     ])));
 
-    D.actions.groups.map(g => [g.id, g.who]).concat([["by-scenario", "By scenario"], ["own-business", "Working for yourself"]])
+    D.actions.groups.map(g => [g.id, g.short]).concat([["by-scenario", "By scenario"], ["what-not-to-do", "What not to do"], ["own-business", "Working for yourself"]])
       .forEach(([id, text]) => $("actPartsList").appendChild(h("li", null, h("a", { href: "#" + id, text }))));
 
     // AI-native service firms
@@ -759,6 +759,48 @@
     ])));
   }
 
+  // what not to do: seven habits on a line that loops. Built once; only the note on how long a lead lasts follows the scenario.
+  const lp = D.loop;
+  let loopIndex = 0;
+  $("loopLede").append(lp.lede, " ", chips(lp.s));
+  const loopPick = radios($("loopStops"), lp.stops.map((x, i) => ({ value: i, cls: "loop__stop", label: String(i + 1), aria: "Stop " + (i + 1) + ": " + x.name })), v => { loopIndex = Number(v); renderLoop(); });
+  Array.from($("loopStops").children).forEach((b, i) => {   // evenly round the ring, from the top, clockwise
+    const a = (i / lp.stops.length) * 2 * Math.PI - Math.PI / 2;
+    b.style.left = (50 + 40 * Math.cos(a)).toFixed(2) + "%"; b.style.top = (50 + 40 * Math.sin(a)).toFixed(2) + "%";
+  });
+  function renderLoop(focus, lapped) {
+    const n = lp.stops.length, x = lp.stops[loopIndex], box = $("loopStage"), hub = $("loopHub"), at = i => (i + n) % n;
+    loopPick.set(loopIndex); clear(box); clear(hub);
+    hub.append(h("span", { text: "Stop " + (loopIndex + 1) + " of " + n }), h("b", { text: x.name }));
+    box.appendChild(h("h4", { class: "loop__name" }, [h("span", { class: "vent__num", text: String(loopIndex + 1) }), h("span", { text: x.name })]));
+    box.appendChild(h("dl", { class: "vent__facts loop__facts" }, [
+      h("div", null, [h("dt", { text: "The habit" }), h("dd", null, [x.habit, " ", chips(lp.s)])]),
+      h("div", null, [h("dt", { text: "Checked" }), h("dd", null, [x.check.t, " ", chips(x.check.s, x.check.view)])]),
+      h("div", { class: "loop__ask" }, [h("dt", { text: "The way off" }), h("dd", null, [x.ask, " ", chips([], true)])])
+    ]));
+    if (lapped) box.appendChild(h("p", { class: "loop__lap", text: lp.lap }));
+    // back and forward, outside the announced panel so that focus can stay on them; the line has no end, so both always work
+    const step = $("loopStep"); clear(step);
+    const go = (d, cls) => h("button", { type: "button", class: cls, data: { dir: d }, on: { click: () => { const round = d > 0 && loopIndex === n - 1; loopIndex = at(loopIndex + d); renderLoop(d, round); } } },
+      d < 0 ? "Back to " + (at(loopIndex - 1) + 1) : (loopIndex === n - 1 ? "Round again to 1: " : "Ride on to " + (loopIndex + 2) + ": ") + lp.stops[at(loopIndex + 1)].name);
+    step.appendChild(go(-1, "stepbtn")); step.appendChild(go(1, "stepbtn stepbtn--next"));
+    if (focus) step.querySelector('[data-dir="' + focus + '"]').focus();
+  }
+  renderLoop();
+  ["counts", "questions"].forEach(k => {
+    const b = lp.boards[k];
+    $("loopBoards").appendChild(h("div", { class: "loop__board loop__board--" + k }, [
+      h("h5", { class: "loop__boardh", text: b.h }), h("p", { class: "svc__sub" }, [b.p, " ", chips(lp.boards.s)]),
+      h("ul", null, b.items.map(t => h("li", null, [h("i", { class: "loop__mark", "aria-hidden": "true" }), h("span", { text: t })])))
+    ]));
+  });
+  lp.reading.forEach(o => $("loopReading").appendChild(h("li", null, [h("b", { text: o.t }), h("p", null, [o.p, " ", chips(o.s, true)])])));
+  $("loopVia").textContent = lp.via;
+  function renderLoopLead() {
+    const el = $("loopLead"); clear(el);
+    el.append(h("b", { text: "How long a lead in tools lasts, in the " + scen(state.scen).name + " scenario." }), " ", lp.lead[state.scen], " ", chips([], true));
+  }
+
   // working for yourself: ten ideas from a shared post. Built once; the verdicts follow the scenario.
   const vent = D.ventures, ventIdeas = [];
   $("ventLede").append(vent.lede, " ", chips(vent.s));
@@ -808,7 +850,7 @@
     const tally = $("ventTally"); clear(tally);
     vent.fitOrder.forEach(k => tally.appendChild(h("li", { class: counts[k] ? null : "is-none" }, [h("i", { class: "vent__mark vent__mark--" + k, "aria-hidden": "true" }), h("b", { text: String(counts[k] || 0) }), vent.fitLabels[k]])));
   }
-  function render() { renderHero(); renderGlance(); renderOutlook(); renderPeople(); renderJobs(); renderFinanceScenario(); renderReasoning(); renderAction(); renderVentures(); markScrollables(); }
+  function render() { renderHero(); renderGlance(); renderOutlook(); renderPeople(); renderJobs(); renderFinanceScenario(); renderReasoning(); renderAction(); renderLoopLead(); renderVentures(); markScrollables(); }
 
   // first paint: draw the route with its one orchestrated entrance
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;

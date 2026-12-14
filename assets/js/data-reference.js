@@ -271,7 +271,7 @@ FJM.track = [
  */
 FJM.actions = {
   groups: [
-    { id: "do-work", who: "If you work or study", items: [
+    { id: "do-work", short: "Work or study", who: "If you work or study", items: [
       { t: "Learn to direct and check AI inside your own field", why: `About 39% of employed Americans used generative AI at work in a given week of 2026, yet it assisted only 6% of hours. The advantage is in that gap: knowing a field well enough to set the task and to tell when the answer is wrong.`, s: ["stl", "wef", "x-amodei"], view: true },
       { t: "Get real responsibility early", why: `The squeeze is on entry-level work: employment of 22-to-25-year-olds in the most exposed occupations is 19% behind their peers, while experienced workers show no such gap. Experience and judgment are what is protected, so choose first jobs, apprenticeships and projects for what they let you own.`, s: ["canaries", "bgi"], view: true },
       { t: "Lean towards work that needs hands, presence or a name on the decision", why: `Ageing fixes the demand: health care and social assistance supply 37% of new US jobs to 2035, and the world is short of health workers. Robots reach this work a decade or more after software reaches office work.`, s: ["bls", "who", "bernstein"], view: true },
@@ -280,19 +280,19 @@ FJM.actions = {
       { t: "Treat years in a traditional industry as an asset", why: `Y Combinator expects new firms in tax, audit, insurance, mortgages and parts of health care and logistics to deliver services with AI doing most of the work, and it looks for founders who know the industry from the inside. Someone who has done the work can tell which steps a machine can take and which need a person. The advice is to start with a few real clients, learn how the work is delivered, then automate what repeats.`, s: ["yc-services"], view: true },
       { t: "Bring proof of what you can do, and knowledge a model lacks", why: `A former Citadel managing director expects the routine research work of a stock analyst to be automated within three years, and fewer hedge-fund jobs by 2028. His advice to students is to arrive with a set of tests showing what their AI work gets right, not a demonstration, and to build expertise that can be handed to a model. This is one practitioner's forecast, not a measurement.`, s: ["x-watson"], view: true }
     ] },
-    { id: "do-teach", who: "If you teach or run a school", items: [
+    { id: "do-teach", short: "Teachers", who: "If you teach or run a school", items: [
       { t: "Move explanation and drill out of class time", why: `Demis Hassabis, who leads Google DeepMind, argues for turning the classroom round: rote learning done at home, at each pupil's own pace, with an AI tutor, and core lectures given once by the best teachers instead of being prepared separately in every school.`, s: ["x-hassabis"] },
       { t: "Use class time for what a tutor cannot give", why: `He names what should fill the freed hours: people skills, projects, entrepreneurship, creativity and judgment. These match the work this site expects to last longest, the kind that needs presence, trust or a name on the decision.`, s: ["x-hassabis"], view: true },
       { t: "Assess judgment and finished work, not recall", why: `When a correct answer costs almost nothing, an exam that rewards recall stops telling students apart. What employers still pay for is experience and judgment: experienced workers show no gap in the occupations where the youngest have fallen 19% behind.`, s: ["canaries"], view: true },
       { t: "Teach every student to direct AI and to check it", why: `About 39% of employed Americans use generative AI at work in a given week, but for only 6% of hours. Using it well is the scarce skill, and it can be taught. Asked what a school-leaver should do, the head of Anthropic is reported to have answered: learn to use AI.`, s: ["stl", "x-amodei"], view: true }
     ] },
-    { id: "do-employ", who: "If you employ people", items: [
+    { id: "do-employ", short: "Employers", who: "If you employ people", items: [
       { t: "Redesign the work, not just the toolkit", why: `American factories took thirty years to gain from electricity because the gain came from rebuilding the factory, not from swapping the motor. The same lag separates firms that use AI from firms reorganised around it.`, s: ["farm", "census"], view: true },
       { t: "Keep hiring and training juniors", why: `Cutting entry-level roles saves money now and removes the people who would be your experienced staff in the 2040s, when the working-age population of ageing countries is smaller than today.`, s: ["bgi", "un"], view: true },
       { t: "In ageing countries, plan for too few workers", why: `The OECD's working-age population is projected to be 8% smaller by 2060. Automation there fills a gap before it displaces anyone; retention, older workers and migration matter as much as technology.`, s: ["oecd-emp"], view: true },
       { t: "Keep a named person answerable for what machines decide", why: `Trust, law and liability are why the automation curves on this site level off below 100%. Firms that can show who is accountable will be allowed to automate more. Geoffrey Hinton's warning, that a system able to plan far ahead has a reason to avoid being switched off, is the far end of the same concern.`, s: ["x-hinton"], view: true }
     ] },
-    { id: "do-policy", who: "If you make policy", items: [
+    { id: "do-policy", short: "Policy makers", who: "If you make policy", items: [
       { t: "Rebuild the ladder into work", why: `If routine junior tasks go first, apprenticeships, paid traineeships and work-based study have to replace them as the way people gain experience.`, s: ["bgi"], view: true },
       { t: "Settle how the gains are shared before the crossover, not after", why: `Economists surveyed in 2025–26 expect labour's share of US income to fall from about 54% in 2030 to 50% in 2050, and the richest tenth's share of wealth to rise to 75%, even without rapid AI. Tax, ownership and working-time rules are easier to change before incomes diverge.`, s: ["fri"], view: true },
       { t: "Adapt pensions, health and care to an older population", why: `The world goes from 16 to about 35 people over 65 for every 100 of working age by 2076. This is the most certain number on the site.`, s: ["un", "oecd-pen"] },
@@ -583,6 +583,74 @@ FJM.ventures = {
   via: `This block summarises a Chinese-language post whose title translates as “How ordinary people can break out of their class in the next ten years: 2026 to 2036, do only these ten down-to-earth businesses”. It was shared with this site as text on 12 December 2026. Its author and link were not supplied, and a search did not find it; lists of this kind are common on Chinese social media. The post is summarised in this site’s words, not translated here, and the checks and catches are this site’s. Nothing in this block is business, career or investment advice for any one person.`
 };
 
+/* -------------------------------------------------- what not to do: seven habits that pass for keeping up
+ * A prompt asked an AI assistant how to leave a person behind in the AI era within three years without
+ * his noticing, while he uses AI daily and is known as the one who understands it best. The answer is a
+ * routine of seven habits. It is summarised here in this site's words, not translated or reproduced.
+ * `habit` is the summary; `check` and `ask` are this site's. `lead` is the site's judgment of how long
+ * a lead in tools lasts in each scenario.
+ */
+FJM.loop = {
+  lede: `A thought experiment shared in December 2026 asks the question backwards. How would you make sure that someone is left behind by AI within three years, without noticing, while they use AI every day and are known as the person who understands it best? The answer, written by an AI assistant, is a routine of seven habits. Each is praised today and each feels like progress. They are set here against what studies have measured.`,
+  s: ["left-behind-plan"],
+  stops: [
+    { name: "First with the news",
+      habit: `Start every day with the feeds: which model came out overnight, which one tops the rankings, which project gained thousands of stars. Subscribe to hundreds of sources, until a few hours without news is hard to bear. The plan’s reasoning is that a day missed is a month lost.`,
+      check: { t: `Releases move in days. Use moves in years. In mid-2026 generative AI assisted 6.3% of US work hours and 18% of US firms used AI in a business function. American factories took thirty years to go from 10% to 80% electric power. On that timetable a missed day costs nothing.`, s: ["stl", "census", "farm"], view: true },
+      ask: `Which piece of news from the past month changed what I actually did?` },
+    { name: "Collecting tools",
+      habit: `Pay for every leading product. Keep thousands of saved prompts, a hundred sorted tools and dozens of workflows. Whenever one tool becomes familiar, move to a stronger one. The plan wants him always to enjoy getting from nothing to passable, and rarely to endure getting from passable to excellent.`,
+      check: { t: `Getting to passable is the part AI now does for everyone. Among 5,172 customer-support agents, those with two months in the job and an AI assistant did as well as those with more than six months and none. The largest gains went to the newest and least skilled. The most experienced gained a little speed and lost a little quality.`, s: ["genai-at-work"] },
+      ask: `What can I now do to a standard that the tool alone does not reach?` },
+    { name: "Refilling the time saved",
+      habit: `An article that took three hours now takes thirty minutes, so write six a day. Output rises tenfold and the workload rises with it. He is busy and satisfied, and never has a free hour to ask which of this work is worth doing at all, or what could go on earning without him.`,
+      check: { t: `Researchers have watched this happen. Over eight months at a US technology company of about 200 people, staff with AI tools worked faster, took on a wider range of tasks and let work spread into more hours of the day, often without being asked. The study covers one firm and is still in progress.`, s: ["hbr-intensify"] },
+      ask: `What did I build with the hours AI gave back this week that will still be working next year?` },
+    { name: "Asking before thinking",
+      habit: `Ask AI first about every problem, idea and decision, and have several models debate until a polished report comes out. Just make sure he rarely forms a view of his own beforehand or checks the answer against the world afterwards. As the models improve, so does his output, which hides that he has not.`,
+      check: { t: `Two experiments point the same way. Among 758 consultants, those who used AI on a problem chosen to be beyond the model were 19 percentage points less likely to reach the right answer, and what they wrote read as more coherent and persuasive even when it was wrong. Among 52 mostly junior engineers learning a new software library, those with an AI assistant scored 50% on a test of what they had just done, against 67% for those who worked by hand. How they used it seemed to matter: those who asked it to explain scored 65% or more, and those who handed the work over scored under 40%.`, s: ["jagged-frontier", "anthropic-skills"] },
+      ask: `What did I expect the answer to be before I asked, and how did I check it afterwards?` },
+    { name: "Being the one who knows",
+      habit: `Be the person friends ask which subscription to buy and the boss asks about AI strategy. Add tens of thousands of followers, some advertising income and a paid community. Once income, standing and self-respect all rest on knowing first, he cannot afford to vanish for three months and solve one hard problem.`,
+      check: { t: `The lead is real, and it pays: across more than a billion job advertisements, the average wage premium for AI skills reached 62% in 2025. But the knowledge does not stay scarce. About 39% of employed Americans used generative AI at work in a given week of 2026, and the skills asked for in the jobs most exposed to AI are changing about twice as fast as in the least exposed.`, s: ["pwc-barometer", "stl"] },
+      ask: `If I stopped posting for three months, what would I have that people still wanted to pay for?` },
+    { name: "Switching at the hard part",
+      habit: `Each time he is about to commit, show him something with better prospects: coding, then agents, then video, then one-person companies, then the next model. Repeat advice that is sound in general, such as ignoring sunk costs and staying agile. Arriving at the right moment, it makes him drop each thing just as it gets difficult.`,
+      check: { t: `No study tests this habit directly. What the data show is where the pressure falls, which is on beginners: employment of 22-to-25-year-olds in the occupations most exposed to AI is 19% behind their peers, while experienced workers in the same occupations show no gap. Someone who restarts every few months remains a beginner everywhere.`, s: ["canaries"], view: true },
+      ask: `Am I leaving because this direction is wrong, or because it has just become hard?` },
+    { name: "Counting what always rises",
+      habit: `Review every week and keep a handsome dashboard of tools tried, prompts saved, articles read, tutorials finished, posts published and followers. Every number can only go up, so every review is a celebration.`,
+      check: { t: `Feeling ahead is not a measurement. In a 2025 trial, 16 experienced developers expected AI tools to make them 24% faster, were measured 19% slower, and afterwards still believed they had been 20% faster. The researchers now think the tools probably do speed developers up, but could not measure by how much, partly because many would no longer work without them. Their warning about self-reports stands.`, s: ["metr-rct", "metr-update"] },
+      ask: `Which of my numbers could have fallen this year, and did it?` }
+  ],
+  lap: `Round again. This line has no last stop: the way off is the question at each one.`,
+  boards: {
+    s: ["left-behind-plan"],
+    counts: { h: "What the plan counts", p: `Six totals, reviewed every week. In the plan each one rises every year: tools tried go from 100 to 800 in three years, and followers from 5,000 to 100,000.`,
+      items: ["AI tools tried", "Prompts saved", "Articles read", "Tutorials finished", "Posts published", "Followers"] },
+    questions: { h: "What it keeps off the board", p: `Six things that can turn out badly. The plan says it would never let him look at them.`,
+      items: ["Customers who keep paying for the problem he solves", "Work that runs without him", "Data and experience that others cannot easily get", "Sharper judgment in one named field", "Value that keeps arriving if he stops for three months", "An edge that survives everyone having the same tools"] }
+  },
+  lead: {
+    gradual: `Tools change slowly enough that knowing them well stays useful for years. The habits cost less here, but the six questions still decide who gains.`,
+    steady: `Each generation of tools absorbs the tricks of the last within a year or two. A lead in tools has to be rebuilt each time. A lead in a field keeps growing.`,
+    rapid: `Agents set themselves up, and a lead in tools is gone within a year. Depth in a field comes under pressure too. What is left is customers, ownership and trust.`
+  },
+  reading: [
+    { t: "The lead is real, and then it is a default", p: `The plan does not describe someone who ignores AI. Its subject is ahead of most people in the first year, and the pay data agree that AI skills are rewarded. In its third year the products mature, and what took elaborate prompts and set-up becomes something any user can do. That has already happened once. By 2025 “prompt engineer”, a much-discussed job two years earlier, had, as one chief executive told Fast Company, “turned from a job into a task very, very quickly”.`, s: ["pwc-barometer", "prompt-task"] },
+    { t: "Its closing test has evidence behind it", p: `The plan ends on a test. Take the person you were three years ago, hand them today’s tools and a week to learn them, and ask how much of your lead is left. The measured effect of AI is to close exactly that kind of gap: an assistant raised the output of customer-support agents by 15% on average, and raised the newest most. An edge that consists of doing well what the tool does well is handed to everyone. What stays is what the tool cannot supply: knowledge of a field, customers, data and a record of being right.`, s: ["genai-at-work", "left-behind-plan"] },
+    { t: "It is this site’s advice with half of it removed", p: `The first action in this section is to learn to direct and check AI inside your own field. The plan keeps the directing and drops the checking and the field. Its motto, that people who use AI will replace people who do not, was the title of a 2023 interview with Karim Lakhani of Harvard Business School. He is also an author of the consultants experiment, in which people with AI did worse than people without it once the task lay beyond the model. With 39% of employed Americans using generative AI each week, use alone no longer tells people apart.`, s: ["lakhani", "jagged-frontier", "stl"] },
+    { t: "Where the plan overreaches", p: `It is a story written by an AI model to fit a brief, not a finding, and its figures are invented. None of the seven habits is harmful in moderation: someone has to follow the tools, and the engineers who asked their assistant to explain still learned. The plan’s winners all own something, a business, a client list or a product. Most people are employees, and for them the equivalent is depth in a field and a record that others can check. The experiments quoted here are small, and most used the tools of 2023 to 2025.`, s: ["anthropic-skills"] }
+  ],
+  // the figures behind the sentences above, kept here so that tools/verify.mjs can recompute them
+  inputs: { developers: 16, expected: 24, believed: 20, measured: -19,
+    agents: 5172, averageGain: 15, tenureWithAI: 2, tenureWithout: 6,
+    consultants: 758, wrongMore: 19, engineers: 52, quizWithAI: 50, quizByHand: 67, explainers: 65, delegators: 40,
+    studyMonths: 8, firmStaff: 200, premium: 61.9, premiumBefore: 57, skillsPace: 2.2, jobAds: 1e9,
+    planTools: [100, 300, 800], planFollowers: [5000, 30000, 100000] },
+  via: `This block summarises a conversation with an AI assistant, in Chinese, shared with this site as screenshots on 14 December 2026. The prompt asked for a plan to leave a person behind in the AI era without his noticing, and the answer is the assistant’s. The app, the model and the author of the prompt are not identified, and a search did not find the text online. It is summarised in this site’s words, not translated here. The checks, the questions and the reading are this site’s. Nothing in this block is advice for any one person.`
+};
+
 /* -------------------------------------------------- the case for a faster path
  * A short account, in this site's words, of one investment bank's argument.
  */
@@ -662,6 +730,7 @@ FJM.method = [
   `Scenario odds are the average probabilities economists gave in 2025–26 to slow, moderate and rapid AI progress by 2030. They are used here as a rough guide to the three scenarios, which are defined by adoption, not capability alone.`,
   `Posts on X are listed separately from the sources. They are second-hand summaries of talks and interviews, marked "via X" where they are cited: under "Solution: what to do" and in the investor views on finance. No figure in the outlook rests on them.`,
   `The verdicts on the ten small-business ideas under "Solution" are judgments of the force behind each idea to 2036, not forecasts for any one business. The post they come from is listed among the sources. Its own figures are not used: each check rests on a published source, and where the post gives a number without one, the text says so.`,
+  `The seven habits under "Solution" come from a plan written by an AI model in answer to a prompt. It is treated as an argument, not as evidence: each check beside it rests on a published study, most of them small experiments with the tools of 2023 to 2025, and the question at each stop is this site’s wording.`,
   `Not covered: wars, pandemics, financial crises and other shocks, which can dominate any five-year period. This is an outlook to think with, not advice on any personal, financial or career decision.`
 ];
 
@@ -748,6 +817,16 @@ FJM.sources = {
   "caixin-mismatch": { label: "Caixin, Apr 2026", title: "China’s labor market faces severe structural mismatch, report finds (study by the Chinese Academy of Social Sciences and Zhaopin, January to October 2025)", org: "Caixin Global, 10 April 2026", url: "https://www.caixinglobal.com/2026-04-10/chinas-labor-market-faces-severe-structural-mismatch-report-finds-102432398.html" },
   "bls-survival": { label: "BLS business survival", title: "34.7 percent of business establishments born in 2013 were still operating in 2023", org: "US Bureau of Labor Statistics, The Economics Daily, 12 January 2024", url: "https://www.bls.gov/opub/ted/2024/34-7-percent-of-business-establishments-born-in-2013-were-still-operating-in-2023.htm" },
   "cn-medical": { label: "Beijing Health Commission", title: "Crack down on the illegal medical practice and guarantee the health of the public (what counts as legal medical practice)", org: "Beijing Municipal Health Commission", url: "https://wjw.beijing.gov.cn/English/HealthServices/HealthIndications/201912/t20191216_1236387.html" },
+  "left-behind-plan": { label: "Shared screenshots, Dec 2026", title: "How to leave a person behind in the AI era without his noticing: a prompt and an AI assistant’s answer (in Chinese)", org: "Screenshots of a conversation with an AI assistant, shared with this site on 14 December 2026; the app, the model and the author of the prompt are not identified", url: "" },
+  "metr-rct": { label: "METR trial 2025", title: "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity", org: "METR, 10 July 2025", url: "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" },
+  "metr-update": { label: "METR update 2026", title: "We are Changing our Developer Productivity Experiment Design", org: "METR, 24 February 2026", url: "https://metr.org/blog/2026-02-24-uplift-update/" },
+  "anthropic-skills": { label: "Anthropic 2026", title: "How AI assistance impacts the formation of coding skills", org: "Anthropic, 29 January 2026", url: "https://www.anthropic.com/research/AI-assistance-coding-skills" },
+  "hbr-intensify": { label: "HBR 2026", title: "AI Doesn’t Reduce Work—It Intensifies It", org: "Aruna Ranganathan and Xingqi Maggie Ye, Harvard Business Review, 9 February 2026", url: "https://hbr.org/2026/02/ai-doesnt-reduce-work-it-intensifies-it" },
+  "genai-at-work": { label: "Brynjolfsson et al. 2025", title: "Generative AI at Work", org: "Erik Brynjolfsson, Danielle Li and Lindsey Raymond, The Quarterly Journal of Economics 140(2), 2025", url: "https://doi.org/10.1093/qje/qjae044" },
+  "jagged-frontier": { label: "Dell’Acqua et al. 2026", title: "Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality", org: "Organization Science, 11 March 2026", url: "https://doi.org/10.1287/orsc.2025.21838" },
+  "pwc-barometer": { label: "PwC 2026", title: "AI reshapes global labour market into two distinct paths, rewarding human skills: PwC 2026 Global AI Jobs Barometer", org: "PwC, 15 June 2026", url: "https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-ai-jobs-barometer.html" },
+  "prompt-task": { label: "Fast Company 2025", title: "‘AI is already eating its own’: Prompt engineering is quickly going extinct", org: "Fast Company, 6 May 2025", url: "https://www.fastcompany.com/91327911/prompt-engineering-going-extinct" },
+  "lakhani": { label: "Lakhani 2023", title: "AI Won’t Replace Humans – But Humans With AI Will Replace Humans Without AI (interview with Karim Lakhani, first published in Harvard Business Review)", org: "Harvard Business School AI Institute, 8 August 2023", url: "https://aiinstitute.hbs.edu/ai-wont-replace-humans-but-humans-with-ai-will-replace-humans-without-ai/" },
 
   /* Posts on X. kind "post" keeps them out of the numbered source list; they are shown
    * under their topic instead. Notes on each are in the repository's reference/ folder. */

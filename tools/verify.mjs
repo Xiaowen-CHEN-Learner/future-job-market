@@ -58,7 +58,7 @@ truthy("every place has eleven values in each age band", Object.values(E).every(
 truthy("every job family has six ratings between -2 and 2 for each scenario", D.families.every(f => D.scenarios.every(s => Array.isArray(f.r[s.id]) && f.r[s.id].length === D.horizons.length && f.r[s.id].every(v => Number.isInteger(v) && v >= -2 && v <= 2))));
 truthy("scenario odds sum to 100%", Math.abs(D.scenarios.reduce((a, s) => a + s.odds, 0) - 100) < 0.11);
 for (const y of Object.keys(D.worldTotals)) check("UN world total " + y + " within 0.1% of the three age bands", D.worldTotals[y] / total("WLD", +y) - 1, 0, 0.001);
-truthy("every cited source id exists", (() => { const used = new Set(); const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === "object") { if (Array.isArray(o.s)) o.s.forEach(x => used.add(x)); Object.values(o).forEach(walk); } }; [D.horizons, D.families, D.logic, D.signposts, D.alsoWatch, D.track, D.forecasters, D.actions, D.finance, D.services, D.rails, D.abundance, D.ventures].forEach(walk); return [...used].every(x => D.sources[x]); })());
+truthy("every cited source id exists", (() => { const used = new Set(); const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === "object") { if (Array.isArray(o.s)) o.s.forEach(x => used.add(x)); Object.values(o).forEach(walk); } }; [D.horizons, D.families, D.logic, D.signposts, D.alsoWatch, D.track, D.forecasters, D.actions, D.finance, D.services, D.rails, D.abundance, D.ventures, D.loop].forEach(walk); return [...used].every(x => D.sources[x]); })());
 
 {
   const fs = require("node:fs");
@@ -266,8 +266,47 @@ console.log("\n-- working for yourself: the checks set beside the ten ideas of t
   truthy("the block says it is not advice", V.via.includes("not translated here") && V.via.includes("investment advice"));
 }
 
+console.log("\n-- what not to do: the checks set beside the seven habits of the shared plan");
+{
+  const L = D.loop, I = L.inputs, text = JSON.stringify(L), SCN = D.scenarios.map(s => s.id);
+  const says = (label, str) => truthy(label + ' ("' + str + '")', text.includes(str));
+  truthy("seven habits, each with a summary, a sourced check and a question to ask instead", L.stops.length === 7 && L.stops.every(o => o.name && o.habit && o.check.t && o.check.s.length > 0 && o.ask.endsWith("?")));
+  truthy("the one habit that no study tests says so and is marked as interpretation", L.stops.filter(o => o.check.t.startsWith("No study tests this habit")).length === 1 && L.stops[5].check.view === true);
+  truthy("two scoreboards of six items, and a note on the lead in tools for every scenario", L.boards.counts.items.length === 6 && L.boards.questions.items.length === 6 && SCN.every(k => L.lead[k]) && Object.keys(L.lead).length === SCN.length);
+  says("the developer trial", I.developers + " experienced developers expected AI tools to make them " + I.expected + "% faster, were measured " + (-I.measured) + "% slower");
+  says("and what they believed afterwards", "still believed they had been " + I.believed + "% faster");
+  check("gap between what those developers believed and what was measured (points)", I.believed - I.measured, 39, 0.5);
+  says("the customer-support study", I.agents.toLocaleString("en-GB") + " customer-support agents");
+  says("and its comparison by time in the job", "two months in the job and an AI assistant did as well as those with more than six months");
+  truthy("those months match the inputs", I.tenureWithAI === 2 && I.tenureWithout === 6);
+  says("and its average gain", "by " + I.averageGain + "% on average");
+  says("the consultants experiment", I.consultants + " consultants"); says("and its result beyond the model's ability", I.wrongMore + " percentage points less likely");
+  says("the engineers trial", I.engineers + " mostly junior engineers"); says("and the score with an assistant", "scored " + I.quizWithAI + "% on a test"); says("and by hand", "against " + I.quizByHand + "%");
+  check("gap in test scores between working by hand and with an assistant (points)", I.quizByHand - I.quizWithAI, 17, 0.5);
+  says("and how the assistant was used", "scored " + I.explainers + "% or more"); says("and", "scored under " + I.delegators + "%");
+  says("the workplace study", "eight months"); says("and the size of the firm", "about " + I.firmStaff + " people"); truthy("the months match the input", I.studyMonths === 8);
+  check("average wage premium for AI skills in 2025 (%)", I.premium, 62, 0.5); says("the text gives it", "reached 62% in 2025");
+  truthy("that premium rose from the year before", I.premium > I.premiumBefore);
+  check("pace of change in skills, most against least AI-exposed jobs (\"about twice\")", I.skillsPace, 2, 0.25); says("the text gives it", "about twice as fast");
+  truthy("job advertisements analysed: more than a billion", I.jobAds >= 1e9 && text.includes("more than a billion job advertisements"));
+  const act = D.actions.groups[0].items, sign = JSON.stringify(D.signposts), logic = JSON.stringify(D.logic);
+  truthy("figures repeated from elsewhere on the site are worded the same there", text.includes("About 39% of employed Americans") && act[0].why.includes("About 39% of employed Americans")
+    && text.includes("6.3% of US work hours") && sign.includes("6.3% of US work hours") && text.includes("19% behind their peers") && act[1].why.includes("19% behind their peers")
+    && text.includes("from 10% to 80% electric power") && logic.includes("from 10% to 80% electric power"));
+  truthy("the first action in the Solution section is the one the reading names", act[0].t === "Learn to direct and check AI inside your own field" && text.includes("learn to direct and check AI inside your own field"));
+  says("the plan's own counts", "from " + I.planTools[0] + " to " + I.planTools[2]); says("and", "from " + I.planFollowers[0].toLocaleString("en-GB") + " to " + I.planFollowers[2].toLocaleString("en-GB"));
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  truthy("the block is linked from the section menu and the source notes, and comes before the ten ideas", (html.match(/href="#what-not-to-do"/g) || []).length === 2 && html.includes('id="what-not-to-do"') && html.indexOf('id="what-not-to-do"') < html.indexOf('id="own-business"'));
+  truthy("the ring in the page has one arrowhead between each pair of stops", (html.split('class="loop__dir"')[1].split("</g>")[0].match(/<path /g) || []).length === L.stops.length);
+  const quotes = (text.match(/“[^”]+”/g) || []).filter(q => q !== "“prompt engineer”");   // a job title, not a quotation
+  truthy("one short quotation from a published source, and none from the shared plan", quotes.length === 1 && quotes[0].split(/\s+/).length < 15 && D.loop.reading[0].p.includes(quotes[0]) && D.loop.reading[0].s.includes("prompt-task"));
+  truthy("the shared screenshots have no link and are not listed as a post on X", D.sources["left-behind-plan"].url === "" && !D.sources["left-behind-plan"].kind);
+  truthy("the block says it is a summary and not advice", L.via.includes("not translated here") && L.via.includes("advice for any one person"));
+}
+
 console.log("\n-- page structure: every link inside the page has somewhere to land");
 {
+  truthy("every part of the Solution section has a short name for the list at its head", D.actions.groups.every(g => g.short && g.short.length <= 16 && g.id && g.who));
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
   D.actions.groups.forEach(g => ids.add(g.id));                // set by assets/js/app.js

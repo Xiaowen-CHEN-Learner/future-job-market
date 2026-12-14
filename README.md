@@ -20,7 +20,7 @@ Pick a year and an automation scenario to update the outlook and the job-family 
 | Jobs | Sixteen families of work rated from "much less" to "much more" employment than in 2026, across the six years, with closer looks at finance and investment, at AI-native service firms, and at the new rails for transactions (AI agents, blockchains and quantum computing) |
 | Reasoning | The five steps the outlook is built on, and two simple models you can change yourself |
 | Evidence | What forecasters disagree about, which early signs would tell the scenarios apart, two views that go further than this site (a bank's case for superintelligence within five years, and Elon Musk's case that work becomes optional, with a check of the robot arithmetic), and how earlier predictions about work turned out |
-| Solution: what to do | What follows for people who work or study, teachers and schools, employers and policy makers, and what depends on the scenario. A closer look at working for yourself tests ten small-business ideas from a Chinese-language post against the site's evidence |
+| Solution: what to do | What follows for people who work or study, teachers and schools, employers and policy makers, and what depends on the scenario. Two closer looks: what not to do (seven habits that pass for keeping up with AI, each checked against published studies) and working for yourself (ten small-business ideas from a Chinese-language post, tested against the site's evidence) |
 | Sources | Every source cited on the page, with links, the method notes, and the posts on X that inform the Solution section and the investor views on finance |
 
 Enter a birth year to see how old you would be at each stop. Once you scroll, a bar at the top of the screen keeps the year and scenario within reach and lists the sections, so any part of the page is one tap away.
@@ -116,4 +116,4 @@ The full list, with links, is in the Sources section of the site. The main ones:
 
 Fonts: [Overpass](https://overpassfont.org/) and [Source Serif 4](https://github.com/adobe-fonts/source-serif), both under the SIL Open Font License. The licence texts are in `assets/fonts/`.
 
-Compiled on 30 November 2026, last updated on 12 December 2026. Research, writing and build assisted by Claude.
+Compiled on 30 November 2026, last updated on 14 December 2026. Research, writing and build assisted by Claude.
