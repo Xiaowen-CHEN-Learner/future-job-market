@@ -597,7 +597,7 @@
       h("ol", { class: "acts__list" }, g.items.map(it => h("li", null, [h("b", { text: it.t }), h("p", null, [it.why, " ", chips(it.s, it.view)])])))
     ])));
 
-    D.actions.groups.map(g => [g.id, g.short]).concat([["by-scenario", "By scenario"], ["what-not-to-do", "What not to do"], ["own-business", "Working for yourself"]])
+    D.actions.groups.map(g => [g.id, g.short]).concat([["by-scenario", "By scenario"], ["what-not-to-do", "What not to do"], ["starting-over", "Starting over"], ["own-business", "Working for yourself"]])
       .forEach(([id, text]) => $("actPartsList").appendChild(h("li", null, h("a", { href: "#" + id, text }))));
 
     // AI-native service firms
@@ -801,6 +801,62 @@
     el.append(h("b", { text: "How long a lead in tools lasts, in the " + scen(state.scen).name + " scenario." }), " ", lp.lead[state.scen], " ", chips([], true));
   }
 
+  // starting over: an essay's four kinds of protection, tested, and three ways of beginning again on one time line
+  const rs = D.restart, rsKinds = [];
+  $("restartLede").append(rs.lede, " ", chips(rs.s));
+  rs.kinds.forEach(k => {
+    const details = h("details", { class: "vent__idea restart__kind" }, [
+      h("summary", null, [
+        h("span", { class: "vent__name restart__kname" }, [h("b", { text: k.name }), h("small", { text: k.covers })]),
+        h("span", { class: "vent__fit" }, [h("i", { class: "vent__mark vent__mark--" + k.verdict.mark, "aria-hidden": "true" }), h("span", { text: k.verdict.label })]),
+        h("span", { class: "vent__chev", "aria-hidden": "true" })
+      ]),
+      h("div", { class: "vent__body" }, [
+        h("dl", { class: "vent__facts" }, [
+          h("div", null, [h("dt", { text: "The essay’s case" }), h("dd", null, [k.claim, " ", chips(rs.s)])]),
+          h("div", null, [h("dt", { text: "Checked" }), h("dd", null, [k.check.t, " ", chips(k.check.s, k.check.view)])])
+        ]),
+        h("p", { class: "vent__note" }, [h("b", { text: k.verdict.label + "." }), " ", k.verdict.t, " ", chips([], true)])
+      ])
+    ]);
+    rsKinds.push(details);
+    $("restartKinds").appendChild(h("li", null, details));
+  });
+  const rsAll = $("restartAll"), rsAllOpen = () => rsKinds.every(d => d.open);
+  const syncRsAll = () => { rsAll.textContent = rsAllOpen() ? "Close all" : "Open all four"; };
+  rsAll.addEventListener("click", () => { const open = !rsAllOpen(); rsKinds.forEach(d => { d.open = open; }); syncRsAll(); });
+  rsKinds.forEach(d => d.addEventListener("toggle", syncRsAll));
+  window.addEventListener("beforeprint", () => rsKinds.forEach(d => { d.open = true; }));
+  // the line diagram: the present work runs along the top of each lane and ends at `stop`; the next thing runs
+  // below it, dashed while it is being learned and solid once it pays. Positions are percentages of two years.
+  const rsAt = (el, from, to) => { el.style.left = from + "%"; if (to !== undefined) el.style.width = (to - from) + "%"; return el; };
+  $("restartWaysSub").textContent = rs.ways.sub;
+  rs.ways.options.forEach(o => {
+    const stop = rs.ways.stop, pays = o.next.find(x => x.kind === "pay"), marks = [];
+    if (o.gap) marks.push(rsAt(h("i", { class: "restart__gap" }), o.gap[0], o.gap[1]));
+    marks.push(rsAt(h("i", { class: "restart__bar restart__bar--now" }), 0, stop));
+    o.next.forEach(x => marks.push(rsAt(h("i", { class: "restart__bar restart__bar--" + x.kind + (x.dropped ? " is-dropped" : "") }), x.from, x.to)));
+    // where the old line ends and the new one starts to pay: one interchange if they meet, two stations if they do not
+    if (pays && pays.from === stop) marks.push(rsAt(h("i", { class: "restart__change" }), stop));
+    else { marks.push(rsAt(h("i", { class: "restart__stn restart__stn--now" }), stop)); if (pays) marks.push(rsAt(h("i", { class: "restart__stn restart__stn--next" }), pays.from)); }
+    $("restartWays").appendChild(h("li", { class: "restart__way restart__way--" + o.id }, [
+      h("div", { class: "restart__wayhead" }, [h("h5", { class: "restart__wayname", text: o.name }), h("p", { text: o.caption })]),
+      h("div", { class: "restart__lane", "aria-hidden": "true" }, marks)
+    ]));
+  });
+  document.querySelectorAll(".restart__tick").forEach(t => { t.style.left = t.dataset.at + "%"; });
+  $("restartRoutineP").append(rs.routine.p, " ", chips(rs.routine.s));
+  rs.routine.items.forEach(o => $("restartRoutine").appendChild(h("li", null, [
+    h("b", { text: o.t }), h("p", { text: o.p }),
+    o.check ? h("p", { class: "restart__checked" }, [o.check.t, " ", chips(o.check.s, o.check.view)]) : null
+  ])));
+  rs.reading.forEach(o => $("restartReading").appendChild(h("li", null, [h("b", { text: o.t }), h("p", null, [o.p, " ", chips(o.s, true)])])));
+  $("restartVia").textContent = rs.via;
+  function renderRestartClock() {
+    const el = $("restartClock"); clear(el);
+    el.append(h("b", { text: "The essay’s eighteen months, in the " + scen(state.scen).name + " scenario." }), " ", rs.clock[state.scen], " ", chips([], true));
+  }
+
   // working for yourself: ten ideas from a shared post. Built once; the verdicts follow the scenario.
   const vent = D.ventures, ventIdeas = [];
   $("ventLede").append(vent.lede, " ", chips(vent.s));
@@ -850,7 +906,7 @@
     const tally = $("ventTally"); clear(tally);
     vent.fitOrder.forEach(k => tally.appendChild(h("li", { class: counts[k] ? null : "is-none" }, [h("i", { class: "vent__mark vent__mark--" + k, "aria-hidden": "true" }), h("b", { text: String(counts[k] || 0) }), vent.fitLabels[k]])));
   }
-  function render() { renderHero(); renderGlance(); renderOutlook(); renderPeople(); renderJobs(); renderFinanceScenario(); renderReasoning(); renderAction(); renderLoopLead(); renderVentures(); markScrollables(); }
+  function render() { renderHero(); renderGlance(); renderOutlook(); renderPeople(); renderJobs(); renderFinanceScenario(); renderReasoning(); renderAction(); renderLoopLead(); renderRestartClock(); renderVentures(); markScrollables(); }
 
   // first paint: draw the route with its one orchestrated entrance
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;

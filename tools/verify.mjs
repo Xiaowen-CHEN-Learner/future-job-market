@@ -58,7 +58,7 @@ truthy("every place has eleven values in each age band", Object.values(E).every(
 truthy("every job family has six ratings between -2 and 2 for each scenario", D.families.every(f => D.scenarios.every(s => Array.isArray(f.r[s.id]) && f.r[s.id].length === D.horizons.length && f.r[s.id].every(v => Number.isInteger(v) && v >= -2 && v <= 2))));
 truthy("scenario odds sum to 100%", Math.abs(D.scenarios.reduce((a, s) => a + s.odds, 0) - 100) < 0.11);
 for (const y of Object.keys(D.worldTotals)) check("UN world total " + y + " within 0.1% of the three age bands", D.worldTotals[y] / total("WLD", +y) - 1, 0, 0.001);
-truthy("every cited source id exists", (() => { const used = new Set(); const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === "object") { if (Array.isArray(o.s)) o.s.forEach(x => used.add(x)); Object.values(o).forEach(walk); } }; [D.horizons, D.families, D.logic, D.signposts, D.alsoWatch, D.track, D.forecasters, D.actions, D.finance, D.services, D.rails, D.abundance, D.ventures, D.loop].forEach(walk); return [...used].every(x => D.sources[x]); })());
+truthy("every cited source id exists", (() => { const used = new Set(); const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === "object") { if (Array.isArray(o.s)) o.s.forEach(x => used.add(x)); Object.values(o).forEach(walk); } }; [D.horizons, D.families, D.logic, D.signposts, D.alsoWatch, D.track, D.forecasters, D.actions, D.finance, D.services, D.rails, D.abundance, D.ventures, D.loop, D.restart].forEach(walk); return [...used].every(x => D.sources[x]); })());
 
 {
   const fs = require("node:fs");
@@ -302,6 +302,71 @@ console.log("\n-- what not to do: the checks set beside the seven habits of the 
   truthy("one short quotation from a published source, and none from the shared plan", quotes.length === 1 && quotes[0].split(/\s+/).length < 15 && D.loop.reading[0].p.includes(quotes[0]) && D.loop.reading[0].s.includes("prompt-task"));
   truthy("the shared screenshots have no link and are not listed as a post on X", D.sources["left-behind-plan"].url === "" && !D.sources["left-behind-plan"].kind);
   truthy("the block says it is a summary and not advice", L.via.includes("not translated here") && L.via.includes("advice for any one person"));
+}
+
+console.log("\n-- starting over: the checks set beside an essay's four kinds of protection");
+{
+  const R = D.restart, I = R.inputs, text = JSON.stringify(R), SCN = D.scenarios.map(s => s.id);
+  const says = (label, str) => truthy(label + ' ("' + str + '")', text.includes(str));
+  truthy("four kinds of protection, each with the essay's case, a sourced check and a verdict", R.kinds.length === 4 && R.kinds.every(k => k.name && k.covers && k.claim && k.check.t && k.check.s.length > 0 && k.verdict.label && k.verdict.t)
+    && new Set(R.kinds.map(k => k.verdict.mark)).size === 4);
+  truthy("every case is attributed to the essay, and every check to other sources", R.s.join() === "last-moat" && R.kinds.every(k => !k.check.s.includes("last-moat")));
+  // the line diagram: positions are percentages of the two years shown
+  const W = R.ways, by = Object.fromEntries(W.options.map(o => [o.id, o])), pays = o => o.next.find(x => x.kind === "pay"), learns = o => o.next.filter(x => x.kind === "learn");
+  const division = 24 / 4;
+  truthy("three ways to start over, each with a caption and stretches that stay inside the period shown, in order", W.options.length === 3 && W.options.every(o => o.name && o.caption
+    && o.next.every((x, i) => x.from >= 0 && x.to <= 100 && x.from < x.to && (i === 0 || x.from >= o.next[i - 1].to))));
+  check("one division of the diagram, in months (the essay's time for becoming decent)", division, I.learningMonths, 0);
+  truthy("start early: six months of learning end on the day the old work stops, and nothing is left unpaid", learns(by.early).length === 1 && learns(by.early)[0].to - learns(by.early)[0].from === 25 && pays(by.early).from === W.stop && by.early.gap === null);
+  truthy("start late: the same six months begin on that day, and nothing pays until they end", learns(by.late)[0].from === W.stop && learns(by.late)[0].to - learns(by.late)[0].from === 25 && pays(by.late).from === by.late.gap[1] && by.late.gap[0] === W.stop);
+  truthy("again and again: every start but the last is dropped, none pays, and nothing pays from that day on", !pays(by.again) && by.again.next.filter(x => x.dropped).length === by.again.next.length - 1
+    && by.again.next.every(x => x.to - x.from < 25) && by.again.gap.join() === W.stop + ",100");
+  truthy("the stop it names on the loop above is the one about switching", by.again.caption.includes("stop 6 of the loop above") && D.loop.stops[5].name === "Switching at the hard part");
+  says("the diagram is labelled as a sketch", "A sketch, not a forecast");
+  truthy("five habits from the essay's routine, three with a note from this site", R.routine.items.length === 5 && R.routine.items.filter(o => o.check).length === 3 && R.routine.p.includes("five habits") && R.routine.p.includes("Three carry a note"));
+  truthy("three readings, and a judgment of the essay's clock for every scenario", R.reading.length === 3 && SCN.every(k => R.clock[k]) && Object.keys(R.clock).length === SCN.length);
+  // the figures
+  says("freelance job posts", "fell " + I.freelancePosts + "% against posts for manual work"); says("within", "Within eight months of ChatGPT"); truthy("the months match the input", I.freelanceMonths === 8);
+  says("freelance contracts and earnings", "about " + I.contracts + "% fewer contracts and earned about " + I.earnings + "% less");
+  says("the customer-support study", I.agents.toLocaleString("en-GB") + " customer-support agents"); says("and its comparison", "two months into the job level with colleagues who had more than six");
+  truthy("those months match the inputs, and the study is worded as elsewhere on the site", I.tenureWithAI === 2 && I.tenureWithout === 6 && JSON.stringify(D.loop).includes(I.agents.toLocaleString("en-GB") + " customer-support agents"));
+  says("the longest task AI can finish alone", "about " + I.taskHours + " hours of expert work at a 50% success rate"); says("and its doubling time", "doubling every " + I.doublingMonths + " months");
+  const sign = JSON.stringify(D.signposts);
+  truthy("both are worded as in the signposts", sign.includes(I.taskHours + " hours of expert work at a 50% success rate") && sign.includes("doubling every " + I.doublingMonths + " months"));
+  says("Vine's leading accounts", "over half of Vine’s " + I.vineAccounts.toLocaleString("en-GB") + " leading accounts"); says("the closure", "announced the closure of Vine in October 2016 and shut the app in January 2017");
+  says("the LinkedIn experiments", "five years of experiments on " + I.linkedinMembers / 1e6 + " million LinkedIn members"); truthy("the years match the input", I.linkedinYears === 5);
+  says("a taxi medallion in 2014", "about $" + I.medallion2014 / 1e6 + " million in 2014"); says("and in 2017", "$" + I.medallion2017.toLocaleString("en-GB") + " in March 2017"); says("Uber's fare cut", "by " + I.fareCut + "%");
+  check("fall in the price of a New York taxi medallion, 2014 to March 2017 (%)", (1 - I.medallion2017 / I.medallion2014) * 100, I.medallionFall, 0.5); says("the text gives it", "for " + I.medallionFall + "% less");
+  truthy("the 2014 price is above the $1 million the reading gives", I.medallion2014 > 1e6 && text.includes("for more than $1 million in 2014"));
+  const months = (Date.parse(I.chatgptDate) - Date.parse(I.cheggPeakDate)) / 864e5 / (365.25 / 12);
+  check("whole months from Chegg's peak to the launch of ChatGPT", Math.floor(months), I.cheggMonths, 0); says("the text gives it", "peak " + I.cheggMonths + " months before ChatGPT appeared, at $" + I.cheggPeak + " in February 2021");
+  truthy("which is the essay's less than two years", months < 24);
+  const before = I.cheggClose / (1 - I.cheggDrop / 100);
+  check("Chegg's shares before the one-day fall, below the peak (%)", (1 - before / I.cheggPeak) * 100, I.cheggBelowPeak, 1); says("the text gives it", "about " + I.cheggBelowPeak + "% lower"); says("and the fall", "another " + I.cheggDrop + "% the next day");
+  check("economists' odds on the Rapid scenario, as one chance in", 100 / D.scenarios.find(s => s.id === "rapid").odds, I.rapidOneIn, 0.5); says("the text gives it", "about one chance in seven");
+  truthy("share of US work hours that AI assists: about 6%, as in the signposts", sign.includes("6.3% of US work hours") && Math.round(6.3) === I.hoursShare && text.includes("about " + I.hoursShare + "% of US work hours"));
+  truthy("the occupation mix is worded as in the signposts", sign.toLowerCase().includes("no clear ai-related shift in the mix of us occupations as of autumn 2026") && text.includes("no clear AI-related shift in the mix of US occupations as of autumn 2026"));
+  // what the block says about this site's own ratings
+  const yr = D.horizons.map(h => h.year), fam = id => D.families.find(f => f.id === id).r;
+  truthy("clinical health work is rated above today's level in every scenario at every horizon to " + I.clinicalTo, SCN.every(k => fam("health")[k].every((v, i) => yr[i] > I.clinicalTo || v > 0)) && text.includes("at every horizon to " + I.clinicalTo));
+  truthy("Rapid ratings for 2031: office support far below today's level, law and software at it", yr[0] === 2031 && fam("clerical").rapid[0] === -2 && fam("law").rapid[0] === 0 && fam("software").rapid[0] === 0 && R.clock.rapid.includes("Rapid ratings for 2031"));
+  truthy("Y Combinator's four tests include regulation, as the check says", D.services.tests.length === 4 && D.services.tests.some(t => t.t === "Regulated") && text.includes("lists it among its four tests"));
+  // the essay's own figures, as summarised
+  says("the essay's clock", "within eighteen months"); truthy("which matches the input", I.essayMonths === 18);
+  says("its review of each project", "after six weeks"); says("and its time to become decent", "six months to become decent"); truthy("which match the inputs", I.reviewWeeks === 6 && I.learningMonths === 6);
+  says("its savings target and the fallback", "six months of expenses in reserve, or one month to begin with"); truthy("which match the inputs", I.savingsMonths.join() === "6,1");
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  truthy("the block sits between what not to do and the ten ideas, and is linked from the section menu and the source notes", (html.match(/href="#starting-over"/g) || []).length === 2
+    && html.indexOf('id="what-not-to-do"') < html.indexOf('id="starting-over"') && html.indexOf('id="starting-over"') < html.indexOf('id="own-business"'));
+  const ticks = [...html.matchAll(/class="restart__tick([^"]*)" data-at="(\d+)"/g)].map(m => [m[1].trim(), +m[2]]);
+  truthy("the diagram's scale has a mark every six months, and the day the work stops is the one at the stop", ticks.map(t => t[1]).join() === "0,25,50,75,100" && ticks.find(t => t[1] === W.stop)[0] === "restart__tick--stop");
+  truthy("the key in the page explains the four marks", (html.split('class="restart__key"')[1].split("</ul>")[0].match(/<li>/g) || []).length === 4);
+  const quotes = text.match(/“[^”]+”/g) || [];
+  truthy("nothing is quoted from the essay: the only quotation marks are round its title and a block's name", quotes.sort().join("|") === ["“The Last Moat Is Knowing How To Start Over”", "“What not to do”"].sort().join("|"));
+  truthy("the essay has no link and is not listed as a post on X", D.sources["last-moat"].url === "" && !D.sources["last-moat"].kind);
+  truthy("the block says it is a summary and not advice", R.via.includes("not reproduced") && R.via.includes("advice for any one person"));
+  const notes = fs.readFileSync(path.join(root, "reference", "work-and-careers.md"), "utf8");
+  truthy("the essay has a note in the reference folder", notes.includes("The Last Moat Is Knowing How To Start Over") && fs.readFileSync(path.join(root, "reference", "README.md"), "utf8").includes("The Last Moat Is Knowing How To Start Over"));
 }
 
 console.log("\n-- page structure: every link inside the page has somewhere to land");

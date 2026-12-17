@@ -474,6 +474,83 @@ FJM.rails = {
   via: `This block summarises “The New Triad: Technologies That Will Define the 21st Century” by Sandy Kaul, head of digital assets and innovation at Franklin Templeton, published on 9 December 2026 and shared with this site as text. It is a summary in this site’s words, not a reproduction, and the job figures beside each stage come from the sources named there, not from the essay. The essay gives 45 minutes for a booking before Sabre; IBM’s own history says 90, and that is the figure used here. Nothing in this block is investment advice.`
 };
 
+/* -------------------------------------------------- starting over: what protects a career, tested
+ * An essay argues that every protection a working person relies on will be gone within eighteen months,
+ * and that the one left is being able to start again. It is summarised here in this site's words and
+ * grouped in this site's way (four kinds of protection), not reproduced. `claim` is the summary; `check`
+ * and `verdict` are this site's. `ways` drives the small line diagram: positions are percentages of the
+ * two years shown, so that one quarter is six months and `stop` is the day the present work stops paying.
+ * `clock` is this site's judgment of the essay's eighteen months in each scenario.
+ */
+FJM.restart = {
+  lede: `An essay on X, shared with this site in December 2026, asks readers to list whatever they believe protects their working life, such as a skill, a licence, a reputation or an audience, and to imagine it all gone within eighteen months. One protection, it concludes, may survive: being able to start again. Its list is sorted here into four kinds and set against the evidence.`,
+  s: ["last-moat"],
+  kinds: [
+    { name: "What you can do", covers: "A practised skill, and the years behind it",
+      claim: `The essay separates the judgment about what a job needs from the craft of carrying it out. The craft, it says, can now be had from an AI subscription, and most clients cannot tell the result from an expert’s. The years behind a skill stop justifying its price, because a newcomer with the tools covers the same ground in a month.`,
+      check: { t: `Measured, where skill is sold by the job. Within eight months of ChatGPT’s release, job posts for writing and coding on a large freelance platform fell 21% against posts for manual work. Freelancers in the most exposed fields won about 2% fewer contracts and earned about 5% less, and those with the best records were hit at least as hard. The compression measured so far is smaller than years into a month: among 5,172 customer-support agents, AI brought people two months into the job level with colleagues who had more than six. And among employees the squeeze so far is on the young, not the experienced.`, s: ["freelance-demand", "freelance-earnings", "genai-at-work", "canaries"] },
+      verdict: { mark: "early", label: "Going first", t: `Where skill is sold by the job, the effect is already measured. Among employees, experience has held so far.` } },
+    { name: "What you know", covers: "Knowledge clients lack, private methods, being the one who understands the system",
+      claim: `Three protections rest on knowing more than the client or the employer, and on each the essay makes the same move: the gap closes. Clients bring AI answers that are partly wrong and expect the fixing to cost less. Models err less with each release. A private method is either unknown or, once published, repeated by every model. And the one person who understands a system becomes replaceable as tools learn to read systems nobody documented.`,
+      check: { t: `The mechanism is real, and nobody has yet counted its effect on jobs. The longest task AI can finish alone is about 27 hours of expert work at a 50% success rate, and that length has been doubling every 3.6 months, with weaker results on open-ended work. In the consultants experiment, answers written with AI on a problem beyond the model were wrong more often and read as more persuasive. That is the essay’s point about clients who cannot tell which part is wrong. It is also why the expert is still needed.`, s: ["metr", "jagged-frontier"], view: true },
+      verdict: { mark: "catch", label: "Under pressure", t: `The gap between expert and client is narrowing. No study has yet counted what that does to jobs.` } },
+    { name: "Who knows you", covers: "An audience, a mailing list, a good name, the right contacts",
+      claim: `Four protections depend on other people’s attention, and the essay’s case is that none of them is owned. A platform’s owner can close it or start charging for reach. Readers drift away without saying so. Goodwill does not decide who gets hired, and the one person who argues for you can leave.`,
+      check: { t: `True, and older than AI. Twitter announced the closure of Vine in October 2016 and shut the app in January 2017. But by July 2016 over half of Vine’s 9,725 leading accounts had already stopped posting or closed, and its stars were moving to YouTube, Instagram and Facebook, which suggests the most followed had somewhere to take their audience. On contacts the evidence adds something. In five years of experiments on 20 million LinkedIn members, the ties that led to the most job moves were moderately weak ones: acquaintances more than close contacts. Losing one champion matters less than how many people half-know you.`, s: ["vine-closure", "vine-end", "weak-ties"], view: true },
+      verdict: { mark: "frail", label: "Fragile, AI or not", t: `Audiences, reputations and contacts were never owned. The evidence here is about platforms and people, not about models.` } },
+    { name: "What you are licensed to do", covers: "A degree, an accreditation, a licence",
+      claim: `Here the essay gives the most ground. Being accredited or regulated helps, it says, and may buy time, but clients can increasingly judge work by trying it. Its example is the licensed taxi trade, which lost to Uber all the same.`,
+      check: { t: `The example holds. A New York taxi medallion sold for about $1.05 million in 2014, the year Uber cut the fares of its low-cost service in the city by 20%, and one sold for $241,000 in March 2017. But Uber won by working around the medallion, not by making the driver unnecessary. The investors who fund the challengers treat regulation as protection: Y Combinator lists it among its four tests, because a rival can copy the software and not the credentials. And this site rates licensed clinical work above today’s level in every scenario at every horizon to 2056.`, s: ["medallion-fall", "uber-farecut", "yc-services"], view: true },
+      verdict: { mark: "with", label: "Holding, for now", t: `The essay’s most hedged claim, and the evidence is on the side of the hedge. Regulation slows entry until someone finds a way round it.` } }
+  ],
+  ways: {
+    sub: `A sketch, not a forecast: nobody knows the day a line of work stops paying. The essay’s advice and the trap in the block above differ in when the next thing is begun, and in what happens when it gets hard. One division is six months, the essay’s time for becoming decent at something new.`,
+    stop: 50,
+    options: [
+      { id: "early", name: "Start early",
+        caption: `Begun while the present work still pays. The essay’s aim is to be six months in on the day the old work stops, so that the bad first months are paid for.`,
+        next: [{ from: 25, to: 50, kind: "learn" }, { from: 50, to: 100, kind: "pay" }], gap: null },
+      { id: "late", name: "Start late",
+        caption: `Begun on the day the old work stops. The same bad first months now have nothing paying beside them.`,
+        next: [{ from: 50, to: 75, kind: "learn" }, { from: 75, to: 100, kind: "pay" }], gap: [50, 75] },
+      { id: "again", name: "Start again and again",
+        caption: `Begun early, and dropped each time it gets hard: stop 6 of the loop above. However early the first start, none reaches the point where it pays.`,
+        next: [{ from: 25, to: 40, kind: "learn", dropped: true }, { from: 45, to: 60, kind: "learn", dropped: true }, { from: 65, to: 80, kind: "learn", dropped: true }, { from: 85, to: 100, kind: "learn" }], gap: [50, 100] }
+    ]
+  },
+  routine: {
+    p: `The essay ends with a routine for staying able to move, sorted here into five habits in this site’s words. Three carry a note from this site.`,
+    s: ["last-moat"],
+    items: [
+      { t: "Know what you are paid for", p: `List each difficulty that clients pay you to remove, with a guess at what will remove it instead, and when.` },
+      { t: "Test yourself against the tools", p: `Once a quarter, redo your own job from scratch as a newcomer with current tools would. Give the tools you have dismissed two weeks of real work.`,
+        check: { t: `Feeling is a poor guide here: in a 2025 trial, experienced developers believed AI had made them faster when they had been measured slower.`, s: ["metr-rct"] } },
+      { t: "Stay a beginner at something", p: `Three hours a week on work that someone might pay for, shown before it is good and reviewed every six weeks.` },
+      { t: "Ask, and look around", p: `Each week, ask someone who relies on you what they have stopped needing, and do not argue. Take the odd meeting.`,
+        check: { t: `Job moves come through acquaintances more than through close contacts.`, s: ["weak-ties"] } },
+      { t: "Travel light", p: `Drop one commitment a year, keep fixed costs low and hold six months of expenses in reserve, or one month to begin with.`,
+        check: { t: `Personal finance, which this site does not assess. It is also what makes the rest affordable: starting again is easier with savings and without dependants.`, s: [], view: true } }
+    ]
+  },
+  clock: {
+    gradual: `Eighteen months is too short for most work. Skill sold by the job is under pressure already, but organisations change slowly on this path, and experience keeps its price into the 2040s.`,
+    steady: `About right for skill sold by the job, too short for the rest. Knowledge and position give way more slowly, over the 2030s and 2040s, as employers catch up with the tools.`,
+    rapid: `The closest fit, and still early for most fields. This site’s Rapid ratings for 2031 put office support far below today’s level, and law and software near it. By the mid-2030s, what still protects is a licence, a name on the decision or physical presence.`
+  },
+  reading: [
+    { t: "The direction has evidence. The clock does not.", p: `Where skill is sold by the job, the change was measurable within eight months of ChatGPT. Across the labour market it is not: there was no clear AI-related shift in the mix of US occupations as of autumn 2026, AI assisted about 6% of US work hours, and economists give even this site’s Rapid scenario about one chance in seven. The author has made the objection elsewhere. A piece of July 2026 calls it wrong to give people three, six or twelve months to adapt, and says such predictions keep failing. The eighteen months read better as a prompt than as a forecast.`, s: ["freelance-demand", "yale", "stl", "fri", "westenberg-underclass"] },
+    { t: "Its two lessons from history hold, one with a caveat", p: `The essay says that pay lags reality, and gives two cases. New York taxi medallions changed hands for more than $1 million in 2014, the year Uber cut its fares there, and one sold three years later for 77% less. That case holds. Chegg’s shares did peak 21 months before ChatGPT appeared, at $113.51 in February 2021. But that was a pandemic peak. By the time the company first blamed ChatGPT, in May 2023, the shares were already about 85% lower. They lost another 48% the next day. The second case shows less than it seems to.`, s: ["medallion-fall", "uber-farecut", "chegg-peak", "chegg-drop"] },
+    { t: "It argues with the block above, and both can be right", p: `“What not to do” treats restarting as the trap. This essay treats it as the last protection. The difference is the trigger. Here a move is set off by evidence from the market, such as losing the two largest clients, and begun while the old work still pays. In the trap it is set off by the work getting hard. The essay’s own routine comes close to the trap: it reviews each project after six weeks, yet allows six months to become decent at one. So far the data favour depth: experienced employees have held their ground. Starting over is insurance on a career, not a substitute for one.`, s: ["last-moat", "canaries"] }
+  ],
+  // the figures behind the sentences above, kept here so that tools/verify.mjs can recompute them
+  inputs: { freelancePosts: 21, freelanceMonths: 8, contracts: 2, earnings: 5, agents: 5172, tenureWithAI: 2, tenureWithout: 6,
+    taskHours: 27, doublingMonths: 3.6, vineAccounts: 9725, linkedinMembers: 20e6, linkedinYears: 5,
+    medallion2014: 1.05e6, medallion2017: 241000, medallionFall: 77, fareCut: 20, clinicalTo: 2056,
+    cheggPeak: 113.51, cheggPeakDate: "2021-02-12", chatgptDate: "2022-11-30", cheggClose: 9.08, cheggDrop: 48, cheggBelowPeak: 85, cheggMonths: 21,
+    rapidOneIn: 7, hoursShare: 6, essayMonths: 18, learningMonths: 6, reviewWeeks: 6, savingsMonths: [6, 1] },
+  via: `This block summarises “The Last Moat Is Knowing How To Start Over”, an essay by JA Westenberg published on X and shared with this site as text on 17 December 2026, without a link. It is summarised and sorted in this site’s way, not reproduced. The checks, the verdicts and the diagram are this site’s. Nothing here is career or financial advice for any one person.`
+};
+
 /* -------------------------------------------------- working for yourself: ten small businesses, tested
  * A Chinese-language post lists ten businesses an ordinary person could start between 2026 and 2036.
  * It is summarised here in this site's words, not translated or reproduced. The groups follow the
@@ -731,6 +808,7 @@ FJM.method = [
   `Posts on X are listed separately from the sources. They are second-hand summaries of talks and interviews, marked "via X" where they are cited: under "Solution: what to do" and in the investor views on finance. No figure in the outlook rests on them.`,
   `The verdicts on the ten small-business ideas under "Solution" are judgments of the force behind each idea to 2036, not forecasts for any one business. The post they come from is listed among the sources. Its own figures are not used: each check rests on a published source, and where the post gives a number without one, the text says so.`,
   `The seven habits under "Solution" come from a plan written by an AI model in answer to a prompt. It is treated as an argument, not as evidence: each check beside it rests on a published study, most of them small experiments with the tools of 2023 to 2025, and the question at each stop is this site’s wording.`,
+  `The four verdicts under "Starting over" describe what the evidence shows so far about each kind of protection. They are not forecasts for any one person or field. The essay they answer is opinion, and it is listed among the sources.`,
   `Not covered: wars, pandemics, financial crises and other shocks, which can dominate any five-year period. This is an outlook to think with, not advice on any personal, financial or career decision.`
 ];
 
@@ -827,6 +905,17 @@ FJM.sources = {
   "pwc-barometer": { label: "PwC 2026", title: "AI reshapes global labour market into two distinct paths, rewarding human skills: PwC 2026 Global AI Jobs Barometer", org: "PwC, 15 June 2026", url: "https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-ai-jobs-barometer.html" },
   "prompt-task": { label: "Fast Company 2025", title: "‘AI is already eating its own’: Prompt engineering is quickly going extinct", org: "Fast Company, 6 May 2025", url: "https://www.fastcompany.com/91327911/prompt-engineering-going-extinct" },
   "lakhani": { label: "Lakhani 2023", title: "AI Won’t Replace Humans – But Humans With AI Will Replace Humans Without AI (interview with Karim Lakhani, first published in Harvard Business Review)", org: "Harvard Business School AI Institute, 8 August 2023", url: "https://aiinstitute.hbs.edu/ai-wont-replace-humans-but-humans-with-ai-will-replace-humans-without-ai/" },
+  "last-moat": { label: "Westenberg essay", title: "The Last Moat Is Knowing How To Start Over", org: "JA Westenberg, essay published on X; shared with this site as text on 17 December 2026, link and date not supplied", url: "" },
+  "westenberg-underclass": { label: "Westenberg, Jul 2026", title: "The “Permanent Underclass” is a myth", org: "Joan Westenberg, Medium, 21 July 2026", url: "https://medium.com/westenberg/the-permanent-underclass-is-a-myth-9ece8ead5619" },
+  "freelance-demand": { label: "Demirci et al. 2025", title: "Who Is AI Replacing? The Impact of Generative AI on Online Freelancing Platforms", org: "Ozge Demirci, Jonas Hannane and Xinrong Zhu, Management Science 71(10), 2025", url: "https://doi.org/10.1287/mnsc.2024.05420" },
+  "freelance-earnings": { label: "Hui et al. 2024", title: "The Short-Term Effects of Generative Artificial Intelligence on Employment: Evidence from an Online Labor Market", org: "Xiang Hui, Oren Reshef and Luofeng Zhou, Organization Science, 2024", url: "https://doi.org/10.1287/orsc.2023.18441" },
+  "weak-ties": { label: "Rajkumar et al. 2022", title: "A causal test of the strength of weak ties", org: "Karthik Rajkumar, Guillaume Saint-Jacques, Iavor Bojinov, Erik Brynjolfsson and Sinan Aral, Science 377(6612), 2022", url: "https://doi.org/10.1126/science.abl4476" },
+  "medallion-fall": { label: "Crain’s 2017", title: "New numbers show just how much New York’s taxi cab owners have lost thanks to the ascendance of Uber and Lyft (figures from Crain’s New York Business)", org: "Business Insider, 2017", url: "https://www.businessinsider.in/new-numbers-show-just-how-much-new-yorks-taxi-cab-owners-have-lost-thanks-to-the-ascendance-of-uber-and-lyft/articleshow/58156278.cms" },
+  "uber-farecut": { label: "Bloomberg 2014", title: "Uber’s Fare War on New York Taxis Puts Million-Dollar Medallions at Risk", org: "Bloomberg, 7 July 2014", url: "https://www.bloomberg.com/news/articles/2014-07-07/ubers-fare-war-on-new-york-taxis-puts-million-dollar-medallions-at-risk" },
+  "chegg-peak": { label: "Motley Fool 2023", title: "Is It Too Late to Buy Chegg Stock? (all-time high of $113.51 on 12 February 2021)", org: "The Motley Fool, 16 June 2023", url: "https://www.fool.com/investing/2023/06/16/is-it-too-late-to-buy-chegg-stock" },
+  "chegg-drop": { label: "AP 2023", title: "Chegg’s stock plunges on fears of competition from ChatGPT", org: "Associated Press, 2 May 2023", url: "https://www.news4jax.com/business/2023/05/02/cheggs-stock-plunges-on-fears-of-competition-from-chatgpt/" },
+  "vine-closure": { label: "Inc. 2016", title: "Twitter to Shut Down Vine App", org: "Business Insider in Inc., 27 October 2016", url: "https://www.inc.com/business-insider/twitter-shuts-down-vine-video-app.html" },
+  "vine-end": { label: "Fortune 2017", title: "Twitter Announces End Date for Vine", org: "Fortune, 5 January 2017", url: "https://fortune.com/2017/01/05/twitter-end-date-vine/" },
 
   /* Posts on X. kind "post" keeps them out of the numbered source list; they are shown
    * under their topic instead. Notes on each are in the repository's reference/ folder. */
