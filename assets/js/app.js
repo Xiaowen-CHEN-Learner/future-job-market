@@ -838,10 +838,12 @@
   const paceQ = i => "Q" + (((i + 3) % 4) + 1) + " " + (2024 + Math.floor((i + 3) / 4));   // the series begins in the fourth quarter of 2024
   const paceYear = i => 2024 + Math.floor((i + 3) / 4);
   const times = v => "×" + v.toFixed(2), pc1 = v => v.toFixed(1) + "%", pc0 = v => Math.round(v) + "%";
-  $("paceLegend").append(
+  // the key names every kind of line on the chart, so the dotted path joins it only while a path is shown
+  const paceKeys = [
     h("span", { class: "key" }, [h("i", { class: "key__line", style: "color:var(--ink)" }), gp.names.all]),
-    h("span", { class: "key" }, [h("i", { class: "key__line", style: "color:var(--ink-3)" }), gp.names.lead]),
-    h("span", { class: "key" }, "Dots: survey figures. Dashes: the trend continued."));
+    h("span", { class: "key" }, [h("i", { class: "key__line", style: "color:var(--ink-3)" }), gp.names.lead])];
+  const paceKeyNeed = h("span", { class: "key" }, [h("i", { class: "key__line key__line--dots", style: "color:var(--ink)" }), gp.names.allShort + ", on the path chosen"]);
+  const paceKeyNote = h("span", { class: "key" }, "Circles: survey figures. Dashes: the trend continued.");
   $("paceTable").appendChild(table(
     [{ label: "Quarter" }, { label: gp.names.all, num: true }, { label: gp.names.lead, num: true }, { label: "Ratio", num: true }],
     gp.quarters.map((q, i) => [q, pc1(gp.all[i]), pc1(gp.lead[i]), (gp.lead[i] / gp.all[i]).toFixed(1)])
@@ -851,6 +853,7 @@
   function renderPace() {
     const { A, L, n, last, xs, paths } = pace, o = gp.options.find(x => x.id === paceId), path = paths[paceId] || null;
     pacePick.set(paceId);
+    const key = $("paceLegend"); clear(key); key.append(...paceKeys.concat(path ? [paceKeyNeed] : [], [paceKeyNote]));
     if (!path) {
       const then = last + 20, level = A.at(then), leadersThere = Math.ceil((Math.log(level) - L.a) / L.b);
       $("paceFigure").textContent = "About " + Math.round(pace.lagQ / 4) + " years";

@@ -865,6 +865,7 @@ td.is-col .cell { outline: 2px solid var(--ink); outline-offset: 0; }
 .halo--wide { stroke-width: 9; }
 .tip__key--lead { border-color: var(--ink-3); }
 .tip__key--need { border-top-style: dotted; }
+.key__line--dots { width: 1.65rem; border-top-style: dotted; border-radius: 0; }
 .marks__h { margin-top: 2.1rem; }
 #tsMarks th[scope="row"] { width: 24%; }
 #tsMarks td:last-child { width: 30%; }
