@@ -58,7 +58,7 @@ truthy("every place has eleven values in each age band", Object.values(E).every(
 truthy("every job family has six ratings between -2 and 2 for each scenario", D.families.every(f => D.scenarios.every(s => Array.isArray(f.r[s.id]) && f.r[s.id].length === D.horizons.length && f.r[s.id].every(v => Number.isInteger(v) && v >= -2 && v <= 2))));
 truthy("scenario odds sum to 100%", Math.abs(D.scenarios.reduce((a, s) => a + s.odds, 0) - 100) < 0.11);
 for (const y of Object.keys(D.worldTotals)) check("UN world total " + y + " within 0.1% of the three age bands", D.worldTotals[y] / total("WLD", +y) - 1, 0, 0.001);
-truthy("every cited source id exists", (() => { const used = new Set(); const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === "object") { if (Array.isArray(o.s)) o.s.forEach(x => used.add(x)); Object.values(o).forEach(walk); } }; [D.horizons, D.families, D.logic, D.signposts, D.alsoWatch, D.track, D.forecasters, D.actions, D.finance, D.services, D.rails, D.abundance, D.ventures, D.loop, D.restart].forEach(walk); return [...used].every(x => D.sources[x]); })());
+truthy("every cited source id exists", (() => { const used = new Set(); const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === "object") { if (Array.isArray(o.s)) o.s.forEach(x => used.add(x)); Object.values(o).forEach(walk); } }; [D.horizons, D.families, D.logic, D.signposts, D.alsoWatch, D.track, D.forecasters, D.actions, D.finance, D.services, D.rails, D.abundance, D.ventures, D.loop, D.restart, D.twoSpeeds].forEach(walk); return [...used].every(x => D.sources[x]); })());
 
 {
   const fs = require("node:fs");
@@ -302,6 +302,74 @@ console.log("\n-- what not to do: the checks set beside the seven habits of the 
   truthy("one short quotation from a published source, and none from the shared plan", quotes.length === 1 && quotes[0].split(/\s+/).length < 15 && D.loop.reading[0].p.includes(quotes[0]) && D.loop.reading[0].s.includes("prompt-task"));
   truthy("the shared screenshots have no link and are not listed as a post on X", D.sources["left-behind-plan"].url === "" && !D.sources["left-behind-plan"].kind);
   truthy("the block says it is a summary and not advice", L.via.includes("not translated here") && L.via.includes("advice for any one person"));
+}
+
+console.log("\n-- the nearest view: an essay's two speeds, measured");
+{
+  const T = D.twoSpeeds, G = T.gap, I = T.inputs, text = JSON.stringify(T), sign = JSON.stringify(D.signposts);
+  const says = (label, str) => truthy(label + ' ("' + str + '")', text.includes(str));
+  truthy("four claims from the essay, four readings, five things to mark", T.claims.length === 4 && T.reading.length === 4 && T.marks.length === 5 && T.reading.every(o => o.h && o.t && o.s.length > 0)
+    && T.marks.every(k => k.name && k.now.t && k.now.s.length > 0 && k.test));
+  truthy("the claims are attributed to the essay alone, and no reading or mark cites it as evidence", T.s.join() === "gil-2027" && T.reading.every(o => !o.s.includes("gil-2027")) && T.marks.every(k => !k.now.s.includes("gil-2027")));
+  // the two survey series and the trends fitted to them (least squares on the logarithms, as assets/js/app.js does)
+  const fit = v => { const n = v.length, ys = v.map(Math.log), mx = (n - 1) / 2, my = ys.reduce((a, b) => a + b, 0) / n;
+    const b = ys.reduce((a, y, i) => a + (i - mx) * (y - my), 0) / ys.reduce((a, y, i) => a + (i - mx) * (i - mx), 0);
+    return { a: my - b * mx, b, at: t => Math.exp(my + b * (t - mx)), yearly: Math.exp(4 * b) }; };
+  const A = fit(G.all), L = fit(G.lead), last = G.all.length - 1;
+  truthy("eight quarters in each series, from the fourth quarter of 2024 to the third of 2026", G.all.length === 8 && G.lead.length === 8 && G.quarters.length === 8 && G.quarters[0] === "Q4 2024" && G.quarters[7] === "Q3 2026"
+    && G.quarters.every((q, i) => q === "Q" + (((i + 3) % 4) + 1) + " " + (2024 + Math.floor((i + 3) / 4))) && G.start === 2024.875 && Math.round((G.until - G.start) * 4) === 27);
+  check("trend for all workers, yearly multiple (\"about a fifth a year\")", A.yearly, I.yearly, 0.03);
+  check("trend for computer occupations, yearly multiple", L.yearly, I.yearly, 0.03);
+  says("the text gives the pace", "rise about a fifth a year");
+  check("computer occupations against all workers, first quarter (\"about two to one\")", G.lead[0] / G.all[0], I.ratio, 0.3);
+  check("the same ratio in the latest quarter", G.lead[last] / G.all[last], I.ratio, 0.3);
+  truthy("the ratio stays between 1.7 and 2.5 in every quarter", G.all.every((v, i) => G.lead[i] / v > 1.7 && G.lead[i] / v < 2.5));
+  says("the text gives the ratio", "held at about two to one since late 2024");
+  const lag = (Math.log(L.at(0)) - A.a) / A.b / 4;
+  check("years until all workers reach where computer occupations began (\"about four years\")", lag, I.lagYears, 0.3); says("the text gives it", "by about four years in hours of AI use");
+  const ratio = L.at(last) / A.at(last), need = T => L.yearly * Math.pow(ratio, 1 / T);
+  check("one group in five years: yearly multiple needed for all workers", need(5), I.fiveYears.multiple, 0.01);
+  check("where the lines then meet in 2031 (% of hours)", L.at(last + 20), I.fiveYears.meet, 0.5); says("the reading gives it", "reaching " + I.fiveYears.meet + "% in 2031");
+  check("first check on that path, third quarter of 2027 (% of hours)", A.at(last) * need(5), I.fiveYears.check2027, 0.1); says("the table gives it", "more than " + I.fiveYears.check2027 + "% in the third quarter of 2027");
+  check("one group in two years: yearly multiple needed", need(2), I.twoYears.multiple, 0.01);
+  check("where the lines then meet in 2028 (% of hours)", L.at(last + 8), I.twoYears.meet, 0.5);
+  check("first check on that path, third quarter of 2027 (% of hours)", A.at(last) * need(2), I.twoYears.check2027, 0.1);
+  check("the measured pace, third quarter of 2027 (% of hours)", A.at(last) * A.yearly, I.pace.check2027, 0.1); says("the table gives it", "The measured pace gives " + I.pace.check2027 + "%");
+  check("the measured pace in 2031 (\"about 15%\")", A.at(last + 20), I.pace.in2031, 0.6); says("the reading gives it", "The measured pace gives about " + I.pace.in2031 + "%");
+  const hours = D.signposts.find(x => x.name.startsWith("How deeply"));
+  truthy("those two levels are this site's signposts for 2031", hours.slow === "Still under " + I.signposts.slow + "% of hours in 2031." && hours.fast === "Above " + I.signposts.fast + "% of hours by 2031."
+    && I.signposts.slow === I.pace.in2031 && I.signposts.fast === I.fiveYears.meet);
+  check("latest survey figure for all workers (% of hours)", G.all[last], I.latest, 0.05); check("and the quarter before", G.all[last - 1], I.previous, 0.05);
+  says("the note gives the fall", "from " + I.previous + "% to " + I.latest + "%");
+  check("trend level in the latest quarter (\"about 6%\")", A.at(last), I.trendNow, 0.3); says("the table gives it", I.latest + "% of US work hours in the third quarter of 2026, and about " + I.trendNow + "% on trend");
+  truthy("the signpost above carries the same newer readings", hours.now.includes("The next survey gave " + I.latest + "%") && hours.now.includes("about " + I.trendNow + "%, rising a fifth a year") && hours.now.includes("6.3% of US work hours (Q2 2026)")
+    && hours.now.includes("About a quarter of firms") && hours.s.includes("rps-hours") && hours.s.includes("btos-autumn"));
+  // the frontier
+  check("tasks AI can finish alone: growth in a year at a doubling time of 3.6 months (\"about tenfold\")", Math.pow(2, 12 / I.doublingMonths), I.tenfold, 0.2);
+  says("the text gives it", "doubles every " + I.doublingMonths + " months. That is about tenfold a year"); says("the table words it as the signposts do", "about " + I.taskHours + " hours of expert work at a 50% success rate, doubling every " + I.doublingMonths + " months");
+  truthy("the signposts give the same task length and doubling time", sign.includes(I.taskHours + " hours of expert work at a 50% success rate") && sign.includes("doubling every " + I.doublingMonths + " months"));
+  says("the trend's next mark", "The " + I.trendHours + "-hour mark, which the trend reaches in " + I.trendMonth);
+  truthy("which is later than 27 hours would reach at tenfold a year, so it is a mark and not a certainty", I.taskHours * I.tenfold > I.trendHours);
+  // firms
+  check("share of firms using AI, rise in a year (\"about two fifths\")", I.firmsAfter / I.firmsBefore - 1, I.firmsRose, 0.02); says("the text gives it", "rose about two fifths in the past year");
+  truthy("about a quarter of firms in autumn 2026, up from 18%", Math.round(I.firmsAfter) === 25 && Math.round(I.firmsBefore) === 18 && text.includes("About a quarter of US firms used AI in autumn 2026, up from 18% a year earlier"));
+  says("how narrowly firms use it", I.fewTasks + "% limit it to three tasks or fewer");
+  // the events of 2026
+  says("the Navier–Stokes proof", "about " + I.agents.toLocaleString("en-GB") + " software agents in " + I.agentHours + " hours");
+  says("the July incident", "about " + I.attackers + " software agents"); says("and the flaws used", "two flaws nobody had reported"); truthy("which matches the input", I.zeroDays === 2);
+  says("information-security jobs", "growing " + I.infosec + "% in ten years, against " + I.allJobs + "% for all jobs"); says("the test built on it", "raises that " + I.infosec + "%");
+  check("economists' odds on the Rapid scenario, as one chance in", 100 / D.scenarios.find(s => s.id === "rapid").odds, I.rapidOneIn, 0.5); says("the text gives it", "about one chance in seven");
+  truthy("the Steady scenario is described as the site describes it", D.scenarios.find(s => s.id === "steady").summary.includes("adoption lags capability by about a decade") && text.includes("adoption trails capability by about a decade"));
+  // the options offered beside the chart
+  truthy("three paths are offered: the measured pace, five years and two", G.options.map(o => o.id + (o.years || "")).join() === "pace,five5,two2");
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  truthy("the block sits between the signposts and the faster path, and is linked from the section list and the menu", (html.match(/href="#two-speeds"/g) || []).length === 2
+    && html.indexOf('id="signposts"') < html.indexOf('id="two-speeds"') && html.indexOf('id="two-speeds"') < html.indexOf('id="faster-path"'));
+  truthy("nothing is quoted from the essay: the only quotation marks are round its title", (text.match(/“[^”]+”/g) || []).join("|") === "“AI 10X acceleration in 2027”");
+  truthy("the essay is listed with its link, and not as a post on X", D.sources["gil-2027"].url.startsWith("https://x.com/eladgil/status/") && !D.sources["gil-2027"].kind);
+  truthy("the block says it is a summary and not advice", T.via.includes("in this site’s words") && T.via.includes("investment, medical or career advice"));
+  const notes = fs.readFileSync(path.join(root, "reference", "ai-capability.md"), "utf8");
+  truthy("the essay has a note in the reference folder", notes.includes("AI 10X acceleration in 2027") && notes.includes(D.sources["gil-2027"].url) && fs.readFileSync(path.join(root, "reference", "README.md"), "utf8").includes("AI 10X acceleration in 2027"));
 }
 
 console.log("\n-- starting over: the checks set beside an essay's four kinds of protection");

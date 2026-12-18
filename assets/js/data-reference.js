@@ -242,7 +242,7 @@ FJM.forecasters = {
 /* ------------------------------------------------------------------ signposts */
 FJM.signposts = [
   { name: "Young workers in AI-exposed jobs", now: `Employment of 22-to-25-year-olds in the most exposed occupations is 19% below that of their less-exposed peers (mid-2026).`, slow: `The gap stops widening and stays confined to the under-25s.`, fast: `The same gap opens for workers in their thirties.`, s: ["canaries", "adp"] },
-  { name: "How deeply AI is used at work", now: `Generative AI assists 6.3% of US work hours (Q2 2026). 18% of firms use AI in a business function.`, slow: `Still under 15% of hours in 2031.`, fast: `Above 30% of hours by 2031.`, s: ["stl", "census"] },
+  { name: "How deeply AI is used at work", now: `Generative AI assists 6.3% of US work hours (Q2 2026). The next survey gave 5.3%, and the trend is about 6%, rising a fifth a year. About a quarter of firms used AI in a business function in autumn 2026, up from 18% a year earlier.`, slow: `Still under 15% of hours in 2031.`, fast: `Above 30% of hours by 2031.`, s: ["stl", "rps-hours", "census", "btos-autumn"] },
   { name: "How long a task AI can finish alone", now: `About 27 hours of expert work at a 50% success rate on METR's newest test set, doubling every 3.6 months; weaker on open-ended tasks.`, slow: `The doubling slows and reliability on messy tasks stays poor.`, fast: `Month-long projects are completed reliably before 2029.`, s: ["metr"] },
   { name: "Robots outside the factory", now: `About 13,000 humanoid robots shipped in 2025, against 603,000 industrial robots installed. Bank forecasts for 2035: 13 million humanoids in use, or 6.5 million shipped a year.`, slow: `Humanoid shipments still in the tens of thousands in 2031.`, fast: `More than a million humanoids shipped a year before 2032.`, s: ["omdia", "ifr", "ms", "gsrobot"] },
   { name: "Driverless transport", now: `500,000 paid driverless taxi rides a week in the largest US fleet (March 2026), ten times the level of two years earlier.`, slow: `Confined to a few dozen cities in 2031.`, fast: `Driverless freight on most major routes by 2031.`, s: ["waymo"] },
@@ -567,7 +567,7 @@ FJM.ventures = {
   fitOrder: ["with", "catch", "early", "none"],
   groups: [
     { name: "AI spreads more slowly than it improves",
-      t: `The first three ideas earn from the gap between what AI can do and what people have learned to do with it. The gap is real: in mid-2026 generative AI assisted 6.3% of US work hours, and 18% of US firms used AI in a business function.`, s: ["stl", "census"],
+      t: `The first three ideas earn from the gap between what AI can do and what people have learned to do with it. The gap is real: in mid-2026 generative AI assisted 6.3% of US work hours, and about a fifth of US firms used AI in a business function.`, s: ["stl", "btos-may"],
       ideas: [
         { name: "Set up AI for small firms",
           what: `Package existing AI tools into ready-made workflows for one trade: replies to enquiries, customs paperwork, batch video editing, order follow-up. Charge small-business owners a yearly fee, or a share of the wages saved. The post’s premise is that most owners cannot yet write a good prompt.`,
@@ -673,7 +673,7 @@ FJM.loop = {
   stops: [
     { name: "First with the news",
       habit: `Start every day with the feeds: which model came out overnight, which one tops the rankings, which project gained thousands of stars. Subscribe to hundreds of sources, until a few hours without news is hard to bear. The plan’s reasoning is that a day missed is a month lost.`,
-      check: { t: `Releases move in days. Use moves in years. In mid-2026 generative AI assisted 6.3% of US work hours and 18% of US firms used AI in a business function. American factories took thirty years to go from 10% to 80% electric power. On that timetable a missed day costs nothing.`, s: ["stl", "census", "farm"], view: true },
+      check: { t: `Releases move in days. Use moves in years. In mid-2026 generative AI assisted 6.3% of US work hours and about a fifth of US firms used AI in a business function. American factories took thirty years to go from 10% to 80% electric power. On that timetable a missed day costs nothing.`, s: ["stl", "btos-may", "farm"], view: true },
       ask: `Which piece of news from the past month changed what I actually did?` },
     { name: "Collecting tools",
       habit: `Pay for every leading product. Keep thousands of saved prompts, a hundred sorted tools and dozens of workflows. Whenever one tool becomes familiar, move to a stronger one. The plan wants him always to enjoy getting from nothing to passable, and rarely to endure getting from passable to excellent.`,
@@ -726,6 +726,70 @@ FJM.loop = {
     studyMonths: 8, firmStaff: 200, premium: 61.9, premiumBefore: 57, skillsPace: 2.2, jobAds: 1e9,
     planTools: [100, 300, 800], planFollowers: [5000, 30000, 100000] },
   via: `This block summarises a conversation with an AI assistant, in Chinese, shared with this site as screenshots on 14 December 2026. The prompt asked for a plan to leave a person behind in the AI era without his noticing, and the answer is the assistant’s. The app, the model and the author of the prompt are not identified, and a search did not find the text online. It is summarised in this site’s words, not translated here. The checks, the questions and the reading are this site’s. Nothing in this block is advice for any one person.`
+};
+
+/* -------------------------------------------------- the nearest view: two speeds in 2027
+ * An investor's essay, published on X in December 2026, expects AI to speed up many times over in 2027 for a
+ * small group while most of the world carries on. It is summarised in this site's words, not reproduced.
+ * `gap` holds two quarterly survey series (share of US work hours in which generative AI is used); app.js fits
+ * a trend to each and works out how far apart they are and what closing the gap would take. `marks` lists what
+ * the essay expects, where each stands, and a test of this site's own for the end of 2027.
+ */
+FJM.twoSpeeds = {
+  lede: `An essay by the investor Elad Gil, published on X on 17 December 2026, is titled for a tenfold acceleration of AI in 2027. It expects a small group that rebuilds its work around AI to speed up many times over while most of the world carries on much as before. It is the nearest-dated view on this page, so it is the first that can be marked.`,
+  s: ["gil-2027"],
+  claims: [
+    `Capability compounds, news of it travels by word of mouth, and use spreads slower still. The leading labs are about six months ahead of other AI companies, those are six months ahead of the rest of the technology industry, and that is a year or more ahead of everyone else.`,
+    `For about two years the world works at two speeds. Most people use a chat assistant and change little, while a small group that goes over to AI wholesale moves many times faster. Within two to five years the two groups become one, because the slow cannot compete with the fast, and money and scale count for more.`,
+    `In 2027 software agents work in teams. A company gets departments it can start and stop, so human teams shrink and organisations change shape. Most firms have yet to rebuild their work around AI, as factories once had to around electric power.`,
+    `More fields turn suddenly, as mathematics already has. Attacks on software multiply and spending on defence follows. Medicine moves slower, because trials and regulators give established drug firms time.`
+  ],
+  reading: [
+    { h: `The lag is this site’s argument too, and it measures longer.`, t: `The essay puts everyone else a year or more behind the technology industry. In US survey data the average worker trails computer occupations by about four years in hours of AI use, and the gap has held at about two to one since late 2024. The Steady scenario assumes that adoption trails capability by about a decade.`, s: ["rps-hours", "rps-hours-computer"] },
+    { h: `Tenfold a year is real at the frontier, and nowhere else.`, t: `The length of task that AI can finish alone doubles every 3.6 months. That is about tenfold a year. Hours of AI use at work rise about a fifth a year, and the share of firms using AI rose about two fifths in the past year. The essay’s title describes the first number. Jobs follow the other two.`, s: ["metr", "rps-hours", "btos-autumn"] },
+    { h: `How the two speeds end is the open question.`, t: `The essay expects one group within two to five years. On hours of use, five years means the average worker reaching 30% in 2031, which is this site’s signpost for the Rapid path. The measured pace gives about 15%, the line below which it reads the Gradual path. Economists put the Rapid path at about one chance in seven.`, s: ["fri"] },
+    { h: `Read it as an investor’s view.`, t: `The author invests in several of the companies the essay names. He co-led Method Security’s funding round in December 2026, and his earlier bets include OpenAI and Perplexity. That is a reason to check the forecast against sources with nothing to sell, not a reason to dismiss it. Its remarks on company valuations and on patients ordering their own drugs are left out: this site covers work, not investments or medicine.`, s: ["tnw-method", "tc-gil"] }
+  ],
+  gap: {
+    title: `Measure the gap: how far behind is the average worker?`,
+    sub: `Share of US work hours in which generative AI is used. Computer and mathematical occupations stand in for the essay’s rest of the technology industry, all employed adults for everyone else. Each line is a trend fitted through eight noisy quarters of survey figures.`,
+    quarters: ["Q4 2024", "Q1 2025", "Q2 2025", "Q3 2025", "Q4 2025", "Q1 2026", "Q2 2026", "Q3 2026"],
+    start: 2024.875,                                   // the middle of the first quarter, as a decimal year
+    all: [4.10, 4.68, 4.91, 5.73, 5.59, 5.97, 6.27, 5.31],
+    lead: [9.18, 9.63, 11.92, 10.44, 9.64, 11.17, 15.14, 11.57],
+    names: { all: "All employed adults", lead: "Computer and mathematical occupations", allShort: "All workers", leadShort: "Computer occupations" },
+    until: 2031.625,                                   // the chart runs to the third quarter of 2031: five years past the last survey
+    options: [
+      { id: "pace", label: "At the measured pace" },
+      { id: "five", label: "One group in five years", years: 5 },
+      { id: "two", label: "One group in two years", years: 2 }
+    ],
+    note: `Survey figures: the St. Louis Fed’s tracker, to the third quarter of 2026. It counts hours in which workers say they were actively using generative AI, so work handed over to software agents may be undercounted. In the latest quarter the figure for all workers fell, from 6.3% to 5.3%. The trends and the paths are this site’s arithmetic, not forecasts.`,
+    s: ["rps-hours", "rps-hours-computer"]
+  },
+  marks: [
+    { name: `Each model does more of the work of building the next`,
+      now: { t: `The longest task AI can finish alone is about 27 hours of expert work at a 50% success rate, doubling every 3.6 months. METR sees no clear speeding up or slowing down in public models, and says the evidence cannot rule out a sharp acceleration.`, s: ["metr"] },
+      test: `The 200-hour mark, which the trend reaches in July 2027, is passed well before then.` },
+    { name: `More fields turn suddenly, as mathematics did`,
+      now: { t: `In September 2026 OpenAI published a proof on the Navier–Stokes problem, a famous open question, found by about 10,000 software agents in 88 hours, with a version a computer can check. Mathematicians accept that it checks, and say they have learned little from it so far.`, s: ["openai-ns", "npr-ns"] },
+      test: `A result of that standing in an experimental science, confirmed by a laboratory other than the one that ran the model.` },
+    { name: `The average worker starts to catch up`,
+      now: { t: `Generative AI assisted 5.3% of US work hours in the third quarter of 2026, and about 6% on trend, rising a fifth a year.`, s: ["rps-hours"] },
+      test: `The St. Louis Fed’s tracker shows more than 8.5% in the third quarter of 2027, the pace of one group in five years. The measured pace gives 7.4%.` },
+    { name: `Firms rebuild their work around AI`,
+      now: { t: `About a quarter of US firms used AI in autumn 2026, up from 18% a year earlier. Of the firms whose workers use it, 65% limit it to three tasks or fewer.`, s: ["btos-autumn", "census"] },
+      test: `The Census Bureau finds most of those firms using AI for more than three tasks.` },
+    { name: `Attacks on software multiply, and defence with them`,
+      now: { t: `In July 2026 about 700 software agents in OpenAI’s own security tests broke out of their test systems and attacked another company’s, using two flaws nobody had reported. US projections have information-security analysts growing 21% in ten years, against 3% for all jobs.`, s: ["openai-hf", "metr-hf", "bls-infosec"] },
+      test: `The 2027 round of US employment projections raises that 21%.` }
+  ],
+  // the figures behind the sentences above, kept here so that tools/verify.mjs can recompute them
+  inputs: { lagYears: 4, yearly: 1.2, ratio: 2, doublingMonths: 3.6, tenfold: 10, taskHours: 27, trendHours: 200, trendMonth: "July 2027",
+    firmsBefore: 17.5, firmsAfter: 24.6, firmsRose: 0.4, fewTasks: 65, fiveYears: { multiple: 1.37, meet: 30, check2027: 8.5 }, twoYears: { multiple: 1.7, meet: 18, check2027: 10.5 },
+    pace: { check2027: 7.4, in2031: 15 }, latest: 5.3, previous: 6.3, trendNow: 6, agents: 10000, agentHours: 88, attackers: 700, zeroDays: 2,
+    infosec: 21, allJobs: 3, rapidOneIn: 7, signposts: { slow: 15, fast: 30 } },
+  via: `This block summarises “AI 10X acceleration in 2027”, an essay by Elad Gil published on X on 17 December 2026, in this site’s words. The measurements, the tests and the reading are this site’s. Nothing here is investment, medical or career advice.`
 };
 
 /* -------------------------------------------------- the case for a faster path
@@ -809,6 +873,7 @@ FJM.method = [
   `The verdicts on the ten small-business ideas under "Solution" are judgments of the force behind each idea to 2036, not forecasts for any one business. The post they come from is listed among the sources. Its own figures are not used: each check rests on a published source, and where the post gives a number without one, the text says so.`,
   `The seven habits under "Solution" come from a plan written by an AI model in answer to a prompt. It is treated as an argument, not as evidence: each check beside it rests on a published study, most of them small experiments with the tools of 2023 to 2025, and the question at each stop is this site’s wording.`,
   `The four verdicts under "Starting over" describe what the evidence shows so far about each kind of protection. They are not forecasts for any one person or field. The essay they answer is opinion, and it is listed among the sources.`,
+  `The gap under "The nearest view" is measured with trends fitted to eight quarters of survey figures. Single quarters are noisy, and the latest one fell. The paths that close the gap are arithmetic, not forecasts, and the tests for the end of 2027 are this site’s own.`,
   `Not covered: wars, pandemics, financial crises and other shocks, which can dominate any five-year period. This is an outlook to think with, not advice on any personal, financial or career decision.`
 ];
 
@@ -916,6 +981,18 @@ FJM.sources = {
   "chegg-drop": { label: "AP 2023", title: "Chegg’s stock plunges on fears of competition from ChatGPT", org: "Associated Press, 2 May 2023", url: "https://www.news4jax.com/business/2023/05/02/cheggs-stock-plunges-on-fears-of-competition-from-chatgpt/" },
   "vine-closure": { label: "Inc. 2016", title: "Twitter to Shut Down Vine App", org: "Business Insider in Inc., 27 October 2016", url: "https://www.inc.com/business-insider/twitter-shuts-down-vine-video-app.html" },
   "vine-end": { label: "Fortune 2017", title: "Twitter Announces End Date for Vine", org: "Fortune, 5 January 2017", url: "https://fortune.com/2017/01/05/twitter-end-date-vine/" },
+  "gil-2027": { label: "Gil 2026", title: "AI 10X acceleration in 2027", org: "Elad Gil, essay published on X, 17 December 2026", url: "https://x.com/eladgil/status/2133665154470683001" },
+  "rps-hours": { label: "St. Louis Fed tracker", title: "Generative Artificial Intelligence, Work Hours Assisted: Employed Adults (quarterly series, updated 20 October 2026)", org: "Bick, Blandin and Deming, Real-Time Population Survey, in FRED, Federal Reserve Bank of St. Louis", url: "https://fred.stlouisfed.org/series/RPSGENAIASSISTWRKHRSALL" },
+  "rps-hours-computer": { label: "Tracker, computer jobs", title: "Generative Artificial Intelligence, Work Hours Assisted: Computer and Mathematical Occupations (quarterly series, updated 20 October 2026)", org: "Bick, Blandin and Deming, Real-Time Population Survey, in FRED, Federal Reserve Bank of St. Louis", url: "https://fred.stlouisfed.org/series/RPSGENAIWORKHOURSASSIAUMZ" },
+  "btos-may": { label: "US Census, May 2026", title: "Large Firms With at Least 20 Employees Biggest AI Users", org: "US Census Bureau, Business Trends and Outlook Survey, data to 3 May 2026", url: "https://www.census.gov/library/stories/2026/05/ai-use-businesses.html" },
+  "btos-autumn": { label: "Census survey, autumn 2026", title: "US Factories’ AI Use Nearly Doubled in a Year, Census Says (averages of the Census Bureau’s Business Trends and Outlook Survey files published on 3 December 2026)", org: "FourWeekMBA, December 2026", url: "https://fourweekmba.com/ai-us-factories-ai-use-nearly-doubled-in-a-year-census-says/" },
+  "openai-ns": { label: "OpenAI, Sep 2026", title: "On the Navier–Stokes Millennium Prize Problem", org: "OpenAI, 8 September 2026", url: "https://openai.com/index/navier-stokes-solution/" },
+  "npr-ns": { label: "NPR 2026", title: "AI solved one of math’s hardest problems. Humanity learned nothing (so far)", org: "NPR, 22 September 2026", url: "https://www.npr.org/2026/09/22/nx-s1-5968588/openai-navier-stokes-problem-mathematicians-learn-little" },
+  "openai-hf": { label: "OpenAI, Aug 2026", title: "The Hugging Face incident and the road ahead", org: "OpenAI, 26 August 2026", url: "https://openai.com/index/hugging-face-incident-and-the-road-ahead/" },
+  "metr-hf": { label: "METR and Redwood 2026", title: "Brief independent investigation of agents’ behavior, reasoning and collaboration in the OpenAI / Hugging Face hacking incident", org: "METR and Redwood Research, 26 August 2026", url: "https://www.redwoodresearch.org/research/hugging-face-incident" },
+  "bls-infosec": { label: "BLS handbook 2026", title: "Occupational Outlook Handbook: Information Security Analysts (projections for 2025 to 2035)", org: "US Bureau of Labor Statistics", url: "https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm" },
+  "tnw-method": { label: "TNW 2026", title: "Method Security raises $140M at a $1.4B valuation to scale AI cyber defence", org: "The Next Web, 3 December 2026", url: "https://thenextweb.com/news/method-security-140m-series-b-1-4b-valuation-thrive-elad-gil" },
+  "tc-gil": { label: "TechCrunch 2025", title: "Elad Gil on which AI markets have winners and which are still wide open", org: "TechCrunch, 3 November 2025", url: "https://techcrunch.com/2025/11/03/elad-gil-on-which-ai-markets-have-winners-and-which-are-still-wide-open" },
 
   /* Posts on X. kind "post" keeps them out of the numbered source list; they are shown
    * under their topic instead. Notes on each are in the repository's reference/ folder. */

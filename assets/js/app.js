@@ -292,6 +292,7 @@
   });
   $("popTableBtn").addEventListener("click", () => toggleTable("popTableBtn", "popTable"));
   $("tasksTableBtn").addEventListener("click", () => toggleTable("tasksTableBtn", "tasksTable"));
+  $("paceTableBtn").addEventListener("click", () => toggleTable("paceTableBtn", "paceTable"));
   function toggleTable(btnId, boxId) {
     const b = $(btnId), box = $(boxId), open = box.hidden;
     box.hidden = !open; b.setAttribute("aria-expanded", open ? "true" : "false"); b.textContent = open ? "Hide table" : "Show as table";
@@ -801,6 +802,79 @@
     el.append(h("b", { text: "How long a lead in tools lasts, in the " + scen(state.scen).name + " scenario." }), " ", lp.lead[state.scen], " ", chips([], true));
   }
 
+  // the nearest view: an essay's two speeds, measured. The claims, the reading and the table are built once;
+  // the chart is redrawn when another path is chosen or the page changes width.
+  const ts = D.twoSpeeds, gp = ts.gap;
+  $("tsLede").append(ts.lede, " ", chips(ts.s));
+  ts.claims.forEach(c => $("tsClaims").appendChild(h("li", null, [c, " ", chips(ts.s)])));
+  ts.reading.forEach(o => $("tsReading").appendChild(h("li", null, [h("b", { text: o.h }), " ", o.t, " ", chips(o.s, true)])));
+  $("tsVia").textContent = ts.via;
+  $("paceTitle").textContent = gp.title; $("paceSub").textContent = gp.sub;
+  $("paceNote").append(gp.note, " ", chips(gp.s, true));
+  (function marks() {
+    const heads = ["The essay expects", "Where it stands, December 2026", "It would count if"], t = h("table"), tb = h("tbody");
+    t.appendChild(h("thead", null, h("tr", null, heads.map(x => h("th", { scope: "col", text: x })))));
+    ts.marks.forEach(k => tb.appendChild(h("tr", null, [h("th", { scope: "row", text: k.name }), h("td", { "data-label": heads[1] }, [k.now.t + " ", chips(k.now.s)]), h("td", { "data-label": heads[2] }, [k.test + " ", chips([], true)])])));
+    t.appendChild(tb); $("tsMarks").appendChild(t);
+  })();
+  // a trend is a straight line through the logarithms of the survey figures (least squares): steady growth by a fixed multiple
+  const fitTrend = v => {
+    const n = v.length, ys = v.map(Math.log), mx = (n - 1) / 2, my = ys.reduce((a, b) => a + b, 0) / n;
+    const b = ys.reduce((a, y, i) => a + (i - mx) * (y - my), 0) / ys.reduce((a, y, i) => a + (i - mx) * (i - mx), 0);
+    return { a: my - b * mx, b, at: t => Math.exp(my + b * (t - mx)), yearly: Math.exp(4 * b) };
+  };
+  const pace = (function () {
+    const A = fitTrend(gp.all), L = fitTrend(gp.lead), n = gp.all.length, last = n - 1;
+    const xs = Array.from({ length: Math.round((gp.until - gp.start) * 4) + 1 }, (_, i) => gp.start + i / 4);
+    const ratio = L.at(last) / A.at(last), paths = {};
+    // to become one group in T years, all workers must close the ratio while the leaders keep their own pace
+    gp.options.forEach(o => {
+      if (!o.years) return;
+      const need = L.yearly * Math.pow(ratio, 1 / o.years), meet = last + o.years * 4;
+      paths[o.id] = { need, meet, values: xs.map((_, i) => (i < last ? null : i <= meet ? A.at(last) * Math.pow(need, (i - last) / 4) : L.at(i))) };
+    });
+    return { A, L, n, last, xs, ratio, paths, lagQ: (Math.log(L.at(0)) - A.a) / A.b };   // lagQ: quarters until all workers reach where the leaders began
+  })();
+  const paceQ = i => "Q" + (((i + 3) % 4) + 1) + " " + (2024 + Math.floor((i + 3) / 4));   // the series begins in the fourth quarter of 2024
+  const paceYear = i => 2024 + Math.floor((i + 3) / 4);
+  const times = v => "×" + v.toFixed(2), pc1 = v => v.toFixed(1) + "%", pc0 = v => Math.round(v) + "%";
+  $("paceLegend").append(
+    h("span", { class: "key" }, [h("i", { class: "key__line", style: "color:var(--ink)" }), gp.names.all]),
+    h("span", { class: "key" }, [h("i", { class: "key__line", style: "color:var(--ink-3)" }), gp.names.lead]),
+    h("span", { class: "key" }, "Dots: survey figures. Dashes: the trend continued."));
+  $("paceTable").appendChild(table(
+    [{ label: "Quarter" }, { label: gp.names.all, num: true }, { label: gp.names.lead, num: true }, { label: "Ratio", num: true }],
+    gp.quarters.map((q, i) => [q, pc1(gp.all[i]), pc1(gp.lead[i]), (gp.lead[i] / gp.all[i]).toFixed(1)])
+      .concat([["Trend, a year", times(pace.A.yearly), times(pace.L.yearly), pace.ratio.toFixed(1)]])));
+  let paceId = gp.options[0].id;
+  const pacePick = radios($("pacePath"), gp.options.map(o => ({ value: o.id, label: o.label })), v => { paceId = v; renderPace(); });
+  function renderPace() {
+    const { A, L, n, last, xs, paths } = pace, o = gp.options.find(x => x.id === paceId), path = paths[paceId] || null;
+    pacePick.set(paceId);
+    if (!path) {
+      const then = last + 20, level = A.at(then), leadersThere = Math.ceil((Math.log(level) - L.a) / L.b);
+      $("paceFigure").textContent = "About " + Math.round(pace.lagQ / 4) + " years";
+      $("paceUnit").textContent = "is how far the average worker trails computer occupations";
+      $("paceText1").textContent = "Both trends rise about a fifth a year: " + times(A.yearly) + " for all workers and " + times(L.yearly) + " for computer occupations. So the gap holds at about two to one, as it has since late 2024.";
+      $("paceText2").textContent = "At this pace AI assists about " + pc0(level) + " of the average worker’s hours in " + paceYear(then) + ". Computer occupations pass that level in " + paceYear(leadersThere) + ".";
+    } else {
+      $("paceFigure").textContent = times(path.need) + " a year";
+      $("paceUnit").textContent = "is how fast all workers’ hours of AI use would have to grow. Measured: " + times(A.yearly);
+      $("paceText1").textContent = "To meet computer occupations in " + (o.years === 5 ? "five" : "two") + " years, the average must rise " + Math.round((path.need - 1) * 100) + "% a year while they keep their pace. The lines meet at about " + pc0(L.at(path.meet)) + " of hours in " + paceYear(path.meet) + ".";
+      $("paceText2").textContent = "First check: about " + pc1(A.at(last) * path.need) + " of hours in the third quarter of 2027. The measured pace gives " + pc1(A.at(last) * A.yearly) + ".";
+    }
+    C.paceChart($("paceChart"), {
+      xs, measured: n, yMax: 32, yTicks: [0, 10, 20, 30],
+      series: [{ id: "lead", name: gp.names.leadShort, survey: gp.lead, trend: xs.map((_, i) => L.at(i)) }, { id: "all", name: gp.names.allShort, survey: gp.all, trend: xs.map((_, i) => A.at(i)) }],
+      path: path ? { values: path.values, meet: path.meet } : null,
+      lag: path ? null : { y: L.at(0), i0: 0, i1: pace.lagQ, label: "about " + Math.round(pace.lagQ / 4) + " years" },
+      label: "Line chart: share of US work hours in which generative AI is used, for computer and mathematical occupations and for all employed adults. Survey figures from late 2024 to the third quarter of 2026, and trends continued to 2031. Use the arrow keys to read values, or open the table below.",
+      tooltip: i => i < n
+        ? { title: paceQ(i) + ", survey", rows: [{ key: "lead", value: pc1(gp.lead[i]), label: gp.names.leadShort }, { key: "all", value: pc1(gp.all[i]), label: gp.names.allShort }], foot: "Trends: " + pc1(L.at(i)) + " and " + pc1(A.at(i)) }
+        : { title: paceQ(i) + ", trend continued", rows: [{ key: "lead", value: pc1(L.at(i)), label: gp.names.leadShort }, { key: "all", value: pc1(A.at(i)), label: gp.names.allShort }].concat(path ? [{ key: "need", value: pc1(path.values[i]), label: gp.names.allShort + ", on the path chosen" }] : []), foot: "of work hours" }
+    });
+  }
+
   // starting over: an essay's four kinds of protection, tested, and three ways of beginning again on one time line
   const rs = D.restart, rsKinds = [];
   $("restartLede").append(rs.lede, " ", chips(rs.s));
@@ -906,7 +980,7 @@
     const tally = $("ventTally"); clear(tally);
     vent.fitOrder.forEach(k => tally.appendChild(h("li", { class: counts[k] ? null : "is-none" }, [h("i", { class: "vent__mark vent__mark--" + k, "aria-hidden": "true" }), h("b", { text: String(counts[k] || 0) }), vent.fitLabels[k]])));
   }
-  function render() { renderHero(); renderGlance(); renderOutlook(); renderPeople(); renderJobs(); renderFinanceScenario(); renderReasoning(); renderAction(); renderLoopLead(); renderRestartClock(); renderVentures(); markScrollables(); }
+  function render() { renderHero(); renderGlance(); renderOutlook(); renderPeople(); renderJobs(); renderFinanceScenario(); renderReasoning(); renderAction(); renderPace(); renderLoopLead(); renderRestartClock(); renderVentures(); markScrollables(); }
 
   // first paint: draw the route with its one orchestrated entrance
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;

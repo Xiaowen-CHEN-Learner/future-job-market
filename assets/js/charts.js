@@ -232,6 +232,48 @@
     }, () => dots.forEach(d => d.setAttribute("visibility", "hidden")));
   }
 
+  /* ------------------------------------------- two trends and the gap between them
+   * Survey figures as dots, a fitted trend through them (solid while there are figures, dashed beyond),
+   * and either the gap between the trends, read as time, or the path that would close it.
+   * opts: { xs (decimal years, quarterly), measured (how many of xs have survey figures), yMax, yTicks,
+   *         series: [{ id, name, survey, trend }], path: null | { values, meet }, lag: null | { y, i0, i1, label },
+   *         label, tooltip(i) -> {title, rows, foot} }
+   */
+  function paceChart(container, opts) {
+    const xs = opts.xs, n = opts.measured, end = xs.length - 1;
+    const wide = Math.max(280, Math.round(container.clientWidth || 600)) >= 480;
+    const first = Math.ceil(xs[0]), lastYear = Math.floor(xs[end]), xTicks = [];
+    for (let y = first; y <= lastYear; y += wide ? 1 : 2) xTicks.push(y);
+    const f = frame(container, { xDomain: [xs[0], xs[end]], yMax: opts.yMax, yTicks: opts.yTicks.map(v => ({ v, label: v + "%" })), xTicks, label: opts.label, left: 40, right: 14, top: 22 });
+    const { root, sx, sy, W, m, compact } = f;
+    const xi = i => sx(xs[0] + i / 4);   // a position between two quarters
+    const seg = (vals, from, to) => { const pts = []; for (let i = from; i <= to; i++) if (vals[i] !== null && vals[i] !== undefined) pts.push(sx(xs[i]).toFixed(1) + "," + sy(vals[i]).toFixed(1)); return "M" + pts.join("L"); };
+    opts.series.forEach(s => {
+      svg("path", { class: "ln ln--" + s.id, d: seg(s.trend, 0, n - 1) }, root);
+      svg("path", { class: "ln ln--" + s.id + " ln--dash", d: seg(s.trend, n - 1, end) }, root);
+    });
+    if (opts.lag) {
+      // a dimension line: from where the leaders were to where the others reach the same level
+      const y = sy(opts.lag.y), x0 = xi(opts.lag.i0), x1 = xi(opts.lag.i1);
+      svg("line", { class: "lagline", x1: x0, x2: x1, y1: y, y2: y }, root);
+      [x0, x1].forEach(x => svg("line", { class: "lagline", x1: x, x2: x, y1: y - 5, y2: y + 5 }, root));
+      text(root, opts.lag.label, { class: "lbl halo halo--wide", x: (x0 + x1) / 2, y: y + 4, "text-anchor": "middle" });
+    }
+    opts.series.forEach(s => s.survey.forEach((v, i) => svg("circle", { class: "pt pt--" + s.id, cx: sx(xs[i]), cy: sy(v), r: compact ? 2.6 : 3.2 }, root)));
+    if (opts.path) {
+      svg("path", { class: "ln ln--need", d: seg(opts.path.values, n - 1, opts.path.meet) }, root);
+      svg("circle", { class: "dot dot--here", cx: sx(xs[opts.path.meet]), cy: sy(opts.path.values[opts.path.meet]), r: 5.5 }, root);
+    }
+    // direct labels at the right-hand end of each trend; a narrow chart leaves identity to the legend
+    if (!compact) opts.series.forEach((s, k) => text(root, s.name, { class: "lbl halo" + (k === 0 ? " lbl--soft" : ""), x: W - m.r - 2, y: sy(s.trend[end]) - 9, "text-anchor": "end" }));
+    const dots = opts.series.map(s => svg("circle", { class: "dot dot--" + s.id, r: 4, visibility: "hidden" }, root));
+    f.startIndex = n - 1;
+    hoverLayer(f, xs, (i, cx, cy) => {
+      opts.series.forEach((s, k) => { dots[k].setAttribute("cx", sx(xs[i])); dots[k].setAttribute("cy", sy(i < n ? s.survey[i] : s.trend[i])); dots[k].setAttribute("visibility", "visible"); });
+      tip.show(cx, cy, opts.tooltip(i));
+    }, () => dots.forEach(d => d.setAttribute("visibility", "hidden")));
+  }
+
   /* -------------------------------------------------------------- route map
    * A schematic, not a data chart: three lines leave "today" together and
    * spread further apart at every stop. build() draws; update() moves the marker.
@@ -345,5 +387,5 @@
     return { build, update };
   }
 
-  window.FJMCharts = { tip, spark, lineChart, curveChart, routeMap, clear };
+  window.FJMCharts = { tip, spark, lineChart, curveChart, paceChart, routeMap, clear };
 })();

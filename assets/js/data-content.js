@@ -8,7 +8,7 @@ window.FJM = window.FJM || {};
 FJM.meta = {
   baseYear: 2026,
   compiled: "30 November 2026",
-  updated: "17 December 2026",
+  updated: "18 December 2026",
   defaultBirthYear: 2004
 };
 
@@ -64,7 +64,7 @@ FJM.horizons = [
     },
     world: [
       { t: `There are about 8.6 billion people, one in eight of them 65 or older. The world has 226 million more people of working age than in 2026, but 128 million of those are in Africa. China already has 24 million fewer, Europe 10 million fewer.`, s: ["un"] },
-      { t: `AI capability is no longer the limit for most office tasks. In late 2026 the best systems could already finish software projects that take a skilled person several days, about half the time, and the length of task they can handle has been doubling every few months, although they remain much weaker on open-ended work that needs judgment. The limit is adoption: in 2026 about 39% of employed Americans used generative AI at work in a given week, yet it assisted only 6% of all hours worked, and 18% of firms used AI in a business function.`, s: ["metr", "stl", "census"] },
+      { t: `AI capability is no longer the limit for most office tasks. In late 2026 the best systems could already finish software projects that take a skilled person several days, about half the time, and the length of task they can handle has been doubling every few months, although they remain much weaker on open-ended work that needs judgment. The limit is adoption: in 2026 about 39% of employed Americans used generative AI at work in a given week, yet it assisted only 6% of all hours worked, and about a fifth of firms used AI in a business function at mid-year.`, s: ["metr", "stl", "btos-may"] },
       { t: `In the physical world change is slower. Factories ran 5 million industrial robots in 2025 and were adding more than 600,000 a year, so the stock is on course for 8 million or more. Driverless taxis, which passed 500,000 paid rides a week in one US fleet in 2026, are normal in dozens of large cities. Humanoid robots are still pilots. Warming is passing 1.5°C, and energy employment, which grew nearly twice as fast as employment overall in 2024, is still expanding.`, s: ["ifr", "waymo", "ms", "unep", "iea"], view: true }
     ],
     sure: [

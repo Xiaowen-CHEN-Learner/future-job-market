@@ -849,6 +849,40 @@ td.is-col .cell { outline: 2px solid var(--ink); outline-offset: 0; }
   .vent__all { margin: .6rem 0 0; display: block; min-height: 2.6rem; padding-inline: 1.1rem; }
   .vent__scen .seg button { min-height: 2.6rem; padding-inline: 1rem; }   /* thumb-sized on a phone */
 }
+/* ------------------------------------------------ the nearest view: two speeds, a measured gap and a table to mark */
+.pace__out { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
+.pace__fig { min-width: 0; }
+.pace__fig .fig__legend { margin-top: 0; }
+.pace .robots__figure { font-size: clamp(1.9rem, 3.6vw, 2.8rem); }
+.ln--all { stroke: var(--ink); } .ln--lead { stroke: var(--ink-3); }
+.ln--dash { stroke-dasharray: 5 4; }
+.ln--need { stroke: var(--ink); stroke-width: 3; stroke-dasharray: 0.1 6.5; }   /* a dotted path: what closing the gap would take */
+.pt { stroke-width: 1.6; }
+.pt--all { fill: var(--ink); stroke: var(--surface); }
+.pt--lead { fill: var(--surface); stroke: var(--ink-3); }
+.dot--all { fill: var(--ink); } .dot--lead { fill: var(--ink-3); }
+.lagline { stroke: var(--ink); stroke-width: 1.5; }
+.halo--wide { stroke-width: 9; }
+.tip__key--lead { border-color: var(--ink-3); }
+.tip__key--need { border-top-style: dotted; }
+.marks__h { margin-top: 2.1rem; }
+#tsMarks th[scope="row"] { width: 24%; }
+#tsMarks td:last-child { width: 30%; }
+@media (max-width: 62rem) {
+  .pace__out { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 46rem) {
+  /* the table becomes a list of cards, as the signposts do */
+  #tsMarks table, #tsMarks tbody, #tsMarks tr, #tsMarks th, #tsMarks td { display: block; }
+  #tsMarks thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #tsMarks tr { padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
+  #tsMarks th, #tsMarks td { border: 0; padding: 0; }
+  #tsMarks th[scope="row"], #tsMarks td:last-child { width: auto; }
+  #tsMarks tbody th { font-size: 1rem; font-weight: 750; margin-bottom: 0.35rem; }
+  #tsMarks td { margin-top: 0.5rem; }
+  #tsMarks td::before { content: attr(data-label); display: block; font-weight: 700; font-size: 0.76rem; color: var(--ink-2); }
+}
+
 /* ------------------------------------------------ starting over: four protections, and three ways on one time line */
 .restart__group { margin-top: 1.6rem; }
 .restart__group .vent__all { margin: .85rem 0 0; }
